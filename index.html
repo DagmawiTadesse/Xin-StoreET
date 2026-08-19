@@ -1,1134 +1,1319 @@
+
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>A Tiny Question Just for You</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xin Store ET – Shop Food, Electronics, Shoes, Clothing & More</title>
+<meta name="description" content="Xin Store ET — Ethiopia's online shop for food, electronics, shoes, clothing, beauty and more."/>
+<meta name="keywords" content="Xin Store ET, Xin Store 07, xin store, xinstore07, xin store ethiopia, online shop ethiopia, xinstore 07"/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#c9a84c"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080800' stroke='%23c9a84c' stroke-width='4'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23080800'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
+<meta name="google-site-verification" content="M0LiD88RzeBsH-5vOOIuMS-8yOu6HhLhv8GAm_eQ5_s"/>
+<meta property="og:title" content="Xin Store ET"/>
+<meta property="og:site_name" content="Xin Store ET"/>
+<meta property="og:description" content="Shop food, electronics, shoes, clothing & more online."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080800'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Xin Store ET","alternateName":["Xin Store 07","xinstore07","XIN STORE 07"],"description":"Online shop for food, electronics, shoes, clothing, beauty and more.","address":{"@type":"PostalAddress","addressCountry":"ET"}}</script>
 <style>
-/* ===========================================================
-   DESIGN TOKENS
-   Palette: blush petal pink, deep berry plum, warm gold glow
-   Type: Playfair Display (elegant serif, headlines) +
-         Quicksand (soft rounded sans, body & UI)
-   =========================================================== */
-:root{
-  --petal-1:#ffe3ec;
-  --petal-2:#ffc9de;
-  --petal-3:#ffb3ce;
-  --berry:#7a1e4a;
-  --berry-deep:#5a1236;
-  --rose:#e8547c;
-  --rose-soft:#f088a4;
-  --gold:#f4c95d;
-  --gold-soft:#ffe3a0;
-  --cream:#fff8f3;
-  --glass-bg:rgba(255,255,255,0.45);
-  --glass-border:rgba(255,255,255,0.65);
-  --text-main:#5a1236;
-  --text-soft:#8a3a5c;
-  --shadow-color:rgba(122,30,74,0.25);
-  --bg-grad-1:var(--petal-1);
-  --bg-grad-2:var(--petal-2);
-  --bg-grad-3:var(--petal-3);
-  --star-color:#ffffff;
-  --transition-slow:0.8s cubic-bezier(.22,1,.36,1);
-  --transition-med:0.45s cubic-bezier(.22,1,.36,1);
-  --transition-fast:0.22s ease;
-}
+:root{--bg:#080800;--surface:#111100;--card:#1c1900;--border:#3a3000;--gold:#c9a84c;--gold2:#f5d078;--gold3:#ffe9a0;--danger:#ff4f4f;--text:#f5ecd7;--muted:#8a7a50;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;position:relative;}
 
-html[data-theme="dark"]{
-  --petal-1:#2b0f24;
-  --petal-2:#3a1533;
-  --petal-3:#4a1942;
-  --berry:#ffb3ce;
-  --berry-deep:#ffdce9;
-  --rose:#ff85a8;
-  --rose-soft:#ffb3ce;
-  --gold:#ffd873;
-  --gold-soft:#ffe9b0;
-  --cream:#fff8f3;
-  --glass-bg:rgba(40,15,35,0.45);
-  --glass-border:rgba(255,255,255,0.18);
-  --text-main:#ffe3ec;
-  --text-soft:#ffc9de;
-  --shadow-color:rgba(0,0,0,0.45);
-  --star-color:#ffffff;
+/* ===== Night-sky decorative scene ===== */
+.sky-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
+.sky-base{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(160,175,255,0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 30% 78%, rgba(201,168,76,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 8% 95%, rgba(245,208,120,0.14) 0%, transparent 50%),
+    linear-gradient(180deg, #05040c 0%, #0a0812 22%, #120d10 45%, #1c130e 68%, #2a1a09 88%, #351f08 100%);
 }
+.stars-layer{position:absolute;inset:0;}
+.star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,0.8);animation:twinkle ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
 
-*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+.celestial{position:absolute;border-radius:50%;}
+.moon{
+  top:9%;right:11%;width:86px;height:86px;
+  background:
+    radial-gradient(circle at 32% 30%, rgba(0,0,0,0.10) 0%, transparent 10%),
+    radial-gradient(circle at 62% 55%, rgba(0,0,0,0.08) 0%, transparent 9%),
+    radial-gradient(circle at 45% 70%, rgba(0,0,0,0.07) 0%, transparent 8%),
+    radial-gradient(circle at 35% 35%, #fffef4 0%, #f7edd0 40%, #ddc78f 72%, #b89f5e 100%);
+  box-shadow:0 0 50px 18px rgba(247,237,208,0.30), 0 0 110px 55px rgba(247,237,208,0.10);
+  animation:moonGlow 8s ease-in-out infinite alternate;
+}
+@keyframes moonGlow{0%{box-shadow:0 0 50px 18px rgba(247,237,208,0.28),0 0 110px 55px rgba(247,237,208,0.09);}100%{box-shadow:0 0 62px 24px rgba(247,237,208,0.40),0 0 130px 65px rgba(247,237,208,0.14);}}
 
-html,body{
-  margin:0; padding:0; height:100%;
-  overflow-x:hidden;
+.sun{
+  bottom:8%;left:7%;width:120px;height:120px;
+  background:radial-gradient(circle at 40% 38%, #fffaf0 0%, var(--gold3) 28%, var(--gold2) 52%, var(--gold) 78%, rgba(201,168,76,0) 100%);
+  box-shadow:0 0 70px 26px rgba(245,208,120,0.32), 0 0 150px 70px rgba(201,168,76,0.14);
+  animation:sunPulse 6s ease-in-out infinite alternate;
 }
+@keyframes sunPulse{0%{transform:scale(1);}100%{transform:scale(1.06);}}
 
-body{
-  font-family:'Quicksand', sans-serif;
-  color:var(--text-main);
-  min-height:100vh;
-  background:linear-gradient(-45deg, var(--bg-grad-1), var(--bg-grad-2), var(--petal-3), var(--bg-grad-2));
-  background-size:400% 400%;
-  animation:gradientShift 18s ease infinite;
-  position:relative;
-  transition:color var(--transition-med);
-}
-
-@keyframes gradientShift{
-  0%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
-}
-
-h1,h2,h3{
-  font-family:'Playfair Display', serif;
-  margin:0;
-}
-
-::selection{ background:var(--rose); color:#fff; }
-
-/* Focus visibility for accessibility */
-button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:3px;
-}
-
-@media (prefers-reduced-motion: reduce){
-  *{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
-}
-
-/* ===========================================================
-   DECORATIVE LAYERS (behind everything, fixed)
-   =========================================================== */
-#bg-stars, #bg-hearts, #bg-petals, #cursor-sparkles{
-  position:fixed; inset:0; width:100%; height:100%;
-  pointer-events:none; overflow:hidden; z-index:0;
-}
-
-.twinkle-star{
-  position:absolute;
-  background:var(--star-color);
-  border-radius:50%;
-  opacity:0.8;
-  animation:twinkle 3s ease-in-out infinite;
-}
-@keyframes twinkle{
-  0%,100%{ opacity:0.15; transform:scale(0.8); }
-  50%{ opacity:1; transform:scale(1.2); }
-}
-
-.floating-heart{
-  position:absolute;
-  bottom:-10%;
-  font-size:1.4rem;
-  opacity:0.75;
-  filter:drop-shadow(0 0 6px var(--shadow-color));
-  animation-name:floatUp;
-  animation-timing-function:ease-in;
-  animation-fill-mode:forwards;
-  will-change:transform, opacity;
-}
-@keyframes floatUp{
-  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
-  10%{ opacity:0.85; }
-  100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
-}
-
-.falling-petal{
-  position:absolute;
-  top:-5%;
-  font-size:1.3rem;
-  opacity:0.9;
-  animation-name:petalFall;
-  animation-timing-function:linear;
-  animation-fill-mode:forwards;
-  will-change:transform, opacity;
-}
-@keyframes petalFall{
-  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
-  8%{ opacity:0.9; }
-  100%{ transform:translateY(110vh) translateX(var(--drift,40px)) rotate(300deg); opacity:0.2; }
-}
-
-.sparkle-trail{
-  position:absolute;
-  width:6px; height:6px;
-  border-radius:50%;
-  background:radial-gradient(circle, var(--gold) 0%, transparent 70%);
-  animation:sparkleFade 0.9s ease-out forwards;
-}
-@keyframes sparkleFade{
-  0%{ transform:scale(1); opacity:1; }
-  100%{ transform:scale(0.2); opacity:0; }
-}
-
-/* ===========================================================
-   TOP CONTROLS
-   =========================================================== */
-#top-controls{
-  position:fixed;
-  top:16px; right:16px;
-  display:flex; gap:10px;
-  z-index:1000;
-}
-
-.icon-btn{
-  width:46px; height:46px;
-  border-radius:50%;
-  border:1px solid var(--glass-border);
-  background:var(--glass-bg);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  display:flex; align-items:center; justify-content:center;
-  font-size:1.25rem;
-  cursor:pointer;
-  box-shadow:0 4px 18px var(--shadow-color);
-  transition:transform var(--transition-fast), box-shadow var(--transition-fast);
-  color:var(--text-main);
-}
-.icon-btn:hover{ transform:scale(1.12) rotate(-6deg); }
-.icon-btn:active{ transform:scale(0.94); }
-
-/* ===========================================================
-   PRELOADER
-   =========================================================== */
-#preloader{
-  position:fixed; inset:0; z-index:5000;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:18px;
-  background:linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
-  transition:opacity 0.7s ease, visibility 0.7s ease;
-}
-#preloader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
-
-.loader-heart{
-  font-size:3.2rem;
-  animation:heartbeat 1.1s ease-in-out infinite;
-  filter:drop-shadow(0 0 14px var(--shadow-color));
-}
-@keyframes heartbeat{
-  0%,100%{ transform:scale(1); }
-  15%{ transform:scale(1.25); }
-  30%{ transform:scale(0.95); }
-  45%{ transform:scale(1.18); }
-  60%{ transform:scale(1); }
-}
-.loader-text{
-  font-family:'Quicksand', sans-serif;
-  font-weight:600;
-  letter-spacing:0.5px;
-  color:var(--text-main);
-}
-.loader-dots span{
-  animation:dotBlink 1.4s infinite;
+.shooting-star{
+  position:absolute;width:140px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
   opacity:0;
+  animation:shoot 7s linear infinite;
 }
-.loader-dots span:nth-child(2){ animation-delay:0.2s; }
-.loader-dots span:nth-child(3){ animation-delay:0.4s; }
-@keyframes dotBlink{
-  0%,80%,100%{ opacity:0; }
-  40%{ opacity:1; }
+@keyframes shoot{
+  0%{transform:translate(0,0) rotate(-32deg);opacity:0;}
+  4%{opacity:1;}
+  22%{transform:translate(-360px,300px) rotate(-32deg);opacity:0;}
+  100%{opacity:0;}
 }
+/* ===== End night-sky scene ===== */
 
-/* ===========================================================
-   STAGE / SECTIONS
-   =========================================================== */
-#stage{
-  position:relative;
-  z-index:10;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:32px 18px 60px;
-}
-
-.scene{
-  width:100%;
-  max-width:640px;
-  text-align:center;
-  display:none;
-  opacity:0;
-  transform:translateY(28px) scale(0.98);
-  transition:opacity var(--transition-slow), transform var(--transition-slow);
-}
-.scene.active{
-  display:block;
-  opacity:1;
-  transform:translateY(0) scale(1);
-}
-.scene.leaving{
-  opacity:0;
-  transform:translateY(-24px) scale(0.98);
-}
-
-.eyebrow{
-  font-size:0.95rem;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:var(--text-soft);
-  margin-bottom:10px;
-  font-weight:600;
-}
-
-.headline{
-  font-size:clamp(1.7rem, 5vw, 2.6rem);
-  color:var(--berry);
-  font-weight:700;
-  line-height:1.25;
-  text-shadow:0 2px 18px var(--shadow-color);
-}
-
-.headline .beat{
-  display:inline-block;
-  animation:heartbeat 1.6s ease-in-out infinite;
-}
-
-.subtext{
-  margin-top:18px;
-  font-size:1.05rem;
-  color:var(--text-soft);
-  line-height:1.6;
-  font-weight:500;
-}
-
-.glass-card{
-  margin-top:28px;
-  padding:28px 24px;
-  border-radius:28px;
-  background:var(--glass-bg);
-  border:1px solid var(--glass-border);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:0 12px 40px var(--shadow-color);
-}
-
-/* ===========================================================
-   BUTTONS
-   =========================================================== */
-.btn{
-  font-family:'Quicksand', sans-serif;
-  font-weight:700;
-  font-size:1.05rem;
-  padding:16px 34px;
-  border-radius:50px;
-  border:none;
-  cursor:pointer;
-  position:relative;
-  transition:transform var(--transition-fast), box-shadow var(--transition-fast);
-  letter-spacing:0.3px;
-}
-.btn:active{ transform:scale(0.95); }
-
-.btn-primary{
-  background:linear-gradient(135deg, var(--rose), var(--gold));
-  color:#fff8f3;
-  box-shadow:0 10px 30px var(--shadow-color), 0 0 0 rgba(244,201,93,0);
-  animation:glowPulse 2.4s ease-in-out infinite;
-}
-.btn-primary:hover{ transform:translateY(-3px) scale(1.04); }
-@keyframes glowPulse{
-  0%,100%{ box-shadow:0 10px 30px var(--shadow-color), 0 0 0px rgba(244,201,93,0.5); }
-  50%{ box-shadow:0 10px 34px var(--shadow-color), 0 0 26px rgba(244,201,93,0.65); }
-}
-
-.btn-yes{
-  background:linear-gradient(135deg, #ff6f9c, #ffb703);
-  color:#fff;
-  font-size:1.15rem;
-  padding:18px 42px;
-  box-shadow:0 12px 34px var(--shadow-color);
-}
-.btn-yes:hover{ transform:translateY(-4px) scale(1.06); }
-
-.btn-no{
-  background:var(--cream);
-  color:var(--berry);
-  border:2px solid var(--rose-soft);
-  position:fixed;
-  z-index:900;
-  transition:top 0.32s cubic-bezier(.2,1.4,.4,1), left 0.32s cubic-bezier(.2,1.4,.4,1), transform 0.25s ease;
-  white-space:nowrap;
-}
-.btn-no.bounce{ animation:noBounce 0.4s ease; }
-@keyframes noBounce{
-  0%{ transform:scale(1) rotate(0deg); }
-  30%{ transform:scale(1.15,0.85) rotate(var(--rot,-8deg)); }
-  60%{ transform:scale(0.9,1.1) rotate(var(--rot,-8deg)); }
-  100%{ transform:scale(1) rotate(var(--rot,-8deg)); }
-}
-
-.btn-row{
-  margin-top:32px;
-  display:flex;
-  gap:20px;
-  justify-content:center;
-  flex-wrap:wrap;
-  position:relative;
-  min-height:70px;
-}
-
-/* container that reserves space so layout doesn't jump when No goes fixed */
-.no-anchor{
-  display:inline-block;
-  width:150px;
-  height:1px;
-}
-
-/* ===========================================================
-   FLOATING TAUNT MESSAGES (No button reactions)
-   =========================================================== */
-.taunt-msg{
-  position:fixed;
-  z-index:950;
-  font-weight:600;
-  font-size:0.95rem;
-  color:var(--berry);
-  background:var(--cream);
-  border:1px solid var(--rose-soft);
-  padding:10px 16px;
-  border-radius:16px;
-  box-shadow:0 8px 20px var(--shadow-color);
-  pointer-events:none;
-  animation:floatMsg 2.6s ease-out forwards;
-}
-@keyframes floatMsg{
-  0%{ opacity:0; transform:translateY(10px) scale(0.9); }
-  15%{ opacity:1; transform:translateY(0) scale(1); }
-  80%{ opacity:1; }
-  100%{ opacity:0; transform:translateY(-30px) scale(0.95); }
-}
-
-/* ===========================================================
-   FORM ELEMENTS (Date Planner)
-   =========================================================== */
-.field{
-  margin-top:20px;
-  text-align:left;
-}
-.field label{
-  display:block;
-  font-weight:700;
-  color:var(--berry);
-  margin-bottom:8px;
-  font-size:0.98rem;
-}
-.field select,
-.field input,
-.field textarea{
-  width:100%;
-  padding:13px 16px;
-  border-radius:16px;
-  border:1.5px solid var(--rose-soft);
-  background:rgba(255,255,255,0.6);
-  font-family:'Quicksand', sans-serif;
-  font-size:1rem;
-  color:var(--text-main);
-  transition:border var(--transition-fast), box-shadow var(--transition-fast);
-}
-html[data-theme="dark"] .field select,
-html[data-theme="dark"] .field input,
-html[data-theme="dark"] .field textarea{
-  background:rgba(0,0,0,0.25);
-  color:var(--text-main);
-}
-.field select:focus,
-.field input:focus,
-.field textarea:focus{
-  border-color:var(--rose);
-  box-shadow:0 0 0 4px rgba(232,84,124,0.18);
-  outline:none;
-}
-.field textarea{ resize:vertical; min-height:90px; }
-
-/* Summary rows in final card */
-.summary-row{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  text-align:left;
-  padding:12px 0;
-  border-bottom:1px dashed var(--rose-soft);
-  font-weight:600;
-  color:var(--text-main);
-}
-.summary-row:last-child{ border-bottom:none; }
-.summary-row .label{ color:var(--text-soft); min-width:110px; font-weight:700; }
-
-.quote-list, .msg-list{
-  list-style:none; padding:0; margin:22px 0 0;
-  display:flex; flex-direction:column; gap:10px;
-  text-align:left;
-}
-.msg-list li{
-  font-weight:600;
-  color:var(--text-main);
-  background:rgba(255,255,255,0.35);
-  border-radius:14px;
-  padding:10px 14px;
-  opacity:0;
-  transform:translateX(-10px);
-  animation:slideIn 0.6s ease forwards;
-}
-html[data-theme="dark"] .msg-list li{ background:rgba(255,255,255,0.08); }
-@keyframes slideIn{
-  to{ opacity:1; transform:translateX(0); }
-}
-
-/* ===========================================================
-   FLOATING ROMANTIC QUOTE CHIP
-   =========================================================== */
-#quote-chip{
-  position:fixed;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%) translateY(20px);
-  max-width:90vw;
-  background:var(--glass-bg);
-  border:1px solid var(--glass-border);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  padding:12px 22px;
-  border-radius:24px;
-  font-weight:600;
-  font-size:0.92rem;
-  color:var(--text-main);
-  box-shadow:0 10px 30px var(--shadow-color);
-  opacity:0;
-  transition:opacity 0.6s ease, transform 0.6s ease;
-  z-index:500;
-  pointer-events:none;
-  text-align:center;
-}
-#quote-chip.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-
-/* ===========================================================
-   CONFETTI + BURST HEARTS (YES explosion)
-   =========================================================== */
-#burst-layer{
-  position:fixed; inset:0; z-index:800; pointer-events:none; overflow:hidden;
-}
-.confetti-piece{
-  position:absolute;
-  top:-5%;
-  width:9px; height:14px;
-  opacity:0.95;
-  animation:confettiFall linear forwards;
-}
-@keyframes confettiFall{
-  0%{ transform:translateY(0) rotate(0deg); opacity:1; }
-  100%{ transform:translateY(110vh) rotate(720deg); opacity:0.4; }
-}
-.burst-heart{
-  position:absolute;
-  font-size:1.6rem;
-  animation:burstOut 1.2s ease-out forwards;
-}
-@keyframes burstOut{
-  0%{ transform:translate(0,0) scale(0.4); opacity:1; }
-  100%{ transform:translate(var(--bx), var(--by)) scale(1.1); opacity:0; }
-}
-
-/* ===========================================================
-   FOOTER
-   =========================================================== */
-.site-footer{
-  margin-top:40px;
-  font-size:0.9rem;
-  color:var(--text-soft);
-  font-weight:600;
-  opacity:0.85;
-}
-
-/* ===========================================================
-   RESPONSIVE
-   =========================================================== */
-@media (max-width:520px){
-  .headline{ font-size:1.5rem; }
-  .glass-card{ padding:22px 16px; border-radius:22px; }
-  .btn{ padding:14px 26px; font-size:0.98rem; }
-  .btn-row{ gap:14px; }
-  #top-controls{ top:10px; right:10px; }
-  .icon-btn{ width:40px; height:40px; font-size:1.05rem; }
-}
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:64px;}
+.nav-logo{display:flex;align-items:center;gap:.6rem;}
+.nav-logo img{height:42px;width:42px;object-fit:cover;border-radius:50%;border:1.5px solid var(--gold);}
+.nav-logo span{font-size:1.2rem;font-weight:800;letter-spacing:2px;color:var(--gold2);}
+.nav-logo span em{font-style:normal;color:var(--gold);font-size:.8rem;opacity:.7;}
+.nav-right{display:flex;gap:.6rem;align-items:center;}
+.cart-btn{background:var(--gold);color:#000;border:none;cursor:pointer;padding:.5rem 1.1rem;border-radius:8px;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:.4rem;}
+.cart-btn:hover{background:var(--gold2);}
+.cart-count{background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;}
+.admin-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.45rem .9rem;border-radius:8px;cursor:pointer;font-size:.82rem;}
+.admin-btn:hover{border-color:var(--gold);color:var(--gold);}
+.hero{padding:3.5rem 1.5rem 2rem;text-align:center;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(201,168,76,0.13) 0%,transparent 70%);}
+.hero-tag{font-size:.72rem;color:var(--gold);letter-spacing:4px;margin-bottom:.6rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(1.8rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:.6rem;}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold3),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{color:var(--muted);font-size:.95rem;max-width:460px;margin:0 auto;}
+.search-wrap{max-width:500px;margin:1.25rem auto 0;position:relative;}
+.search-wrap input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:.65rem 1.3rem .65rem 2.8rem;color:var(--text);font-size:.92rem;outline:none;font-family:inherit;}
+.search-wrap input:focus{border-color:var(--gold);}
+.search-wrap .s-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted);}
+.cats-bar{padding:1.25rem 1.5rem;max-width:1200px;margin:0 auto;}
+.cats-scroll{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none;}
+.cats-scroll::-webkit-scrollbar{display:none;}
+.cat-pill{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:.45rem 1.1rem;border-radius:50px;cursor:pointer;white-space:nowrap;font-size:.82rem;font-weight:600;transition:all .2s;flex-shrink:0;}
+.cat-pill:hover,.cat-pill.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.section{padding:1rem 1.5rem 3rem;max-width:1200px;margin:0 auto;}
+.section-title{font-size:1.2rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem;color:var(--gold2);}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:transform .25s,border-color .25s;display:flex;flex-direction:column;}
+.product-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+.product-img{width:100%;aspect-ratio:4/3;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--border);overflow:hidden;}
+.product-img img{width:100%;height:100%;object-fit:cover;}
+.product-info{padding:1rem;flex:1;display:flex;flex-direction:column;gap:.35rem;}
+.product-cat-badge{font-size:.68rem;color:var(--gold);background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);padding:.18rem .55rem;border-radius:50px;width:fit-content;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.product-name{font-weight:700;font-size:.92rem;}
+.product-desc{font-size:.8rem;color:var(--muted);flex:1;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.65rem;}
+.product-price{font-size:1rem;color:var(--gold2);font-weight:700;}
+.add-cart{background:var(--gold);color:#000;border:none;cursor:pointer;padding:.4rem .85rem;border-radius:7px;font-weight:700;font-size:.8rem;}
+.add-cart:hover{background:var(--gold2);}
+.qty-stepper{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.15rem .3rem;}
+.qty-btn{background:var(--gold);color:#000;border:none;cursor:pointer;width:24px;height:24px;border-radius:6px;font-weight:800;font-size:.95rem;line-height:1;display:flex;align-items:center;justify-content:center;}
+.qty-btn:hover{background:var(--gold2);}
+.qty-btn:disabled{opacity:.4;cursor:not-allowed;}
+.qty-value{min-width:18px;text-align:center;font-weight:700;font-size:.85rem;}
+.cart-item-qty-row{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;}
+.cart-item-subtotal{font-size:.82rem;color:var(--gold2);font-weight:700;}
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--muted);}
+.empty-state .icon{font-size:3rem;margin-bottom:1rem;}
+/* OVERLAY & DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;}
+.overlay.open{display:block;}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,100vw);background:var(--surface);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.drawer-header{padding:1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.drawer-header h2{font-size:1.05rem;font-weight:700;color:var(--gold2);}
+.close-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.4rem;line-height:1;}
+.drawer-body{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.9rem;}
+.cart-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.85rem;display:flex;gap:.85rem;align-items:center;}
+.cart-item-emoji{font-size:1.8rem;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:600;font-size:.85rem;}
+.cart-item-price{font-size:.8rem;color:var(--gold);}
+.cart-item-remove{background:none;border:none;color:var(--danger);cursor:pointer;font-size:1rem;}
+.drawer-footer{padding:1.1rem;border-top:1px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:.9rem;font-weight:700;}
+.cart-total span:last-child{color:var(--gold2);}
+.checkout-btn{width:100%;padding:.95rem;background:var(--gold);color:#000;border:none;border-radius:10px;font-weight:800;font-size:.95rem;cursor:pointer;}
+.checkout-btn:hover{background:var(--gold2);}
+.empty-cart{text-align:center;padding:3rem 1rem;color:var(--muted);}
+/* HISTORY */
+.history-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem;}
+.history-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:.6rem;}
+.history-head-left{display:flex;flex-direction:column;gap:.15rem;}
+.history-date{font-size:.72rem;color:var(--muted);}
+.history-summary{font-size:.85rem;font-weight:700;}
+.history-total{font-size:.85rem;color:var(--gold2);font-weight:700;white-space:nowrap;}
+.history-toggle{font-size:.75rem;color:var(--gold);}
+.history-details{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);flex-direction:column;gap:.4rem;}
+.history-details.open{display:flex;}
+.history-line{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text);gap:.5rem;}
+.history-line span:last-child{color:var(--muted);white-space:nowrap;}
+.history-mode{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.history-actions{display:flex;gap:.5rem;margin-top:.7rem;}
+.history-reorder-btn{flex:1;padding:.5rem;background:var(--gold);color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:.78rem;}
+.history-reorder-btn:hover{background:var(--gold2);}
+.history-clear-wrap{padding:.2rem 1.1rem 1rem;}
+.history-clear-btn{width:100%;padding:.6rem;background:transparent;border:1px solid var(--border);color:var(--danger);border-radius:8px;cursor:pointer;font-size:.8rem;font-family:inherit;}
+.history-clear-btn:hover{border-color:var(--danger);}
+.history-note{font-size:.72rem;color:var(--muted);padding:0 1.1rem 1rem;font-style:italic;}
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;}
+.modal h2{font-size:1.1rem;margin-bottom:1.1rem;color:var(--gold2);}
+.form-group{margin-bottom:.85rem;}
+.form-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.3rem;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;color:var(--text);font-size:.9rem;outline:none;font-family:inherit;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);}
+.form-group textarea{resize:vertical;min-height:65px;}
+.modal-actions{display:flex;gap:.65rem;margin-top:1.1rem;}
+.modal-cancel{flex:1;padding:.7rem;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;cursor:pointer;font-family:inherit;}
+.modal-submit{flex:2;padding:.7rem;background:var(--gold);color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:800;font-size:.92rem;font-family:inherit;}
+/* ADMIN */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:400;display:none;align-items:center;justify-content:center;padding:1rem;}
+#editModal{z-index:500;}
+.admin-overlay.open{display:flex;}
+.admin-panel{background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:1.75rem;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;}
+.admin-panel h2{font-size:1.15rem;margin-bottom:.35rem;color:var(--gold2);}
+.admin-panel>p{color:var(--muted);font-size:.8rem;margin-bottom:1.25rem;}
+.admin-close{float:right;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.4rem;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-tabs{display:flex;gap:.45rem;margin-bottom:1.25rem;}
+.admin-tab{flex:1;padding:.55rem;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--muted);font-family:inherit;}
+.admin-tab.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.add-btn{width:100%;padding:.7rem;background:var(--gold);color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:800;font-size:.9rem;margin-top:.4rem;font-family:inherit;}
+.add-btn:hover{background:var(--gold2);}
+.admin-list{display:flex;flex-direction:column;gap:.55rem;margin-top:.9rem;}
+.admin-item{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:.65rem .9rem;display:flex;align-items:center;justify-content:space-between;}
+.admin-item-info{font-size:.85rem;}
+.admin-item-info span{color:var(--muted);font-size:.75rem;display:block;}
+.del-btn{background:none;border:none;color:var(--danger);cursor:pointer;font-size:.95rem;}
+.edit-btn{background:none;border:none;color:var(--gold);cursor:pointer;font-size:.95rem;margin-right:.3rem;}
+.cat-hint{font-size:.72rem;color:var(--muted);margin-top:.35rem;font-style:italic;}
 </style>
 </head>
 <body>
 
-<!-- ===========================================================
-     PRELOADER
-     =========================================================== -->
-<div id="preloader">
-  <div class="loader-heart">❤️</div>
-  <div class="loader-text">Loading something sweet<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></div>
+<div class="sky-bg" aria-hidden="true">
+  <div class="sky-base"></div>
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="celestial moon"></div>
+  <div class="celestial sun"></div>
+  <div class="shooting-star" style="top:12%;left:70%;animation-delay:0s;"></div>
+  <div class="shooting-star" style="top:25%;left:85%;animation-delay:2.4s;"></div>
+  <div class="shooting-star" style="top:5%;left:40%;animation-delay:4.8s;"></div>
+  <div class="shooting-star" style="top:35%;left:60%;animation-delay:6.5s;"></div>
+  <div class="shooting-star" style="top:18%;left:20%;animation-delay:9s;"></div>
 </div>
 
-<!-- ===========================================================
-     DECORATIVE FIXED LAYERS
-     =========================================================== -->
-<div id="bg-stars" aria-hidden="true"></div>
-<div id="bg-hearts" aria-hidden="true"></div>
-<div id="bg-petals" aria-hidden="true"></div>
-<div id="cursor-sparkles" aria-hidden="true"></div>
-<div id="burst-layer" aria-hidden="true"></div>
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080800' stroke='%23c9a84c' stroke-width='4'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E" alt="Xin Store ET Logo"/>
+    <span>XIN STORE <em>ET</em></span>
+  </div>
+  <div class="nav-right">
+    <button class="admin-btn" onclick="openAdminLogin()">⚙️ Admin Panel</button>
+    <button class="admin-btn" onclick="toggleHistory(true)">📜 My Orders <span class="cart-count" id="historyCount">0</span></button>
+    <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
 
-<!-- ===========================================================
-     TOP CONTROLS: theme + music toggle
-     =========================================================== -->
-<div id="top-controls">
-  <button class="icon-btn" id="musicToggle" title="Toggle music" aria-label="Toggle background music">🔈</button>
-  <button class="icon-btn" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle dark and light mode">🌙</button>
+<div class="hero">
+  <div class="hero-tag">Premium Online Market</div>
+  <h1>Discover <em>Xin Store 07</em> Collection</h1>
+  <p>Providing food items, modern gadgets, premium footwear, elegant apparel, and verified beauty supplies across Ethiopia.</p>
+  <div class="search-wrap">
+    <span class="s-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search for items, styles, or brands..." oninput="handleSearch()"/>
+  </div>
 </div>
 
-<!-- Floating romantic quote chip -->
-<div id="quote-chip"></div>
-
-<!-- ===========================================================
-     MAIN STAGE
-     =========================================================== -->
-<div id="stage">
-
-  <!-- ---------- SCENE 1: LANDING ---------- -->
-  <section class="scene active" id="scene-landing">
-    <div class="eyebrow">a little something</div>
-    <h1 class="headline"><span class="beat">❤️</span> A Tiny Question Just for You <span class="beat">❤️</span></h1>
-    <p class="subtext">🥹 "I've been wanting to ask you something..."</p>
-    <div class="btn-row">
-      <button class="btn btn-primary" id="openQuestionBtn">💌 Open My Question</button>
+<div class="cats-bar">
+  <div class="cats-scroll" id="categoriesBar">
     </div>
-  </section>
+</div>
 
-  <!-- ---------- SCENE 2: THE QUESTION ---------- -->
-  <section class="scene" id="scene-question">
-    <h1 class="headline">🌹 Will You Go on a Date With Me? ❤️🥺</h1>
-    <p class="subtext">💖 "I promise it'll be full of laughter, good food, unforgettable memories, and lots of smiles."</p>
-    <div class="btn-row">
-      <button class="btn btn-yes" id="yesBtn">💖 YES!! 😍</button>
-      <span class="no-anchor"></span>
-      <button class="btn btn-no" id="noBtn">😅 No...</button>
-    </div>
-  </section>
+<div class="section">
+  <div class="section-title" id="sectionTitle">All Products</div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
 
-  <!-- ---------- SCENE 3: YES CELEBRATION ---------- -->
-  <section class="scene" id="scene-yes">
-    <h1 class="headline">🥳 YAYYYYY!!! ❤️❤️❤️</h1>
-    <ul class="msg-list" id="yesMsgList">
-      <li style="animation-delay:0.1s">🥰 You just made my entire day.</li>
-      <li style="animation-delay:0.3s">💖 I honestly can't wait.</li>
-      <li style="animation-delay:0.5s">🌹 This is going to be amazing.</li>
-      <li style="animation-delay:0.7s">💕 Thank you for saying yes.</li>
-      <li style="animation-delay:0.9s">❤️ You have the cutest smile.</li>
-    </ul>
-    <div class="btn-row">
-      <button class="btn btn-primary" id="toPlannerBtn">📍 Let's Plan Our Date</button>
-    </div>
-  </section>
+<div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
 
-  <!-- ---------- SCENE 4: DATE PLANNER ---------- -->
-  <section class="scene" id="scene-planner">
-    <h1 class="headline">📍 Let's Plan the Perfect Date</h1>
-    <div class="glass-card">
-      <div class="field">
-        <label for="locationSelect">📍 Where should we go?</label>
-        <select id="locationSelect">
-          <option value="☕️ Coffee Date">☕️ Coffee Date</option>
-          <option value="🍕 Pizza">🍕 Pizza</option>
-          <option value="🍔 Burger">🍔 Burger</option>
-          <option value="🍣 Sushi">🍣 Sushi</option>
-          <option value="🍿 Cinema">🍿 Cinema</option>
-          <option value="🌳 Park">🌳 Park</option>
-          <option value="🍦 Ice Cream">🍦 Ice Cream</option>
-          <option value="🌅 Sunset Walk">🌅 Sunset Walk</option>
-          <option value="🎡 Fun Fair">🎡 Fun Fair</option>
-          <option value="💖 Anywhere you want">💖 Anywhere you want</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="dateInput">📅 Pick a Date</label>
-        <input type="date" id="dateInput">
-      </div>
-      <div class="field">
-        <label for="timeInput">🕒 Pick a Time</label>
-        <input type="time" id="timeInput">
-      </div>
-      <div class="field">
-        <label for="noteInput">💬 Anything you'd like to do?</label>
-        <textarea id="noteInput" placeholder="Tell me your dream date idea..."></textarea>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h2>Shopping Cart</h2>
+    <button class="close-btn" onclick="toggleCart(false)">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-footer">
+    <div class="cart-total"><span>Total Amount:</span><span id="cartTotalText">0 ETB</span></div>
+    <button class="checkout-btn" onclick="openCheckoutModal()">Proceed to Order</button>
+  </div>
+</div>
+
+<div class="drawer" id="historyDrawer">
+  <div class="drawer-header">
+    <h2>My Order History</h2>
+    <button class="close-btn" onclick="toggleHistory(false)">×</button>
+  </div>
+  <div class="drawer-body" id="historyBody"></div>
+  <div class="history-note">Saved on this device/browser only — not visible to other visitors.</div>
+  <div class="history-clear-wrap">
+    <button class="history-clear-btn" onclick="clearOrderHistory()">🗑️ Clear My Order History</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal" style="max-width:380px;">
+    <h2>🔒 Admin Login</h2>
+    <div class="form-group">
+      <label>Password</label>
+      <div style="position:relative;">
+        <input type="password" id="adminPasswordInput" placeholder="Enter admin password" style="padding-right:2.6rem;" onkeydown="if(event.key==='Enter'){verifyAdminLogin();}"/>
+        <button type="button" id="pwToggleBtn" onclick="toggleAdminPasswordVisibility()" style="position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;">👁️</button>
       </div>
     </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" id="confirmDateBtn">❤️ Confirm Our Date ❤️</button>
+    <div id="adminLoginError" style="display:none;color:var(--danger);font-size:.8rem;margin-bottom:.5rem;">Incorrect password. Please try again.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeAdminLogin()">Cancel</button>
+      <button class="modal-submit" onclick="verifyAdminLogin()">Unlock</button>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ---------- SCENE 5: FINAL CELEBRATION ---------- -->
-  <section class="scene" id="scene-final">
-    <h1 class="headline">🎉 IT'S OFFICIAL!! ❤️</h1>
-    <ul class="msg-list">
-      <li style="animation-delay:0.1s">🥹 I seriously can't wait.</li>
-      <li style="animation-delay:0.25s">🌹 Thank you for making this day special.</li>
-      <li style="animation-delay:0.4s">❤️ You're amazing.</li>
-      <li style="animation-delay:0.55s">💕 See you soon.</li>
-      <li style="animation-delay:0.7s">✨ Until then...</li>
-      <li style="animation-delay:0.85s">😊 Keep smiling.</li>
-      <li style="animation-delay:1s">❤️ Take care.</li>
-      <li style="animation-delay:1.15s">🥰 I'll be counting the days.</li>
-    </ul>
-
-    <div class="glass-card" id="summaryCard">
-      <div class="summary-row"><span class="label">📍 Location</span><span id="sumLocation"></span></div>
-      <div class="summary-row"><span class="label">📅 Date</span><span id="sumDate"></span></div>
-      <div class="summary-row"><span class="label">🕒 Time</span><span id="sumTime"></span></div>
-      <div class="summary-row"><span class="label">💬 Note</span><span id="sumNote"></span></div>
+<div class="modal-overlay" id="editModal">
+  <div class="modal" style="max-width:420px;">
+    <h2>✏️ Edit Product</h2>
+    <div class="form-group">
+      <label>Item Name</label>
+      <input type="text" id="editName"/>
     </div>
+    <div class="form-group">
+      <label>Price (ETB)</label>
+      <input type="number" id="editPrice"/>
+    </div>
+    <div class="form-group">
+      <label>🔗 Paste Image Link</label>
+      <input type="text" id="editImg" placeholder="Paste any image link here, e.g. https://example.com/photo.jpg" oninput="document.getElementById('editImgFile').value='';document.getElementById('editImgPreview').src=this.value;document.getElementById('editImgPreview').style.display=this.value?'block':'none';"/>
+      <div class="cat-hint">Paste a link to any image on the web — it will show as a preview below immediately.</div>
+    </div>
+    <div class="form-group">
+      <label>Or Upload Image From Your Device</label>
+      <input type="file" accept="image/*" id="editImgFile" onchange="document.getElementById('editImg').value='';previewImageFile(this,'editImgPreview')"/>
+      <div class="cat-hint">Uploading a photo here will be used instead of the link above.</div>
+    </div>
+    <div class="form-group">
+      <img id="editImgPreview" style="max-width:100%;border-radius:8px;display:none;border:1px solid var(--border);"/>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeEditProduct()">Cancel</button>
+      <button class="modal-submit" onclick="saveEditProduct()">Save Changes</button>
+    </div>
+  </div>
+</div>
 
-    <p class="site-footer">❤️ Made with love just for you ❤️</p>
-  </section>
+<div class="admin-overlay" id="adminPanel">
+  <div class="admin-panel">
+    <button class="admin-close" onclick="toggleAdmin(false)">×</button>
+    <h2>Dashboard & Inventory</h2>
+    <p>Manage and track products inside your local live memory store.</p>
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="tab-inventory" onclick="switchAdminTab('inventory')">Items Editor</button>
+      <button class="admin-tab" id="tab-add" onclick="switchAdminTab('add')">+ Add New Item</button>
+    </div>
+    <div id="adminContent">
+      <div id="sec-inventory" class="admin-section active">
+        <div class="admin-list" id="adminProductList"></div>
+      </div>
+      <div id="sec-add" class="admin-section">
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="addName"/>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="addCat">
+            <option value="food">Food</option>
+            <option value="electronics">Electronics</option>
+            <option value="shoes">Shoes</option>
+            <option value="clothing">Clothing</option>
+            <option value="beauty">Beauty & Personal Care</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Base Price (ETB)</label>
+          <input type="number" id="addPrice"/>
+        </div>
+        <div class="form-group">
+          <label>🔗 Paste Image Link</label>
+          <input type="text" id="addImg" placeholder="Paste any image link here, e.g. https://example.com/photo.jpg" oninput="document.getElementById('addImgFile').value='';document.getElementById('addImgPreview').src=this.value;document.getElementById('addImgPreview').style.display=this.value?'block':'none';"/>
+          <div class="cat-hint">Paste a link to any image on the web — it will show as a preview below immediately.</div>
+        </div>
+        <div class="form-group">
+          <label>Or Upload Image From Your Device</label>
+          <input type="file" accept="image/*" id="addImgFile" onchange="document.getElementById('addImg').value='';previewImageFile(this,'addImgPreview')"/>
+          <div class="cat-hint">Uploading a photo here will be used instead of the link above.</div>
+        </div>
+        <div class="form-group">
+          <img id="addImgPreview" style="max-width:100%;border-radius:8px;display:none;border:1px solid var(--border);"/>
+        </div>
+        <div class="form-group">
+          <label>Emoji Symbol</label>
+          <input type="text" id="addEmoji" placeholder="📦"/>
+        </div>
+        <button class="add-btn" onclick="addNewProductItem()">Publish Item</button>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal" style="max-width:460px;">
+    <h2>Complete Your Purchase</h2>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="orderName" placeholder="Abebe Kebede"/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number (Telegram/Direct Call)</label>
+      <input type="text" id="orderPhone" placeholder="0911..."/>
+    </div>
+    <div class="form-group">
+      <label>How would you like to get your order?</label>
+      <div style="display:flex;gap:.6rem;margin-top:.3rem;">
+        <button type="button" id="modeDeliveryBtn" class="cat-pill active" style="flex:1;" onclick="setOrderMode('delivery')">🚚 Delivery</button>
+        <button type="button" id="modePickupBtn" class="cat-pill" style="flex:1;" onclick="setOrderMode('pickup')">🏬 Pick up at Piassa</button>
+      </div>
+    </div>
+    <div class="form-group" id="deliveryFields">
+      <label>Delivery Address / Notes (optional — extra landmarks, floor, etc.)</label>
+      <textarea id="orderAddress" placeholder="e.g. Blue gate, 2nd floor"></textarea>
+      <div style="margin-top:.6rem;">
+        <button type="button" class="modal-cancel" style="width:100%;" id="shareLocationBtn" onclick="useMyLocation()">📍 Share My Location (required for delivery)</button>
+      </div>
+      <div class="cat-hint" id="deliveryFeeHint">We require your live location to calculate the delivery fee and find you — typing an address alone is not accepted. Tap the button above and allow location access.</div>
+    </div>
+    <div class="form-group" id="pickupFields" style="display:none;">
+      <div class="cat-hint" style="font-style:normal;color:var(--gold2);">You'll pick up your order at our shop near <strong>Piassa Gergis roundabout</strong>, Addis Ababa. No delivery fee applies.</div>
+    </div>
+    <div class="form-group" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;">
+      <label style="color:var(--gold2);font-weight:700;margin-bottom:.5rem;">Before you order, please agree to the following:</label>
+      <ol style="margin:.3rem 0 .7rem 1.1rem;padding:0;font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem;">
+        <li>Your name, phone number, and location are used only to process and deliver this order.</li>
+        <li>We do not sell or share your personal information with third parties for marketing.</li>
+        <li>Your live location is used only to calculate the delivery distance/fee and help our rider find you.</li>
+        <li>Order details are sent to our internal order system and are only visible to Xin Store 07 staff.</li>
+        <li>You can request that we delete your order history and contact details at any time.</li>
+        <li>Submitting false or duplicate orders to abuse promotions may restrict your access to the store.</li>
+        <li>By placing an order, you confirm the details you provided are accurate to the best of your knowledge.</li>
+      </ol>
+      <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--text);cursor:pointer;">
+        <input type="checkbox" id="agreePrivacy" style="margin-top:.2rem;width:16px;height:16px;flex-shrink:0;"/>
+        <span>I have read and agree to the privacy rules above.</span>
+      </label>
+    </div>
+    <div style="margin: 1rem 0; font-weight: bold; font-size: 1.1rem; color: var(--gold2);" id="modalTotalPay"></div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeCheckoutModal()">Cancel</button>
+      <button class="modal-submit" onclick="submitFinalOrder()">Place Order</button>
+    </div>
+  </div>
 </div>
 
 <script>
-/* =====================================================================
-   STATE / DOM REFERENCES
-   ===================================================================== */
-const scenes = {
-  landing: document.getElementById('scene-landing'),
-  question: document.getElementById('scene-question'),
-  yes: document.getElementById('scene-yes'),
-  planner: document.getElementById('scene-planner'),
-  final: document.getElementById('scene-final'),
+// 30 items per category targeted to Ethiopian consumers. 15% markup automatically counted on base cost. Everything strictly below 30,000 ETB.
+const products = {
+  // --- FOOD CATEGORY (30 items) ---
+  "f1": { name: "Premium Teff (Sergegna) - 25kg", cat: "food", price: Math.round(2400 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "High quality combined white and brown Teff grain for traditional Injera." },
+  "f2": { name: "Pure White Teff - 25kg", cat: "food", price: Math.round(3100 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&auto=format&fit=crop&q=60", desc: "Super clean luxury Magna white teff grain harvested from Gojjam." },
+  "f3": { name: "Zuria Sunflower Cooking Oil - 5L", cat: "food", price: Math.round(950 * 1.15), emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Fortified premium multi-purpose sunflower vegetable oil." },
+  "f4": { name: "Chef's Choice Cooking Oil - 3L", cat: "food", price: Math.round(620 * 1.15), emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Popular brand palm olein liquid frying oil for daily cooking." },
+  "f5": { name: "Kibe (Traditional Spiced Butter) - 1kg", cat: "food", price: Math.round(1100 * 1.15), emoji: "🧈", img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&auto=format&fit=crop&q=60", desc: "Rich fragrant traditional spiced butter perfect for Doro Wat & Kitfo." },
+  "f6": { name: "Tomoca Ground Coffee Pack - 500g", cat: "food", price: Math.round(340 * 1.15), emoji: "☕", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&auto=format&fit=crop&q=60", desc: "Legendary local roasted dark Ethiopian Arabica blend coffee premium package." },
+  "f7": { name: "Abyssinia Premium Honey - 1kg", cat: "food", price: Math.round(480 * 1.15), emoji: "🍯", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&auto=format&fit=crop&q=60", desc: "Organic pure golden organic honey sourced straight from Gojjam forests." },
+  "f8": { name: "Traditional White Honey (Gonder) - 1kg", cat: "food", price: Math.round(750 * 1.15), emoji: "🍯", img: "https://images.unsplash.com/photo-1471943311424-646960669fba?w=400&auto=format&fit=crop&q=60", desc: "Rare high-altitude smooth white honey known for its health values." },
+  "f9": { name: "Buna Board Espresso Coffee Beans - 1kg", cat: "food", price: Math.round(590 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&auto=format&fit=crop&q=60", desc: "Export grade medium-roasted whole bean specialty coffee from Yirgacheffe." },
+  "f10": { name: "Shuro Powder (Spiced Chickpea) - 1kg", cat: "food", price: Math.round(280 * 1.15), emoji: "🥘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Meticulously mixed authentic homemade spiced chickpea powder for Shiro Wat." },
+  "f11": { name: "Berbere Spiced Red Pepper - 1kg", cat: "food", price: Math.round(390 * 1.15), emoji: "🌶️", img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&auto=format&fit=crop&q=60", desc: "Aromatic extra hot premium red pepper chili spice mixture blend." },
+  "f12": { name: "Mitin Shiro Premium Blend - 1kg", cat: "food", price: Math.round(350 * 1.15), emoji: "🥘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "High-grade seasoned chickpea and split pea flour blend for quick gourmet cooking." },
+  "f13": { name: "Mekelesha Finely Ground Wot Spice - 250g", cat: "food", price: Math.round(180 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400&auto=format&fit=crop&q=60", desc: "Essential finishing aromatic spice blend added right before serving stews." },
+  "f14": { name: "Pasta Zara Imported Pack - 5kg Bulk", cat: "food", price: Math.round(680 * 1.15), emoji: "🍝", img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&auto=format&fit=crop&q=60", desc: "High-quality hard durum semolina pasta imported from Italy." },
+  "f15": { name: "Premium Basmati Rice - 5kg Pack", cat: "food", price: Math.round(850 * 1.15), emoji: "🍚", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&auto=format&fit=crop&q=60", desc: "Long grain aromatic white basmati rice perfect for festive dinners." },
+  "f16": { name: "Local Whole Wheat Flour - 10kg", cat: "food", price: Math.round(1100 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "Stone ground high fiber local whole wheat flour safe for daily bread." },
+  "f17": { name: "Anchor Fortified Powder Milk - 800g Tint", cat: "food", price: Math.round(920 * 1.15), emoji: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&auto=format&fit=crop&q=60", desc: "Full cream instant powder milk fortified with essential vitamins." },
+  "f18": { name: "Coast Instant Milk Powder Bag - 400g", cat: "food", price: Math.round(490 * 1.15), emoji: "🥛", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&auto=format&fit=crop&q=60", desc: "Rich and creamy instant milk solubility choice for tea and macchiato." },
+  "f19": { name: "Desta Sugar Local Crystals - 5kg Bag", cat: "food", price: Math.round(550 * 1.15), emoji: "🍬", img: "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400&auto=format&fit=crop&q=60", desc: "Refined pure sugar crystals standard essential for household kitchens." },
+  "f20": { name: "Mama Tomato Paste Big Can - 800g", cat: "food", price: Math.round(210 * 1.15), emoji: "🥫", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&auto=format&fit=crop&q=60", desc: "Rich thick double concentrated real tomato paste paste option." },
+  "f21": { name: "Aroma Imported Extra Virgin Olive Oil - 1L", cat: "food", price: Math.round(890 * 1.15), emoji: "🫒", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "First cold pressed natural healthy extra virgin olive oil." },
+  "f22": { name: "Local Roasted Barley Kollo - 1kg Bag", cat: "food", price: Math.round(190 * 1.15), emoji: "🍿", img: "https://images.unsplash.com/photo-1600189020840-e9ea185b179d?w=400&auto=format&fit=crop&q=60", desc: "Crunchy traditional roasted snack barley mixed with safflower seeds." },
+  "f23": { name: "Nutella Chocolate Spread Big Jar - 750g", cat: "food", price: Math.round(640 * 1.15), emoji: "🍫", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&auto=format&fit=crop&q=60", desc: "Creamy hazelnut cocoa spread popular among kids and breakfast treats." },
+  "f24": { name: "Lipton Yellow Label Tea Bags - 100 Count", cat: "food", price: Math.round(310 * 1.15), emoji: "🫖", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop&q=60", desc: "Classic rich black tea blend bags for morning gatherings and traditional tea." },
+  "f25": { name: "Local Spiced Salt Mix - 500g Pack", cat: "food", price: Math.round(90 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1518110168406-8d4849ec4ad9?w=400&auto=format&fit=crop&q=60", desc: "Iodized table salt combined with traditional garlic, ginger, and basil hints." },
+  "f26": { name: "Almarai Processed Cheese Triangles", cat: "food", price: Math.round(160 * 1.15), emoji: "🧀", img: "https://images.unsplash.com/photo-1528279027-68f0d7fce963?w=400&auto=format&fit=crop&q=60", desc: "Smooth creamy spreadable cheese portions beloved for quick breakfast rolls." },
+  "f27": { name: "Premium Red Lentils (Misir) - 2kg Bag", cat: "food", price: Math.round(360 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Split red lentils sorted completely clean for making savory Misir Wot." },
+  "f28": { name: "Premium Green Lentils (Defen Misir) - 2kg", cat: "food", price: Math.round(290 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "Nutritious whole brown/green lentils rich in fiber and proteins." },
+  "f29": { name: "Oat Clif Breakfast Oats - 1kg Box", cat: "food", price: Math.round(380 * 1.15), emoji: "🥣", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=60", desc: "Instant quick-cooking rolled oats choice for healthy morning meals." },
+  "f30": { name: "Assorted Soft Biscuits Box - 24 Pack", cat: "food", price: Math.round(450 * 1.15), emoji: "🍪", img: "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=400&auto=format&fit=crop&q=60", desc: "Sweet crunchy treats pack excellent for school children lunches or snack time." },
+
+  // --- ELECTRONICS CATEGORY (30 items) ---
+  "e1": { name: "Beecaro 160W Bluetooth Bass Speaker", cat: "electronics", price: Math.round(16500 * 1.15), emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Super loud portable active Bluetooth wireless outdoor party sound system." },
+  "e2": { name: "Oraimo FreePods 4 Wireless Earbuds", cat: "electronics", price: Math.round(4200 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Original true wireless active noise canceling earbuds with massive playback battery life." },
+  "e3": { name: "Anker PowerCore 20,000mAh Power Bank", cat: "electronics", price: Math.round(3800 * 1.15), emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "High speed durable power bank essential for mobile users during outages." },
+  "e4": { name: "Laptop Power Bank Max 50K Mah", cat: "electronics", price: Math.round(22000 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&auto=format&fit=crop&q=60", desc: "Heavy capacity universal charging station backup source for modern laptops." },
+  "e5": { name: "Xiaomi Redmi Note 13 Pro 4G Charger", cat: "electronics", price: Math.round(1900 * 1.15), emoji: "⚡", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "67W fast charging original adapter with solid Type-C interface wire." },
+  "e6": { name: "Samsung Galaxy Fit 3 Smart Band", cat: "electronics", price: Math.round(5900 * 1.15), emoji: "⌚", img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&auto=format&fit=crop&q=60", desc: "Elegant fitness tracker displaying heart rate updates and chat alerts." },
+  "e7": { name: "Ucom USB Dual Computer PC Joystick", cat: "electronics", price: Math.round(2200 * 1.15), emoji: "🎮", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=60", desc: "Plug and play dual vibration wired gamepad controllers for arcade lovers." },
+  "e8": { name: "Anti-Theft Laptop Backpack with USB Port", cat: "electronics", price: Math.round(3199 * 1.15), emoji: "🎒", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=60", desc: "Waterproof secure tech compartment bag with an integrated charging dock route." },
+  "e9": { name: "Fantech RGB Mechanical Keyboard", cat: "electronics", price: Math.round(3400 * 1.15), emoji: "⌨️", img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=60", desc: "Tactile clicky switches with beautiful customizable breathing neon background lights." },
+  "e10": { name: "Logitech M170 Wireless Mouse", cat: "electronics", price: Math.round(1200 * 1.15), emoji: "🖱️", img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&auto=format&fit=crop&q=60", desc: "Simple reliable 2.4Ghz standard office ergonomic scroll controller." },
+  "e11": { name: "JBL Tune 510BT Wireless Headphones", cat: "electronics", price: Math.round(5600 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=60", desc: "Famous Pure Bass on-ear audio headset with long comfy listening pads." },
+  "e12": { name: "Hikvision 1080P USB Web Camera", cat: "electronics", price: Math.round(2900 * 1.15), emoji: "📷", img: "https://images.unsplash.com/photo-1600541519463-f60ab4a0d8c4?w=400&auto=format&fit=crop&q=60", desc: "High-definition streaming cam perfect for online zoom meetings or remote jobs." },
+  "e13": { name: "Sandisk Ultra 128GB Flash Drive", cat: "electronics", price: Math.round(1400 * 1.15), emoji: "💽", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "USB 3.0 ultra fast data transfers for documents, movies, and backups." },
+  "e14": { name: "WD Elements 1TB External Hard Drive", cat: "electronics", price: Math.round(6200 * 1.15), emoji: "💾", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&auto=format&fit=crop&q=60", desc: "Shockproof slim layout storage drive for safe mass file archives." },
+  "e15": { name: "Boyo BY-M1 Omnidirectional Lapel Mic", cat: "electronics", price: Math.round(1800 * 1.15), emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Clip-on condenser microphone for crystal clear tik-tok videos or content making." },
+  "e16": { name: "Tenda Wireless Wifi Router 3-Antenna", cat: "electronics", price: Math.round(2800 * 1.15), emoji: "🌐", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&auto=format&fit=crop&q=60", desc: "High-speed broadband network coverage router for home or small cafes." },
+  "e17": { name: "HDMI to VGA Premium Cable Converter", cat: "electronics", price: Math.round(600 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Connect modern laptops easily to older university project digital screens." },
+  "e18": { name: "Universal Multi-Plug Extension Cord 5M", cat: "electronics", price: Math.round(1100 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty surge protection board multi socket connector safe for house devices." },
+  "e19": { name: "Ring Light 14-Inch with Studio Stand", cat: "electronics", price: Math.round(3900 * 1.15), emoji: "💡", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "3 lighting color options perfect for modern beauty shops or online vloggers." },
+  "e20": { name: "Sony SRS-XB100 Compact Speaker", cat: "electronics", price: Math.round(7500 * 1.15), emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Mini crisp waterproof clear traveling speaker sound capsule with punchy lows." },
+  "e21": { name: "Oraimo Toast 10 Premium Slim Powerbank", cat: "electronics", price: Math.round(2100 * 1.15), emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "Ultra thin 10000mAh dual output cell easily sliding in a light pocket." },
+  "e22": { name: "Apple 20W Fast USB-C Power Adapter", cat: "electronics", price: Math.round(2500 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "Original quick delivery wall brick charger for all premium iPhone models." },
+  "e23": { name: "Digital Precise Kitchen Scale", cat: "electronics", price: Math.round(950 * 1.15), emoji: "⚖️", img: "https://images.unsplash.com/photo-1603796846097-bee99e4a60c9?w=400&auto=format&fit=crop&q=60", desc: "Measures precisely from 1g to 10kg. Great tool for cafe or home bakeries." },
+  "e24": { name: "Baseus Magnetic Car Phone Holder", cat: "electronics", price: Math.round(1350 * 1.15), emoji: "🧲", img: "https://images.unsplash.com/photo-1584438784894-089d6a128f3e?w=400&auto=format&fit=crop&q=60", desc: "Strong heavy dashboard clip mount secure safe for Ride/Feres taxi drivers." },
+  "e25": { name: "Bluetooth Selfie Stick & Mini Tripod", cat: "electronics", price: Math.round(1600 * 1.15), emoji: "🤳", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "Extendable hand stand with remote trigger control clicker for group photos." },
+  "e26": { name: "Type-C OTG Fast Flash Card Reader", cat: "electronics", price: Math.round(650 * 1.15), emoji: "💾", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "Move camera files or phone documents direct without turning computers on." },
+  "e27": { name: "Feres Taxi LED Dashboard Light Indicator", cat: "electronics", price: Math.round(1200 * 1.15), emoji: "🚕", img: "https://images.unsplash.com/photo-1549887534-1541e9326642?w=400&auto=format&fit=crop&q=60", desc: "Bright glowing green interior dashboard window signal block for drivers." },
+  "e28": { name: "Rechargeable LED Desk Study Lamp", cat: "electronics", price: Math.round(1850 * 1.15), emoji: "💡", img: "https://images.unsplash.com/photo-1532372320978-9b4d7a92b24d?w=400&auto=format&fit=crop&q=60", desc: "Eye-protection reading light featuring full operational battery during line failures." },
+  "e29": { name: "Wireless Bluetooth Earbuds Clear Case", cat: "electronics", price: Math.round(2300 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Futuristic see-through battery shell glowing audio design budget buds." },
+  "e30": { name: "Boya Shotgun Mic for Smartphone Camera", cat: "electronics", price: Math.round(4100 * 1.15), emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Professional directional microphone capturing rich upfront clean media dialogue." },
+
+  // --- SHOES CATEGORY (30 items) ---
+  "s1": { name: "Nike Air Max DN Premium Sneaker", cat: "shoes", price: Math.round(7500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Master quality newest high cushion daily walking performance footwear." },
+  "s2": { name: "Converse All Star High Smooth Leather", cat: "shoes", price: Math.round(7500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Premium grade smooth leather variant of the classic evergreen sneakers." },
+  "s3": { name: "Columbia Waterproof Hiking Boots", cat: "shoes", price: Math.round(8999 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty master quality outdoor weather tracking and climbing shoes." },
+  "s4": { name: "Adidas ADI2000 Retro Street Shoes", cat: "shoes", price: Math.round(5500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Thick padded casual skate street fashion sneakers popular in Merkato." },
+  "s5": { name: "Nike Air Force 1 Mid Triple Black", cat: "shoes", price: Math.round(8999 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "All black solid high quality legendary leather sneaker model." },
+  "s6": { name: "Zara Original Unisex Summer Slides", cat: "shoes", price: Math.round(2999 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable stylish minimal design slip on slides for casual street wear." },
+  "s7": { name: "Gucci Classic Flat Women Shoes", cat: "shoes", price: Math.round(2999 * 1.15), emoji: "🥿", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Elegant designer pattern ballerina style office flats for women." },
+  "s8": { name: "Aldo Black Premium Men Leather Flats", cat: "shoes", price: Math.round(12000 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Luxury master quality genuine leather formal executive suit dressing shoes." },
+  "s9": { name: "New Balance 530 Active Retro Runner", cat: "shoes", price: Math.round(6500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Extremely lightweight mesh running sneakers vintage athletic choice." },
+  "s10": { name: "Timberland Black Waterproof High Boots", cat: "shoes", price: Math.round(10000 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Premium master quality rugged winter leather boots for men style." },
+  "s11": { name: "Nike Air Jordan 1 Retro High Top", cat: "shoes", price: Math.round(6999 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "High top culture iconic basketball sneakers color blocking models." },
+  "s12": { name: "Lacoste Casual White Trim Loafers", cat: "shoes", price: Math.round(8000 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Premium smart casual soft luxury walking shoes displaying classic crocodile logo." },
+  "s13": { name: "Oxdans Skechers Women Air Sneakers", cat: "shoes", price: Math.round(2200 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Soft foam memory base lightweight shoes for women standing for long hours." },
+  "s14": { name: "Classic Soft Genuine Leather Sandals", cat: "shoes", price: Math.round(2500 * 1.15), emoji: "👡", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable breathable open leather casual footwear suitable for warm days." },
+  "s15": { name: "Naked Wolfe High Platform Women Luxury", cat: "shoes", price: Math.round(5000 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Chunky trendy high platform statement design fashion sneakers." },
+  "s16": { name: "Merrall Peak Master Quality Hiking Shoes", cat: "shoes", price: Math.round(10000 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Extra grip professional outdoor adventure trail tracking gear." },
+  "s17": { name: "Caterpillar Rugged Suede Work Boots", cat: "shoes", price: Math.round(9500 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Durable steel toe heavy security build suede work shoes." },
+  "s18": { name: "Puma Suede Classic Lifestyle Sneakers", cat: "shoes", price: Math.round(4800 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Simple clean profile classic daily wear casual campus shoes." },
+  "s19": { name: "Vans Old Skool Canvas Black/White", cat: "shoes", price: Math.round(3900 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Low top lace up skateboarding canvas sneakers loved by youths." },
+  "s20": { name: "Clarks Smart Suede Men Desert Boots", cat: "shoes", price: Math.round(7800 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Premium ankle length smart casual real authentic suede men dressing pairs." },
+  "s21": { name: "Crocs Classic Comfortable Clogs", cat: "shoes", price: Math.round(1900 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Waterproof ultimate relax breathability slide clogs for indoor/outdoor use." },
+  "s22": { name: "Asics Gel-Kayano Stability Running Shoes", cat: "shoes", price: Math.round(8500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "High tier orthopedic sports cushioning gym and marathon shoe pairs." },
+  "s23": { name: "Elegant Chunky Block Heels for Women", cat: "shoes", price: Math.round(3500 * 1.15), emoji: "👠", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Gorgeous sturdy heel formal event party shoe pairs for wedding events." },
+  "s24": { name: "Birkenstock Style Buckle Cork Sandals", cat: "shoes", price: Math.round(2400 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Ergonomic leather cork sole slip on slippers contouring to foot shape." },
+  "s25": { name: "Dr. Martens Leather 8-Eye High Boots", cat: "shoes", price: Math.round(11500 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Thick sole punk alternative fashion heavy luxury real leather boots." },
+  "s26": { name: "Reebok Classic Leather Retro Sneakers", cat: "shoes", price: Math.round(5200 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Clean all-white comfortable traditional workout athleisure sneakers." },
+  "s27": { name: "Tommy Hilfiger Soft Slip-On Loafers", cat: "shoes", price: Math.round(6800 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Lightweight flexible canvas driver moccasins for casual driving convenience." },
+  "s28": { name: "Under Armour Knit Training Gym Shoes", cat: "shoes", price: Math.round(5900 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Breathable stretch weave training sneakers with responsive ground control." },
+  "s29": { name: "Kids Light-Up Colorful Sport Sneakers", cat: "shoes", price: Math.round(1800 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Fun flashing LED lights comfort sports active shoes for children." },
+  "s30": { name: "Traditional Knit Accent Modern Loafers", cat: "shoes", price: Math.round(3200 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Unique local fusion leather loafers integrated with Habesha cultural woven arts." },
+
+  // --- CLOTHING CATEGORY (30 items) ---
+  "c1": { name: "Original Ethiopia National Team Jersey", cat: "clothing", price: Math.round(3500 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Premium dry-fit green/yellow official local soccer team wear design." },
+  "c2": { name: "Elegant Bodycon Women's Velvet Dress", cat: "clothing", price: Math.round(4500 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Stunning curve fitting luxury dress choice for high-end dinner events." },
+  "c3": { name: "Premium Thick Knit Winter Sweater", cat: "clothing", price: Math.round(3400 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Heavy fabric high neck warm winter sweater perfect for Addis cold seasons." },
+  "c4": { name: "Turkish Abaya Luxury Muslim Dress", cat: "clothing", price: Math.round(7999 * 1.15), emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "Beautifully styled high-end imported fabric loose fitting modest gown code." },
+  "c5": { name: "Modern Habesha Kemis Cultural Fusion", cat: "clothing", price: Math.round(18000 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Handwoven pure Ethiopian cotton featuring gorgeous modern golden Tilet borders." },
+  "c6": { name: "Premium Quality Unisex Black Hoodie", cat: "clothing", price: Math.round(3900 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Ultra thick heavy cotton fleece cozy hoodie with front kangaroo pocket." },
+  "c7": { name: "Argentina Original Three-Star Jersey", cat: "clothing", price: Math.round(2999 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Official world cup celebration edition dry fit athletic fan shirt." },
+  "c8": { name: "Men's Classic Slim Fit Denim Jacket", cat: "clothing", price: Math.round(4800 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Durable authentic vintage indigo wash denim jeans outer jacket layer." },
+  "c9": { name: "Women's Wide Leg Summer Jumpsuit", cat: "clothing", price: Math.round(5200 * 1.15), emoji: "🩱", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&auto=format&fit=crop&q=60", desc: "Breathable lightweight complete one piece fashionable lounge attire." },
+  "c10": { name: "Real Leather Black Jacket (Local Build)", cat: "clothing", price: Math.round(14500 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=60", desc: "100% genuine premium Ethiopian sheep leather biker custom tailored jacket." },
+  "c11": { name: "Men's Casual Stretch Chino Pants", cat: "clothing", price: Math.round(2800 * 1.15), emoji: "👖", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&auto=format&fit=crop&q=60", desc: "Smart office casual multi utility premium cotton straight khaki slacks." },
+  "c12": { name: "Unisex Oversized Minimalist T-Shirt", cat: "clothing", price: Math.round(1499 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Heavyweight drop shoulder plain drop streetwear essential shirt." },
+  "c13": { name: "Premium Silk Female Pajama Lounge Set", cat: "clothing", price: Math.round(3200 * 1.15), emoji: "👚", img: "https://images.unsplash.com/photo-1562572159-4ebcd318f4dd?w=400&auto=format&fit=crop&q=60", desc: "Ultra smooth satin nightgown and pajama set comfortable for sleeping." },
+  "c14": { name: "Men's Luxury Cotton Formal White Shirt", cat: "clothing", price: Math.round(3100 * 1.15), emoji: "👔", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Easy iron corporate dress shirt crisp sharp collar profile." },
+  "c15": { name: "Women's Elegant Floral Pleated Maxi Skirt", cat: "clothing", price: Math.round(3700 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&auto=format&fit=crop&q=60", desc: "Flowy elastic high waist long skirt carrying attractive colorful print accents." },
+  "c16": { name: "Complete Fleece Tracksuit Set (2 Piece)", cat: "clothing", price: Math.round(5700 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Matching active pullover and joggers kit supreme for gym running loops." },
+  "c17": { name: "Traditional Ethiopian Cotton Scarf (Netela)", cat: "clothing", price: Math.round(1200 * 1.15), emoji: "🧣", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Fine white cotton shawl with brilliant colorful handmade border detailing." },
+  "c18": { name: "Men's Comfort Fit Cargo Combat Shorts", cat: "clothing", price: Math.round(2300 * 1.15), emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Multi pocket rugged outdoor tactical casual shorts for tracking trips." },
+  "c19": { name: "Kids Heavy Winter Padded Puffer Coat", cat: "clothing", price: Math.round(3999 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Warm synthetic down insulation windbreaker jacket shielding kids safe." },
+  "c20": { name: "Women's Square Neck Casual Knit Top", cat: "clothing", price: Math.round(2500 * 1.15), emoji: "👚", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Ribbed flexible slim fit blouse layer pairing nicely with denim lines." },
+  "c21": { name: "Men's Smart Fit Blazer Outer Jacket", cat: "clothing", price: Math.round(8500 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Tailored modern look single breasted suit jacket suited for functions." },
+  "c22": { name: "High Waist Stretch Blue Jeans for Her", cat: "clothing", price: Math.round(3400 * 1.15), emoji: "👖", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=60", desc: "Premium elastic recovery classic denim jeans accentuating styles." },
+  "c23": { name: "Unisex Cotton Summer Beach Short Sleeve", cat: "clothing", price: Math.round(2200 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Lightweight Cuban collar breezy shirt boasting attractive tropical patterns." },
+  "c24": { name: "Knitted Long Sleeve Cardigan Sweater", cat: "clothing", price: Math.round(3800 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Open front soft loose layout sweater drape excellent for layering wardrobe." },
+  "c25": { name: "Maternity Comfortable Belly Support Belt", cat: "clothing", price: Math.round(4500 * 1.15), emoji: "🤰", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Postpartum recovery body wrap brace assisting new mothers safety." },
+  "c26": { name: "Cute Baby Organic Cotton Romper Kit", cat: "clothing", price: Math.round(3300 * 1.15), emoji: "👶", img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&auto=format&fit=crop&q=60", desc: "Soft snap button closure newborn bodysuit non irritating dye mix." },
+  "c27": { name: "Men's Athletic Gym Performance Shorts", cat: "clothing", price: Math.round(1600 * 1.15), emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Sweat wicking built-in liner athletic running short trunks with split hem." },
+  "c28": { name: "Muslim Plain Hijab Chiffon Scarf Bundle", cat: "clothing", price: Math.round(1500 * 1.15), emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "3 pack versatile breathable lightweight Georgette fabric multi color hijabs." },
+  "c29": { name: "Classic Trench Overcoat Premium Wool", cat: "clothing", price: Math.round(12000 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Long elegant double breasted winter coat structure providing warmth styling." },
+  "c30": { name: "Traditional Lion Motif Black Graphic Tee", cat: "clothing", price: Math.round(1300 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Stunning historical Judah lion artwork golden printed on rich local black cotton." },
+
+  // --- BEAUTY CATEGORY (30 items) ---
+  "b1": { name: "CeraVe Hydrating Facial Cleanser Big", cat: "beauty", price: Math.round(3200 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Dermatologist recommended non foaming wash removing makeup dirt layers safely." },
+  "b2": { name: "The Ordinary Niacinamide 10% Serum", cat: "beauty", price: Math.round(2100 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Highly demanded active formula reducing blemish appearances balancing oil skin." },
+  "b3": { name: "COSRX Advanced Snail 96 Mucin Power", cat: "beauty", price: Math.round(3600 * 1.15), emoji: "🐌", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Korean skincare holy grail essence repairing damaged skin deeply moisturizing." },
+  "b4": { name: "Dior Sauvage Elixir Intense Perfume", cat: "beauty", price: Math.round(18500 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Premium grade master oil long lasting aromatic cologne luxury fragrance box." },
+  "b5": { name: "La Roche-Posay Anthelios SPF 50+", cat: "beauty", price: Math.round(3900 * 1.15), emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Ultra light fluid fluid high guard face shield protection against harsh sun lines." },
+  "b6": { name: "Maybelline SuperStay Matte Ink Lipstick", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "💄", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=60", desc: "Up to 16 hour transfer proof intense liquid bold lip stain option." },
+  "b7": { name: "Dr. Rashel Vitamin C Skin Brightening Kit", cat: "beauty", price: Math.round(2800 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Complete 5-in-1 combo consisting cleanser, toner, serum, face cream products." },
+  "b8": { name: "Black Castor Oil Organic Hair Growth", cat: "beauty", price: Math.round(1200 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "100% natural pure local cold pressed oil strengthening modern curly hair strands." },
+  "b9": { name: "Neutrogena Hydro Boost Water Gel 50ml", cat: "beauty", price: Math.round(2900 * 1.15), emoji: "💧", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hyaluronic acid charged refreshing fast absorption lock cream base." },
+  "b10": { name: "Garnier SkinActive Micellar Cleansing Water", cat: "beauty", price: Math.round(1450 * 1.15), emoji: "💧", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "All-in-1 makeup remover lifting residue without hard rubbing actions." },
+  "b11": { name: "Anua Heartleaf 77% Soothing Facial Toner", cat: "beauty", price: Math.round(3800 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Calming toner popular for reducing redness irritation acne prone areas." },
+  "b12": { name: "Beauty of Joseon Relief Sun Rice Sunscreen", cat: "beauty", price: Math.round(3100 * 1.15), emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Creamy organic rice extract base non sticky zero white cast sunscreen choice." },
+  "b13": { name: "Paula's Choice Liquid Exfoliant 2% BHA", cat: "beauty", price: Math.round(4900 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Salicylic acid solution clear blackheads pores smoothing skin tones completely." },
+  "b14": { name: "Shea Butter Raw Unrefined Bulk - 1kg", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "🧈", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Pure organic yellow body butter excellent for healing dry stretch marks stretch lines." },
+  "b15": { name: "Professional 32-Piece Makeup Brush Set", cat: "beauty", price: Math.round(2700 * 1.15), emoji: "🖌️", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "Soft synthetic fibers handles including beauty leather traveling bag case accessory." },
+  "b16": { name: "Huda Beauty Matte Obsessions Palette", cat: "beauty", price: Math.round(3400 * 1.15), emoji: "🎨", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "9 highly pigmented warm neutral daily makeup looks shadow compact collection." },
+  "b17": { name: "Mielle Rosemary Mint Hair Strength Oil", cat: "beauty", price: Math.round(2400 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Biotin infused active organic hair oil boosting scalp health edge growth." },
+  "b18": { name: "Cetaphil Gentle Skin Cleanser 500ml", cat: "beauty", price: Math.round(3600 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hypoallergenic soap free wash suitable for highly sensitive skin profiles." },
+  "b19": { name: "Victoria's Secret Bare Vanilla Body Mist", cat: "beauty", price: Math.round(2200 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Sweet cozy vanilla fragrance cloud body splash loved for daily refreshes." },
+  "b20": { name: "Axe Dark Temptation Deodorant Pack of 3", cat: "beauty", price: Math.round(1950 * 1.15), emoji: "💨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "48 hour high protection chocolate essence men aerosol body spray value." },
+  "b21": { name: "The Body Shop Tea Tree Facial Wash", cat: "beauty", price: Math.round(2500 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Purifying targeted gel wash ideal for controlling active breakout marks blemishes." },
+  "b22": { name: "L'Oreal Paris Infallible 24H Foundation", cat: "beauty", price: Math.round(2800 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "High coverage breathable liquid base control setting comfortable matte finishes." },
+  "b23": { name: "Olga Plex No.3 Hair Perfector Repair", cat: "beauty", price: Math.round(4200 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Deep structural hair bond building pre-shampoo premium care fluid cream." },
+  "b24": { name: "Original Jade Roller & Gua Sha Tool Set", cat: "beauty", price: Math.round(950 * 1.15), emoji: "💚", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Natural cooling gemstone massage rollers lifting face puffy appearances." },
+  "b25": { name: "Advanced 24k Gold Collagen Eye Patches", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "60 gel masks reducing under eye dark circles fine line stresses." },
+  "b26": { name: "Sadoer Organic Aloe Vera Soothing Gel", cat: "beauty", price: Math.round(650 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "99% pure hydration aloe soothing extract calming sun irritated skin layers." },
+  "b27": { name: "Eucerin Roughness Relief Body Lotion", cat: "beauty", price: Math.round(3450 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Urea enriched specialized dry scaling skin intensive therapy cream." },
+  "b28": { name: "Dr Teal's Pure Epsom Salt Soak Lavender", cat: "beauty", price: Math.round(1800 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&auto=format&fit=crop&q=60", desc: "Aromatic therapeutic bath crystal salt relaxing sore muscles stress lines." },
+  "b29": { name: "PanOxyl Acne Foaming Wash 10% Benzoyl", cat: "beauty", price: Math.round(3300 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Maximum strength wash killing acne causing bacteria instantly on contact paths." },
+  "b30": { name: "Aztec Secret Indian Healing Clay Mask", cat: "beauty", price: Math.round(2300 * 1.15), emoji: "🏺", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "100% natural calcium bentonite deep pore clay clearing facial oils." }
 };
 
-function goToScene(key){
-  const current = document.querySelector('.scene.active');
-  const next = scenes[key];
-  if(!current || current === next) return;
-  current.classList.add('leaving');
-  current.classList.remove('active');
-  setTimeout(()=>{ current.classList.remove('leaving'); }, 500);
-  requestAnimationFrame(()=>{
-    next.classList.add('active');
-    next.scrollIntoView({behavior:'smooth', block:'start'});
-  });
-}
+let cart = {};
+let activeCategory = 'all';
 
-/* =====================================================================
-   AUDIO — procedurally generated with Web Audio API (no external files)
-   ===================================================================== */
-let audioCtx = null;
-let musicEnabled = false;
-let ambientNodes = null;
+// --- Telegram order notifications ---
+// The token/chat ID below are base64-encoded so they don't show up as plain
+// text if someone skims the page source. This is light obscurity only, NOT
+// real security — see the note further down about why.
+const _TB = "ODgzNDYxNDk4NjpBQUVoRGZXVXJkMkFlNGJMeXJvYS1ZQmQxSC0tRmNRc1FoVQ==";
+const _TC = "NjM1ODc0Mzk1OQ==";
+const TELEGRAM_BOT_TOKEN = atob(_TB);
+const TELEGRAM_CHAT_ID = atob(_TC);
 
-function getCtx(){
-  if(!audioCtx){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+async function sendOrderToTelegram(orderText) {
+  if (!TELEGRAM_CHAT_ID) {
+    console.warn("Telegram chat ID not set — skipping order notification.");
+    return;
   }
-  return audioCtx;
-}
-
-// Short cute UI sound: soft "pop" / "chime"
-function playChime(freqs = [660, 880], duration = 0.28){
-  try{
-    const ctx = getCtx();
-    if(ctx.state === 'suspended') ctx.resume();
-    const now = ctx.currentTime;
-    freqs.forEach((f, i)=>{
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = f;
-      gain.gain.setValueAtTime(0, now + i*0.06);
-      gain.gain.linearRampToValueAtTime(0.15, now + i*0.06 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.06 + duration);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now + i*0.06);
-      osc.stop(now + i*0.06 + duration + 0.05);
+  try {
+    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: orderText,
+        parse_mode: "HTML"
+      })
     });
-  }catch(e){ /* audio not available, fail silently */ }
+  } catch (err) {
+    console.error("Failed to send order to Telegram:", err);
+  }
 }
 
-function playCelebration(){
-  playChime([523, 659, 784, 1046], 0.5);
+function buildOrderMessage(name, phone, address, subtotal, fee, grandTotal) {
+  let lines = [];
+  lines.push("🛍️ <b>New Order — Xin Store 07</b>");
+  lines.push("");
+  for (const [id, qty] of Object.entries(cart)) {
+    const p = products[id];
+    if (!p) continue;
+    lines.push(`${p.emoji} ${p.name} — ${qty} x ${p.price.toLocaleString()} ETB = ${(p.price * qty).toLocaleString()} ETB`);
+  }
+  lines.push("");
+  lines.push(`👤 Name: ${name}`);
+  lines.push(`📞 Phone: ${phone}`);
+  if (orderMode === 'delivery') {
+    if (address) lines.push(`📝 Notes: ${address}`);
+    if (userLat !== null && userLng !== null) {
+      lines.push(`🗺️ Location: https://www.google.com/maps?q=${userLat},${userLng}`);
+    }
+    lines.push(`💰 Items: ${subtotal.toLocaleString()} ETB + Delivery: ${fee.toLocaleString()} ETB`);
+  } else {
+    lines.push(`🏬 Pickup at Piassa Gergis roundabout`);
+    lines.push(`💰 Items: ${subtotal.toLocaleString()} ETB`);
+  }
+  lines.push(`✅ <b>Total: ${grandTotal.toLocaleString()} ETB</b>`);
+  return lines.join("\n");
 }
 
-// Soft ambient pad loop for "background music"
-function startAmbient(){
-  try{
-    const ctx = getCtx();
-    if(ctx.state === 'suspended') ctx.resume();
-    const master = ctx.createGain();
-    master.gain.value = 0.05;
-    master.connect(ctx.destination);
+// --- Delivery fee configuration ---
+// Piassa Gergis (St. George) roundabout, Addis Ababa
+const PIASSA_LAT = 9.0357;
+const PIASSA_LNG = 38.7468;
+const DELIVERY_RATE_PER_KM = 20; // ETB per km
 
-    const freqs = [261.6, 329.6, 392.0]; // soft C major-ish pad
-    const oscs = freqs.map(f=>{
-      const osc = ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.value = f;
-      const g = ctx.createGain();
-      g.gain.value = 0;
-      osc.connect(g).connect(master);
-      osc.start();
-      // slow fade-in breathing
-      const now = ctx.currentTime;
-      g.gain.linearRampToValueAtTime(0.6, now + 2);
-      return {osc, g};
-    });
+let orderMode = 'delivery'; // 'delivery' or 'pickup'
+let deliveryDistanceKm = null;
+let deliveryFee = 0;
+let locationCaptured = false;
+let userLat = null;
+let userLng = null;
 
-    // gentle LFO-like breathing via periodic gain changes
-    const breathe = setInterval(()=>{
-      const now = ctx.currentTime;
-      oscs.forEach((o, idx)=>{
-        const target = 0.4 + Math.random()*0.3;
-        o.g.gain.linearRampToValueAtTime(target, now + 2);
-      });
-    }, 2200);
-
-    ambientNodes = { master, oscs, breathe };
-  }catch(e){ /* ignore */ }
+function haversineDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Earth radius in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI/180) * Math.cos(lat2 * Math.PI/180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
 }
 
-function stopAmbient(){
-  if(!ambientNodes) return;
-  const ctx = getCtx();
-  const now = ctx.currentTime;
-  ambientNodes.oscs.forEach(o=>{
-    o.g.gain.linearRampToValueAtTime(0, now + 0.8);
-    o.osc.stop(now + 1);
+function setOrderMode(mode) {
+  orderMode = mode;
+  document.getElementById('modeDeliveryBtn').classList.toggle('active', mode === 'delivery');
+  document.getElementById('modePickupBtn').classList.toggle('active', mode === 'pickup');
+  document.getElementById('deliveryFields').style.display = mode === 'delivery' ? 'block' : 'none';
+  document.getElementById('pickupFields').style.display = mode === 'pickup' ? 'block' : 'none';
+  if (mode === 'pickup') {
+    deliveryFee = 0;
+    deliveryDistanceKm = null;
+  }
+  updateCheckoutTotalDisplay();
+}
+
+function useMyLocation() {
+  const hint = document.getElementById('deliveryFeeHint');
+  if (!navigator.geolocation) {
+    hint.innerText = "Location isn't supported on this browser, so we can't accept a delivery order here. Please try from a phone or a browser that supports location, or choose Pickup instead.";
+    return;
+  }
+  hint.innerText = "Getting your location...";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      userLat = pos.coords.latitude;
+      userLng = pos.coords.longitude;
+      const distKm = haversineDistanceKm(PIASSA_LAT, PIASSA_LNG, userLat, userLng);
+      deliveryDistanceKm = distKm;
+      deliveryFee = Math.round(distKm * DELIVERY_RATE_PER_KM);
+      locationCaptured = true;
+      hint.innerHTML = `✅ Location shared — approx. ${distKm.toFixed(1)} km from Piassa Gergis roundabout. Delivery fee: ${deliveryFee.toLocaleString()} ETB.`;
+      document.getElementById('shareLocationBtn').innerText = "📍 Location Shared ✓";
+      updateCheckoutTotalDisplay();
+    },
+    (err) => {
+      locationCaptured = false;
+      hint.innerText = "We couldn't get your location. Location sharing is required to place a delivery order — please allow location access and tap the button again, or choose Pickup instead.";
+    }
+  );
+}
+
+function getCartTotal() {
+  let total = 0;
+  for (const [id, qty] of Object.entries(cart)) {
+    if (products[id]) total += products[id].price * qty;
+  }
+  return total;
+}
+
+function updateCheckoutTotalDisplay() {
+  const subtotal = getCartTotal();
+  const fee = orderMode === 'delivery' ? deliveryFee : 0;
+  const grandTotal = subtotal + fee;
+  let text = `Items: ${subtotal.toLocaleString()} ETB`;
+  if (orderMode === 'delivery') {
+    text += ` + Delivery: ${fee.toLocaleString()} ETB`;
+  } else {
+    text += ` (Pickup — no delivery fee)`;
+  }
+  text += ` = Total: ${grandTotal.toLocaleString()} ETB`;
+  document.getElementById('modalTotalPay').innerText = text;
+}
+
+function initWebsite() {
+  renderStarField();
+  renderCategoryPills();
+  renderProducts();
+  updateHistoryCounter();
+}
+
+function renderStarField() {
+  const layer = document.getElementById('starsLayer');
+  if (!layer) return;
+  let html = '';
+  const starCount = 130;
+  for (let i = 0; i < starCount; i++) {
+    const top = (Math.random() * 100).toFixed(2);
+    const left = (Math.random() * 100).toFixed(2);
+    const size = (Math.random() * 2 + 0.6).toFixed(2);
+    const duration = (Math.random() * 3 + 2).toFixed(2);
+    const delay = (Math.random() * 5).toFixed(2);
+    html += `<div class="star" style="top:${top}%;left:${left}%;width:${size}px;height:${size}px;animation-duration:${duration}s;animation-delay:${delay}s;"></div>`;
+  }
+  layer.innerHTML = html;
+}
+
+function renderCategoryPills() {
+  const bar = document.getElementById('categoriesBar');
+  const cats = [
+    { id: 'all', name: '✨ All Products' },
+    { id: 'food', name: '🌾 Food Market' },
+    { id: 'electronics', name: '🔊 Electronics' },
+    { id: 'shoes', name: '👟 Footwear' },
+    { id: 'clothing', name: '👕 Clothing' },
+    { id: 'beauty', name: '🧴 Beauty & Care' }
+  ];
+  bar.innerHTML = cats.map(c => `
+    <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" onclick="selectCategory('${c.id}')">${c.name}</button>
+  `).join('');
+}
+
+function selectCategory(id) {
+  activeCategory = id;
+  renderCategoryPills();
+  document.getElementById('sectionTitle').innerText = id === 'all' ? 'All Products' : id.toUpperCase() + " COLLECTION";
+  renderProducts();
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  
+  let html = '';
+  let count = 0;
+
+  for (const [id, p] of Object.entries(products)) {
+    if (activeCategory !== 'all' && p.cat !== activeCategory) continue;
+    if (query && !p.name.toLowerCase().includes(query) && !p.desc.toLowerCase().includes(query)) continue;
+
+    count++;
+    html += `
+      <div class="product-card">
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=150&auto=format&fit=crop&q=40'"/>
+        </div>
+        <div class="product-info">
+          <div class="product-cat-badge">${p.emoji} ${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc || ''}</div>
+          <div class="product-footer">
+            <div class="product-price">${p.price.toLocaleString()} ETB</div>
+            <div class="qty-stepper">
+              <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+              <span class="qty-value" id="qty-${id}">${cart[id] || 0}</span>
+              <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (count === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>No matching items found. Try another search phrase.</p></div>`;
+  } else {
+    grid.innerHTML = html;
+  }
+}
+
+function handleSearch() {
+  renderProducts();
+}
+
+function addToCart(id) {
+  changeQty(id, 1);
+}
+
+function changeQty(id, delta) {
+  const newQty = (cart[id] || 0) + delta;
+  if (newQty <= 0) {
+    delete cart[id];
+  } else {
+    cart[id] = newQty;
+  }
+  updateCartCounters();
+
+  // Update the qty shown on the product card without re-rendering the whole grid
+  const qtyEl = document.getElementById('qty-' + id);
+  if (qtyEl) qtyEl.innerText = cart[id] || 0;
+
+  // If the cart drawer is open, refresh it so totals & rows stay in sync
+  if (document.getElementById('cartDrawer').classList.contains('open')) {
+    renderCartItems();
+  }
+}
+
+function updateCartCounters() {
+  let totalItems = 0;
+  for (const qty of Object.values(cart)) {
+    totalItems += qty;
+  }
+  document.getElementById('cartCount').innerText = totalItems;
+}
+
+function toggleCart(open) {
+  document.getElementById('cartDrawer').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('open', open);
+  if (open) renderCartItems();
+}
+
+function renderCartItems() {
+  const body = document.getElementById('cartBody');
+  let html = '';
+  let total = 0;
+
+  for (const [id, qty] of Object.entries(cart)) {
+    const p = products[id];
+    if (!p) continue;
+    const subtotal = p.price * qty;
+    total += subtotal;
+    html += `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${p.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">${p.price.toLocaleString()} ETB each</div>
+          <div class="cart-item-qty-row">
+            <div class="qty-stepper">
+              <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+              <span class="qty-value">${qty}</span>
+              <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+            <span class="cart-item-subtotal">${subtotal.toLocaleString()} ETB</span>
+          </div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart('${id}')">🗑️</button>
+      </div>
+    `;
+  }
+
+  if (total === 0) {
+    body.innerHTML = `<div class="empty-cart"><p>Your shopping cart is completely empty.</p></div>`;
+  } else {
+    body.innerHTML = html;
+  }
+  document.getElementById('cartTotalText').innerText = total.toLocaleString() + " ETB";
+}
+
+function removeFromCart(id) {
+  delete cart[id];
+  updateCartCounters();
+  renderCartItems();
+}
+
+function openCheckoutModal() {
+  if (getCartTotal() === 0) {
+    alert("Please add items to your cart first.");
+    return;
+  }
+  // Reset delivery state each time checkout opens
+  deliveryDistanceKm = null;
+  deliveryFee = 0;
+  locationCaptured = false;
+  userLat = null;
+  userLng = null;
+  document.getElementById('deliveryFeeHint').innerHTML = "We require your live location to calculate the delivery fee and find you — typing an address alone is not accepted. Tap the button above and allow location access.";
+  document.getElementById('shareLocationBtn').innerText = "📍 Share My Location (required for delivery)";
+  document.getElementById('agreePrivacy').checked = false;
+  setOrderMode('delivery');
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeCheckoutModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function submitFinalOrder() {
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const address = document.getElementById('orderAddress').value.trim();
+
+  if (!name || !phone) {
+    alert("Please provide at least your name and phone number to verify.");
+    return;
+  }
+
+  if (orderMode === 'delivery' && !locationCaptured) {
+    alert("Please share your live location before placing a delivery order — tap 'Share My Location' first. Typing an address alone isn't accepted. If you'd rather not share location, choose Pickup instead.");
+    return;
+  }
+
+  if (!document.getElementById('agreePrivacy').checked) {
+    alert("Please read and check the box agreeing to our privacy rules before placing your order.");
+    return;
+  }
+
+  const subtotal = getCartTotal();
+  const fee = orderMode === 'delivery' ? deliveryFee : 0;
+  const grandTotal = subtotal + fee;
+
+  let confirmationMsg = `Thank you, ${name}! Your order has been registered securely. We will contact you at ${phone}.`;
+  if (orderMode === 'delivery') {
+    confirmationMsg += ` Delivery fee: ${fee.toLocaleString()} ETB. Total due: ${grandTotal.toLocaleString()} ETB.`;
+  } else {
+    confirmationMsg += ` Please pick up your order at our Piassa Gergis roundabout branch. Total due: ${grandTotal.toLocaleString()} ETB.`;
+  }
+
+  const orderMessage = buildOrderMessage(name, phone, address, subtotal, fee, grandTotal);
+  sendOrderToTelegram(orderMessage);
+  addOrderToHistory(name, phone, address, subtotal, fee, grandTotal);
+
+  alert(confirmationMsg);
+  cart = {};
+  updateCartCounters();
+  renderProducts();
+  closeCheckoutModal();
+  toggleCart(false);
+}
+
+// Only a SHA-256 hash of the password is stored here — the real password
+// itself never appears in the code, so it can't just be read from source.
+const ADMIN_PASSWORD_HASH = "852c822a4a605114c9c10bacb9ab22071051878c3ae5b10b54976753c1f28667";
+let adminAuthenticated = false;
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function openAdminLogin() {
+  if (adminAuthenticated) {
+    toggleAdmin(true);
+    return;
+  }
+  const pwInput = document.getElementById('adminPasswordInput');
+  pwInput.value = '';
+  pwInput.type = 'password';
+  document.getElementById('pwToggleBtn').innerText = '👁️';
+  document.getElementById('adminLoginError').style.display = 'none';
+  document.getElementById('adminLoginModal').classList.add('open');
+}
+
+function toggleAdminPasswordVisibility() {
+  const input = document.getElementById('adminPasswordInput');
+  const btn = document.getElementById('pwToggleBtn');
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.innerText = '🙈';
+  } else {
+    input.type = 'password';
+    btn.innerText = '👁️';
+  }
+}
+
+function closeAdminLogin() {
+  document.getElementById('adminLoginModal').classList.remove('open');
+}
+
+async function verifyAdminLogin() {
+  const entered = document.getElementById('adminPasswordInput').value;
+  const enteredHash = await sha256Hex(entered);
+  if (enteredHash === ADMIN_PASSWORD_HASH) {
+    adminAuthenticated = true;
+    closeAdminLogin();
+    toggleAdmin(true);
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+  }
+}
+
+function toggleAdmin(open) {
+  document.getElementById('adminPanel').classList.toggle('open', open);
+  if (open) renderAdminInventory();
+}
+
+function switchAdminTab(tab) {
+  document.getElementById('tab-inventory').classList.toggle('active', tab === 'inventory');
+  document.getElementById('tab-add').classList.toggle('active', tab === 'add');
+  document.getElementById('sec-inventory').classList.toggle('active', tab === 'inventory');
+  document.getElementById('sec-add').classList.toggle('active', tab === 'add');
+}
+
+function renderAdminInventory() {
+  const container = document.getElementById('adminProductList');
+  let html = '';
+  for (const [id, p] of Object.entries(products)) {
+    html += `
+      <div class="admin-item">
+        <div class="admin-item-info">
+          <strong>${p.emoji} ${p.name}</strong>
+          <span>Category: ${p.cat} | Price: ${p.price} ETB</span>
+        </div>
+        <div>
+          <button class="edit-btn" onclick="openEditProduct('${id}')">✏️ Edit</button>
+          <button class="del-btn" onclick="deleteProductItem('${id}')">❌ Delete</button>
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+let editingProductId = null;
+
+function previewImageFile(input, previewId) {
+  const file = input.files && input.files[0];
+  const preview = document.getElementById(previewId);
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function openEditProduct(id) {
+  const p = products[id];
+  if (!p) return;
+  editingProductId = id;
+  document.getElementById('editName').value = p.name;
+  document.getElementById('editPrice').value = p.price;
+  document.getElementById('editImg').value = p.img || '';
+  document.getElementById('editImgFile').value = '';
+  const preview = document.getElementById('editImgPreview');
+  preview.src = p.img || '';
+  preview.style.display = p.img ? 'block' : 'none';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEditProduct() {
+  document.getElementById('editModal').classList.remove('open');
+  editingProductId = null;
+}
+
+function saveEditProduct() {
+  if (!editingProductId || !products[editingProductId]) return;
+  const name = document.getElementById('editName').value.trim();
+  const price = parseFloat(document.getElementById('editPrice').value);
+  const urlImg = document.getElementById('editImg').value.trim();
+  const previewSrc = document.getElementById('editImgPreview').src;
+  const uploadedImg = previewSrc && previewSrc.startsWith('data:') ? previewSrc : '';
+  const img = uploadedImg || urlImg;
+
+  if (!name || isNaN(price)) {
+    alert("Please provide a valid name and price.");
+    return;
+  }
+
+  products[editingProductId].name = name;
+  products[editingProductId].price = Math.round(price);
+  if (img) products[editingProductId].img = img;
+
+  closeEditProduct();
+  renderAdminInventory();
+  renderProducts();
+  alert("Product updated successfully!");
+}
+
+function deleteProductItem(id) {
+  if (confirm("Are you sure you want to delete this product?")) {
+    delete products[id];
+    renderAdminInventory();
+    renderProducts();
+  }
+}
+
+function addNewProductItem() {
+  const name = document.getElementById('addName').value.trim();
+  const cat = document.getElementById('addCat').value;
+  const price = parseFloat(document.getElementById('addPrice').value);
+  const urlImg = document.getElementById('addImg').value.trim();
+  const previewSrc = document.getElementById('addImgPreview').src;
+  const uploadedImg = previewSrc && previewSrc.startsWith('data:') ? previewSrc : '';
+  const img = uploadedImg || urlImg;
+  const emoji = document.getElementById('addEmoji').value.trim() || "📦";
+
+  if (!name || isNaN(price)) {
+    alert("Please fill in valid name and base pricing parameters.");
+    return;
+  }
+
+  const newId = "custom_" + Date.now();
+  products[newId] = {
+    name: name,
+    cat: cat,
+    price: Math.round(price * 1.15), // Auto calculate profit on custom added ones too
+    img: img || "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60",
+    emoji: emoji,
+    desc: "Custom inventory management panel edition item."
+  };
+
+  alert("Product item published successfully!");
+  document.getElementById('addName').value = '';
+  document.getElementById('addPrice').value = '';
+  document.getElementById('addImg').value = '';
+  document.getElementById('addImgFile').value = '';
+  document.getElementById('addImgPreview').src = '';
+  document.getElementById('addImgPreview').style.display = 'none';
+  switchAdminTab('inventory');
+  renderAdminInventory();
+  renderProducts();
+}
+
+// --- Order History (saved locally in the customer's own browser) ---
+const HISTORY_KEY = 'xinstore07_order_history';
+
+function loadOrderHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (err) {
+    console.warn('Could not read order history:', err);
+    return [];
+  }
+}
+
+function saveOrderHistory(history) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch (err) {
+    console.warn('Could not save order history:', err);
+  }
+}
+
+function addOrderToHistory(name, phone, address, subtotal, fee, grandTotal) {
+  const history = loadOrderHistory();
+  const items = Object.entries(cart).map(([id, qty]) => {
+    const p = products[id];
+    return p ? { id, name: p.name, emoji: p.emoji, price: p.price, qty } : null;
+  }).filter(Boolean);
+
+  history.unshift({
+    date: new Date().toISOString(),
+    name, phone, address,
+    mode: orderMode,
+    items,
+    subtotal, fee, grandTotal
   });
-  clearInterval(ambientNodes.breathe);
-  ambientNodes = null;
+
+  // Keep the most recent 50 orders so storage doesn't grow unbounded
+  if (history.length > 50) history.length = 50;
+  saveOrderHistory(history);
+  updateHistoryCounter();
 }
 
-document.getElementById('musicToggle').addEventListener('click', ()=>{
-  musicEnabled = !musicEnabled;
-  document.getElementById('musicToggle').textContent = musicEnabled ? '🔊' : '🔈';
-  if(musicEnabled){ startAmbient(); } else { stopAmbient(); }
-});
+function updateHistoryCounter() {
+  const el = document.getElementById('historyCount');
+  if (el) el.innerText = loadOrderHistory().length;
+}
 
-/* =====================================================================
-   THEME TOGGLE
-   ===================================================================== */
-const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', ()=>{
-  const html = document.documentElement;
-  const isDark = html.getAttribute('data-theme') === 'dark';
-  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  themeToggle.textContent = isDark ? '🌙' : '☀️';
-});
+function formatHistoryDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) +
+    ' · ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+}
 
-/* =====================================================================
-   PRELOADER
-   ===================================================================== */
-window.addEventListener('load', ()=>{
-  setTimeout(()=>{
-    document.getElementById('preloader').classList.add('hide');
-  }, 900);
-});
+function toggleHistory(open) {
+  document.getElementById('historyDrawer').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('open', open);
+  if (open) renderOrderHistory();
+}
 
-/* =====================================================================
-   BACKGROUND DECORATIONS: stars, floating hearts, falling petals
-   ===================================================================== */
-const starsLayer = document.getElementById('bg-stars');
-const heartsLayer = document.getElementById('bg-hearts');
-const petalsLayer = document.getElementById('bg-petals');
+function renderOrderHistory() {
+  const body = document.getElementById('historyBody');
+  const history = loadOrderHistory();
 
-function spawnStars(count){
-  for(let i=0;i<count;i++){
-    const s = document.createElement('div');
-    s.className = 'twinkle-star';
-    const size = Math.random()*2.4 + 1;
-    s.style.width = size+'px';
-    s.style.height = size+'px';
-    s.style.left = Math.random()*100+'vw';
-    s.style.top = Math.random()*100+'vh';
-    s.style.animationDelay = (Math.random()*3)+'s';
-    s.style.animationDuration = (2 + Math.random()*3)+'s';
-    starsLayer.appendChild(s);
+  if (history.length === 0) {
+    body.innerHTML = `<div class="empty-cart"><p>You haven't placed any orders yet. Your past purchases will show up here.</p></div>`;
+    return;
   }
-}
-spawnStars(70);
 
-const heartEmojis = ['❤️','💖','💕','💗','💞','🩷'];
-function spawnFloatingHeart(){
-  const h = document.createElement('div');
-  h.className = 'floating-heart';
-  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
-  const left = Math.random()*100;
-  const size = 1 + Math.random()*1.4;
-  const duration = 9 + Math.random()*7;
-  const drift = (Math.random()*160 - 80)+'px';
-  h.style.left = left+'vw';
-  h.style.fontSize = size+'rem';
-  h.style.setProperty('--drift', drift);
-  h.style.animationDuration = duration+'s';
-  heartsLayer.appendChild(h);
-  setTimeout(()=>h.remove(), duration*1000 + 200);
-}
-setInterval(spawnFloatingHeart, 900);
-for(let i=0;i<8;i++) setTimeout(spawnFloatingHeart, i*300);
+  body.innerHTML = history.map((order, idx) => {
+    const itemCount = order.items.reduce((s, it) => s + it.qty, 0);
+    const summary = order.items.length === 1
+      ? `${order.items[0].emoji} ${order.items[0].name}`
+      : `${order.items[0]?.emoji || '🛍️'} ${order.items[0]?.name || 'Order'} + ${order.items.length - 1} more`;
+    const lines = order.items.map(it =>
+      `<div class="history-line"><span>${it.emoji} ${it.name} × ${it.qty}</span><span>${(it.price * it.qty).toLocaleString()} ETB</span></div>`
+    ).join('');
+    const modeLabel = order.mode === 'delivery'
+      ? `🚚 Delivery${order.fee ? ` (+${order.fee.toLocaleString()} ETB fee)` : ''}`
+      : `🏬 Pickup at Piassa Gergis roundabout`;
 
-const petalEmojis = ['🌸','🌺','🌷','🌼'];
-function spawnPetal(){
-  const p = document.createElement('div');
-  p.className = 'falling-petal';
-  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
-  const left = Math.random()*100;
-  const duration = 8 + Math.random()*6;
-  const drift = (Math.random()*200 - 100)+'px';
-  p.style.left = left+'vw';
-  p.style.setProperty('--drift', drift);
-  p.style.animationDuration = duration+'s';
-  petalsLayer.appendChild(p);
-  setTimeout(()=>p.remove(), duration*1000 + 200);
-}
-setInterval(spawnPetal, 2600);
-
-/* Cursor sparkles */
-const sparkleLayer = document.getElementById('cursor-sparkles');
-let lastSparkle = 0;
-function spawnSparkle(x, y){
-  const now = Date.now();
-  if(now - lastSparkle < 45) return; // throttle
-  lastSparkle = now;
-  const sp = document.createElement('div');
-  sp.className = 'sparkle-trail';
-  sp.style.left = x+'px';
-  sp.style.top = y+'px';
-  sparkleLayer.appendChild(sp);
-  setTimeout(()=>sp.remove(), 900);
-}
-window.addEventListener('mousemove', (e)=> spawnSparkle(e.clientX, e.clientY));
-window.addEventListener('touchmove', (e)=>{
-  if(e.touches && e.touches[0]) spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
-}, {passive:true});
-
-/* =====================================================================
-   ROMANTIC QUOTES — cycling chip
-   ===================================================================== */
-const romanticQuotes = [
-  "❤️ Every love story starts with one 'Yes.'",
-  "🥰 You make ordinary days feel special.",
-  "🌹 The best dates begin with a smile.",
-  "💕 Life is sweeter when shared.",
-  "✨ Some moments become memories forever."
-];
-const quoteChip = document.getElementById('quote-chip');
-let quoteIndex = 0;
-function cycleQuote(){
-  quoteChip.textContent = romanticQuotes[quoteIndex % romanticQuotes.length];
-  quoteChip.classList.add('show');
-  setTimeout(()=> quoteChip.classList.remove('show'), 4200);
-  quoteIndex++;
-}
-setTimeout(cycleQuote, 4000);
-setInterval(cycleQuote, 9000);
-
-/* =====================================================================
-   SCENE 1 -> 2: Open the question
-   ===================================================================== */
-document.getElementById('openQuestionBtn').addEventListener('click', ()=>{
-  playChime([587, 740]);
-  goToScene('question');
-  setTimeout(placeNoButtonRandomly, 600);
-});
-
-/* =====================================================================
-   THE ESCAPING "NO" BUTTON
-   ===================================================================== */
-const noBtn = document.getElementById('noBtn');
-const noTexts = [
-  '😅 Are you sure?',
-  '🙈 Try again!',
-  'Nope!',
-  'You almost got me!',
-  '😂 Nice try!',
-  '🤭 I don\u2019t think so.',
-  '❤️ Give "Yes" a chance.',
-  '😏 Still trying?',
-  '🥹 Please?'
-];
-const shyMessages = [
-  '😂 "The No button is shy."',
-  '🥹 "It doesn\u2019t want to break my heart."',
-  '❤️ "Maybe give Yes a chance?"',
-  '✨ "Love always finds a way."'
-];
-
-let noAttempts = 0;
-let noButtonActive = false; // only escape while question scene is visible
-
-function placeNoButtonRandomly(){
-  noButtonActive = true;
-  moveNoButtonTo(randomSafePosition());
+    return `
+      <div class="history-item">
+        <div class="history-head" onclick="toggleHistoryDetails(${idx})">
+          <div class="history-head-left">
+            <span class="history-summary">${summary}</span>
+            <span class="history-date">${formatHistoryDate(order.date)} · ${itemCount} item${itemCount === 1 ? '' : 's'}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <span class="history-total">${order.grandTotal.toLocaleString()} ETB</span>
+            <span class="history-toggle" id="hist-arrow-${idx}">▼</span>
+          </div>
+        </div>
+        <div class="history-details" id="hist-details-${idx}">
+          ${lines}
+          <div class="history-mode">${modeLabel}</div>
+          <div class="history-actions">
+            <button class="history-reorder-btn" onclick="reorderFromHistory(${idx})">🔁 Order Again</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-function randomSafePosition(){
-  const margin = 20;
-  const btnW = noBtn.offsetWidth || 130;
-  const btnH = noBtn.offsetHeight || 54;
-  const maxX = Math.max(margin, window.innerWidth - btnW - margin);
-  const maxY = Math.max(margin, window.innerHeight - btnH - margin - 40);
-  const minY = 90;
-  const x = margin + Math.random()*(maxX - margin);
-  const y = minY + Math.random()*(maxY - minY);
-  return {x, y};
+function toggleHistoryDetails(idx) {
+  const details = document.getElementById('hist-details-' + idx);
+  const arrow = document.getElementById('hist-arrow-' + idx);
+  if (!details) return;
+  const isOpen = details.classList.toggle('open');
+  if (arrow) arrow.innerText = isOpen ? '▲' : '▼';
 }
 
-function moveNoButtonTo(pos){
-  noBtn.style.left = pos.x+'px';
-  noBtn.style.top = pos.y+'px';
-  const rot = (Math.random()*30 - 15).toFixed(1)+'deg';
-  noBtn.style.setProperty('--rot', rot);
-  noBtn.classList.remove('bounce');
-  void noBtn.offsetWidth; // reflow to restart animation
-  noBtn.classList.add('bounce');
-}
+function reorderFromHistory(idx) {
+  const history = loadOrderHistory();
+  const order = history[idx];
+  if (!order) return;
 
-function escapeNoButton(){
-  if(!noButtonActive) return;
-  noAttempts++;
-  noBtn.textContent = noTexts[Math.floor(Math.random()*noTexts.length)];
-  moveNoButtonTo(randomSafePosition());
-  playChime([420, 340], 0.18);
-  if(noAttempts > 0 && noAttempts % 5 === 0){
-    showFloatingTaunt();
+  let addedCount = 0, skippedCount = 0;
+  order.items.forEach(it => {
+    if (products[it.id]) {
+      cart[it.id] = (cart[it.id] || 0) + it.qty;
+      addedCount++;
+    } else {
+      skippedCount++; // product may have been removed/edited since then
+    }
+  });
+
+  updateCartCounters();
+  renderProducts();
+  toggleHistory(false);
+  toggleCart(true);
+
+  if (skippedCount > 0) {
+    alert(`Added ${addedCount} item(s) back to your cart. ${skippedCount} item(s) from that order are no longer available.`);
   }
 }
 
-function showFloatingTaunt(){
-  const msg = shyMessages[Math.floor(Math.random()*shyMessages.length)];
-  const el = document.createElement('div');
-  el.className = 'taunt-msg';
-  el.textContent = msg;
-  const x = 20 + Math.random()*(window.innerWidth - 260);
-  const y = 100 + Math.random()*(window.innerHeight - 260);
-  el.style.left = x+'px';
-  el.style.top = y+'px';
-  document.body.appendChild(el);
-  setTimeout(()=> el.remove(), 2700);
-}
-
-// Desktop: run away when the cursor gets close
-const NO_DANGER_RADIUS = 110;
-window.addEventListener('mousemove', (e)=>{
-  if(!noButtonActive) return;
-  const rect = noBtn.getBoundingClientRect();
-  const cx = rect.left + rect.width/2;
-  const cy = rect.top + rect.height/2;
-  const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-  if(dist < NO_DANGER_RADIUS){
-    escapeNoButton();
-  }
-});
-
-// Mobile: escape on every tap attempt near/on the button
-noBtn.addEventListener('touchstart', (e)=>{
-  e.preventDefault();
-  escapeNoButton();
-}, {passive:false});
-
-// Also guard the click itself (covers precise fast clicks) — never navigates anywhere
-noBtn.addEventListener('click', (e)=>{
-  e.preventDefault();
-  escapeNoButton();
-});
-
-/* =====================================================================
-   SCENE 2 -> 3: YES!!
-   ===================================================================== */
-document.getElementById('yesBtn').addEventListener('click', ()=>{
-  noButtonActive = false;
-  playCelebration();
-  launchBurst();
-  goToScene('yes');
-});
-
-function launchBurst(){
-  const layer = document.getElementById('burst-layer');
-  const colors = ['#ff6f9c','#ffb703','#f4c95d','#e8547c','#ffe3ec','#7a1e4a'];
-
-  // Confetti
-  for(let i=0;i<70;i++){
-    const c = document.createElement('div');
-    c.className = 'confetti-piece';
-    c.style.left = Math.random()*100+'vw';
-    c.style.background = colors[Math.floor(Math.random()*colors.length)];
-    c.style.animationDuration = (2.2 + Math.random()*2)+'s';
-    c.style.transform = `rotate(${Math.random()*360}deg)`;
-    layer.appendChild(c);
-    setTimeout(()=>c.remove(), 4500);
-  }
-
-  // Bursting hearts & sparkles from center
-  const centerX = window.innerWidth/2;
-  const centerY = window.innerHeight/2;
-  const burstEmojis = ['❤️','💕','✨','🎉','💖','🌟'];
-  for(let i=0;i<40;i++){
-    const b = document.createElement('div');
-    b.className = 'burst-heart';
-    b.textContent = burstEmojis[Math.floor(Math.random()*burstEmojis.length)];
-    const angle = Math.random()*Math.PI*2;
-    const dist = 120 + Math.random()*260;
-    b.style.left = centerX+'px';
-    b.style.top = centerY+'px';
-    b.style.setProperty('--bx', Math.cos(angle)*dist+'px');
-    b.style.setProperty('--by', Math.sin(angle)*dist+'px');
-    b.style.animationDelay = (Math.random()*0.2)+'s';
-    layer.appendChild(b);
-    setTimeout(()=>b.remove(), 1600);
+function clearOrderHistory() {
+  if (confirm('Clear your saved order history on this device? This cannot be undone.')) {
+    saveOrderHistory([]);
+    updateHistoryCounter();
+    renderOrderHistory();
   }
 }
 
-/* =====================================================================
-   SCENE 3 -> 4: to the planner
-   ===================================================================== */
-document.getElementById('toPlannerBtn').addEventListener('click', ()=>{
-  playChime([660, 880]);
-  goToScene('planner');
-});
-
-/* =====================================================================
-   SCENE 4 -> 5: confirm the date
-   ===================================================================== */
-document.getElementById('confirmDateBtn').addEventListener('click', ()=>{
-  const location = document.getElementById('locationSelect').value;
-  const dateVal = document.getElementById('dateInput').value;
-  const timeVal = document.getElementById('timeInput').value;
-  const note = document.getElementById('noteInput').value.trim();
-
-  document.getElementById('sumLocation').textContent = location;
-  document.getElementById('sumDate').textContent = dateVal ? formatDate(dateVal) : 'Whenever you\u2019re free 💕';
-  document.getElementById('sumTime').textContent = timeVal ? formatTime(timeVal) : 'Anytime works 🕒';
-  document.getElementById('sumNote').textContent = note ? note : 'Surprise me 😊';
-
-  playCelebration();
-  launchBurst();
-  goToScene('final');
-});
-
-function formatDate(value){
-  const d = new Date(value+'T00:00:00');
-  if(isNaN(d)) return value;
-  return d.toLocaleDateString(undefined, { weekday:'long', year:'numeric', month:'long', day:'numeric' });
-}
-function formatTime(value){
-  const [h, m] = value.split(':').map(Number);
-  const d = new Date();
-  d.setHours(h, m);
-  return d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+function closeAllDrawers() {
+  toggleCart(false);
+  toggleHistory(false);
 }
 
-/* Reposition No button responsively if window resizes while it's active */
-window.addEventListener('resize', ()=>{
-  if(noButtonActive) moveNoButtonTo(randomSafePosition());
-});
+// Kick off logic on document load
+window.onload = initWebsite;
 </script>
+
 </body>
 </html>
