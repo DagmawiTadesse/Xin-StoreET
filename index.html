@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>A Tiny Question Just for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   DESIGN TOKENS
+   Palette: blush petal pink, deep berry plum, warm gold glow
+   Type: Playfair Display (elegant serif, headlines) +
+         Quicksand (soft rounded sans, body & UI)
+   =========================================================== */
+:root{
+  --petal-1:#ffe3ec;
+  --petal-2:#ffc9de;
+  --petal-3:#ffb3ce;
+  --berry:#7a1e4a;
+  --berry-deep:#5a1236;
+  --rose:#e8547c;
+  --rose-soft:#f088a4;
+  --gold:#f4c95d;
+  --gold-soft:#ffe3a0;
+  --cream:#fff8f3;
+  --glass-bg:rgba(255,255,255,0.45);
+  --glass-border:rgba(255,255,255,0.65);
+  --text-main:#5a1236;
+  --text-soft:#8a3a5c;
+  --shadow-color:rgba(122,30,74,0.25);
+  --bg-grad-1:var(--petal-1);
+  --bg-grad-2:var(--petal-2);
+  --bg-grad-3:var(--petal-3);
+  --star-color:#ffffff;
+  --transition-slow:0.8s cubic-bezier(.22,1,.36,1);
+  --transition-med:0.45s cubic-bezier(.22,1,.36,1);
+  --transition-fast:0.22s ease;
+}
+
+html[data-theme="dark"]{
+  --petal-1:#2b0f24;
+  --petal-2:#3a1533;
+  --petal-3:#4a1942;
+  --berry:#ffb3ce;
+  --berry-deep:#ffdce9;
+  --rose:#ff85a8;
+  --rose-soft:#ffb3ce;
+  --gold:#ffd873;
+  --gold-soft:#ffe9b0;
+  --cream:#fff8f3;
+  --glass-bg:rgba(40,15,35,0.45);
+  --glass-border:rgba(255,255,255,0.18);
+  --text-main:#ffe3ec;
+  --text-soft:#ffc9de;
+  --shadow-color:rgba(0,0,0,0.45);
+  --star-color:#ffffff;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html,body{
+  margin:0; padding:0; height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Quicksand', sans-serif;
+  color:var(--text-main);
+  min-height:100vh;
+  background:linear-gradient(-45deg, var(--bg-grad-1), var(--bg-grad-2), var(--petal-3), var(--bg-grad-2));
+  background-size:400% 400%;
+  animation:gradientShift 18s ease infinite;
+  position:relative;
+  transition:color var(--transition-med);
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display', serif;
+  margin:0;
+}
+
+::selection{ background:var(--rose); color:#fff; }
+
+/* Focus visibility for accessibility */
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
+}
+
+/* ===========================================================
+   DECORATIVE LAYERS (behind everything, fixed)
+   =========================================================== */
+#bg-stars, #bg-hearts, #bg-petals, #cursor-sparkles{
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; overflow:hidden; z-index:0;
+}
+
+.twinkle-star{
+  position:absolute;
+  background:var(--star-color);
+  border-radius:50%;
+  opacity:0.8;
+  animation:twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{ opacity:0.15; transform:scale(0.8); }
+  50%{ opacity:1; transform:scale(1.2); }
+}
+
+.floating-heart{
+  position:absolute;
+  bottom:-10%;
+  font-size:1.4rem;
+  opacity:0.75;
+  filter:drop-shadow(0 0 6px var(--shadow-color));
+  animation-name:floatUp;
+  animation-timing-function:ease-in;
+  animation-fill-mode:forwards;
+  will-change:transform, opacity;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+  10%{ opacity:0.85; }
+  100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
+}
+
+.falling-petal{
+  position:absolute;
+  top:-5%;
+  font-size:1.3rem;
+  opacity:0.9;
+  animation-name:petalFall;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+  will-change:transform, opacity;
+}
+@keyframes petalFall{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+  8%{ opacity:0.9; }
+  100%{ transform:translateY(110vh) translateX(var(--drift,40px)) rotate(300deg); opacity:0.2; }
+}
+
+.sparkle-trail{
+  position:absolute;
+  width:6px; height:6px;
+  border-radius:50%;
+  background:radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  animation:sparkleFade 0.9s ease-out forwards;
+}
+@keyframes sparkleFade{
+  0%{ transform:scale(1); opacity:1; }
+  100%{ transform:scale(0.2); opacity:0; }
+}
+
+/* ===========================================================
+   TOP CONTROLS
+   =========================================================== */
+#top-controls{
+  position:fixed;
+  top:16px; right:16px;
+  display:flex; gap:10px;
+  z-index:1000;
+}
+
+.icon-btn{
+  width:46px; height:46px;
+  border-radius:50%;
+  border:1px solid var(--glass-border);
+  background:var(--glass-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.25rem;
+  cursor:pointer;
+  box-shadow:0 4px 18px var(--shadow-color);
+  transition:transform var(--transition-fast), box-shadow var(--transition-fast);
+  color:var(--text-main);
+}
+.icon-btn:hover{ transform:scale(1.12) rotate(-6deg); }
+.icon-btn:active{ transform:scale(0.94); }
+
+/* ===========================================================
+   PRELOADER
+   =========================================================== */
+#preloader{
+  position:fixed; inset:0; z-index:5000;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:18px;
+  background:linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+  transition:opacity 0.7s ease, visibility 0.7s ease;
+}
+#preloader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+
+.loader-heart{
+  font-size:3.2rem;
+  animation:heartbeat 1.1s ease-in-out infinite;
+  filter:drop-shadow(0 0 14px var(--shadow-color));
+}
+@keyframes heartbeat{
+  0%,100%{ transform:scale(1); }
+  15%{ transform:scale(1.25); }
+  30%{ transform:scale(0.95); }
+  45%{ transform:scale(1.18); }
+  60%{ transform:scale(1); }
+}
+.loader-text{
+  font-family:'Quicksand', sans-serif;
+  font-weight:600;
+  letter-spacing:0.5px;
+  color:var(--text-main);
+}
+.loader-dots span{
+  animation:dotBlink 1.4s infinite;
+  opacity:0;
+}
+.loader-dots span:nth-child(2){ animation-delay:0.2s; }
+.loader-dots span:nth-child(3){ animation-delay:0.4s; }
+@keyframes dotBlink{
+  0%,80%,100%{ opacity:0; }
+  40%{ opacity:1; }
+}
+
+/* ===========================================================
+   STAGE / SECTIONS
+   =========================================================== */
+#stage{
+  position:relative;
+  z-index:10;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 18px 60px;
+}
+
+.scene{
+  width:100%;
+  max-width:640px;
+  text-align:center;
+  display:none;
+  opacity:0;
+  transform:translateY(28px) scale(0.98);
+  transition:opacity var(--transition-slow), transform var(--transition-slow);
+}
+.scene.active{
+  display:block;
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.scene.leaving{
+  opacity:0;
+  transform:translateY(-24px) scale(0.98);
+}
+
+.eyebrow{
+  font-size:0.95rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text-soft);
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+.headline{
+  font-size:clamp(1.7rem, 5vw, 2.6rem);
+  color:var(--berry);
+  font-weight:700;
+  line-height:1.25;
+  text-shadow:0 2px 18px var(--shadow-color);
+}
+
+.headline .beat{
+  display:inline-block;
+  animation:heartbeat 1.6s ease-in-out infinite;
+}
+
+.subtext{
+  margin-top:18px;
+  font-size:1.05rem;
+  color:var(--text-soft);
+  line-height:1.6;
+  font-weight:500;
+}
+
+.glass-card{
+  margin-top:28px;
+  padding:28px 24px;
+  border-radius:28px;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 12px 40px var(--shadow-color);
+}
+
+/* ===========================================================
+   BUTTONS
+   =========================================================== */
+.btn{
+  font-family:'Quicksand', sans-serif;
+  font-weight:700;
+  font-size:1.05rem;
+  padding:16px 34px;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  position:relative;
+  transition:transform var(--transition-fast), box-shadow var(--transition-fast);
+  letter-spacing:0.3px;
+}
+.btn:active{ transform:scale(0.95); }
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--rose), var(--gold));
+  color:#fff8f3;
+  box-shadow:0 10px 30px var(--shadow-color), 0 0 0 rgba(244,201,93,0);
+  animation:glowPulse 2.4s ease-in-out infinite;
+}
+.btn-primary:hover{ transform:translateY(-3px) scale(1.04); }
+@keyframes glowPulse{
+  0%,100%{ box-shadow:0 10px 30px var(--shadow-color), 0 0 0px rgba(244,201,93,0.5); }
+  50%{ box-shadow:0 10px 34px var(--shadow-color), 0 0 26px rgba(244,201,93,0.65); }
+}
+
+.btn-yes{
+  background:linear-gradient(135deg, #ff6f9c, #ffb703);
+  color:#fff;
+  font-size:1.15rem;
+  padding:18px 42px;
+  box-shadow:0 12px 34px var(--shadow-color);
+}
+.btn-yes:hover{ transform:translateY(-4px) scale(1.06); }
+
+.btn-no{
+  background:var(--cream);
+  color:var(--berry);
+  border:2px solid var(--rose-soft);
+  position:fixed;
+  z-index:900;
+  transition:top 0.32s cubic-bezier(.2,1.4,.4,1), left 0.32s cubic-bezier(.2,1.4,.4,1), transform 0.25s ease;
+  white-space:nowrap;
+}
+.btn-no.bounce{ animation:noBounce 0.4s ease; }
+@keyframes noBounce{
+  0%{ transform:scale(1) rotate(0deg); }
+  30%{ transform:scale(1.15,0.85) rotate(var(--rot,-8deg)); }
+  60%{ transform:scale(0.9,1.1) rotate(var(--rot,-8deg)); }
+  100%{ transform:scale(1) rotate(var(--rot,-8deg)); }
+}
+
+.btn-row{
+  margin-top:32px;
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+  min-height:70px;
+}
+
+/* container that reserves space so layout doesn't jump when No goes fixed */
+.no-anchor{
+  display:inline-block;
+  width:150px;
+  height:1px;
+}
+
+/* ===========================================================
+   FLOATING TAUNT MESSAGES (No button reactions)
+   =========================================================== */
+.taunt-msg{
+  position:fixed;
+  z-index:950;
+  font-weight:600;
+  font-size:0.95rem;
+  color:var(--berry);
+  background:var(--cream);
+  border:1px solid var(--rose-soft);
+  padding:10px 16px;
+  border-radius:16px;
+  box-shadow:0 8px 20px var(--shadow-color);
+  pointer-events:none;
+  animation:floatMsg 2.6s ease-out forwards;
+}
+@keyframes floatMsg{
+  0%{ opacity:0; transform:translateY(10px) scale(0.9); }
+  15%{ opacity:1; transform:translateY(0) scale(1); }
+  80%{ opacity:1; }
+  100%{ opacity:0; transform:translateY(-30px) scale(0.95); }
+}
+
+/* ===========================================================
+   FORM ELEMENTS (Date Planner)
+   =========================================================== */
+.field{
+  margin-top:20px;
+  text-align:left;
+}
+.field label{
+  display:block;
+  font-weight:700;
+  color:var(--berry);
+  margin-bottom:8px;
+  font-size:0.98rem;
+}
+.field select,
+.field input,
+.field textarea{
+  width:100%;
+  padding:13px 16px;
+  border-radius:16px;
+  border:1.5px solid var(--rose-soft);
+  background:rgba(255,255,255,0.6);
+  font-family:'Quicksand', sans-serif;
+  font-size:1rem;
+  color:var(--text-main);
+  transition:border var(--transition-fast), box-shadow var(--transition-fast);
+}
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field textarea{
+  background:rgba(0,0,0,0.25);
+  color:var(--text-main);
+}
+.field select:focus,
+.field input:focus,
+.field textarea:focus{
+  border-color:var(--rose);
+  box-shadow:0 0 0 4px rgba(232,84,124,0.18);
+  outline:none;
+}
+.field textarea{ resize:vertical; min-height:90px; }
+
+/* Summary rows in final card */
+.summary-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  text-align:left;
+  padding:12px 0;
+  border-bottom:1px dashed var(--rose-soft);
+  font-weight:600;
+  color:var(--text-main);
+}
+.summary-row:last-child{ border-bottom:none; }
+.summary-row .label{ color:var(--text-soft); min-width:110px; font-weight:700; }
+
+.quote-list, .msg-list{
+  list-style:none; padding:0; margin:22px 0 0;
+  display:flex; flex-direction:column; gap:10px;
+  text-align:left;
+}
+.msg-list li{
+  font-weight:600;
+  color:var(--text-main);
+  background:rgba(255,255,255,0.35);
+  border-radius:14px;
+  padding:10px 14px;
+  opacity:0;
+  transform:translateX(-10px);
+  animation:slideIn 0.6s ease forwards;
+}
+html[data-theme="dark"] .msg-list li{ background:rgba(255,255,255,0.08); }
+@keyframes slideIn{
+  to{ opacity:1; transform:translateX(0); }
+}
+
+/* ===========================================================
+   FLOATING ROMANTIC QUOTE CHIP
+   =========================================================== */
+#quote-chip{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  max-width:90vw;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  padding:12px 22px;
+  border-radius:24px;
+  font-weight:600;
+  font-size:0.92rem;
+  color:var(--text-main);
+  box-shadow:0 10px 30px var(--shadow-color);
+  opacity:0;
+  transition:opacity 0.6s ease, transform 0.6s ease;
+  z-index:500;
+  pointer-events:none;
+  text-align:center;
+}
+#quote-chip.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* ===========================================================
+   CONFETTI + BURST HEARTS (YES explosion)
+   =========================================================== */
+#burst-layer{
+  position:fixed; inset:0; z-index:800; pointer-events:none; overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;
+  top:-5%;
+  width:9px; height:14px;
+  opacity:0.95;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+  100%{ transform:translateY(110vh) rotate(720deg); opacity:0.4; }
+}
+.burst-heart{
+  position:absolute;
+  font-size:1.6rem;
+  animation:burstOut 1.2s ease-out forwards;
+}
+@keyframes burstOut{
+  0%{ transform:translate(0,0) scale(0.4); opacity:1; }
+  100%{ transform:translate(var(--bx), var(--by)) scale(1.1); opacity:0; }
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+.site-footer{
+  margin-top:40px;
+  font-size:0.9rem;
+  color:var(--text-soft);
+  font-weight:600;
+  opacity:0.85;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width:520px){
+  .headline{ font-size:1.5rem; }
+  .glass-card{ padding:22px 16px; border-radius:22px; }
+  .btn{ padding:14px 26px; font-size:0.98rem; }
+  .btn-row{ gap:14px; }
+  #top-controls{ top:10px; right:10px; }
+  .icon-btn{ width:40px; height:40px; font-size:1.05rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===========================================================
+     PRELOADER
+     =========================================================== -->
+<div id="preloader">
+  <div class="loader-heart">❤️</div>
+  <div class="loader-text">Loading something sweet<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></div>
+</div>
+
+<!-- ===========================================================
+     DECORATIVE FIXED LAYERS
+     =========================================================== -->
+<div id="bg-stars" aria-hidden="true"></div>
+<div id="bg-hearts" aria-hidden="true"></div>
+<div id="bg-petals" aria-hidden="true"></div>
+<div id="cursor-sparkles" aria-hidden="true"></div>
+<div id="burst-layer" aria-hidden="true"></div>
+
+<!-- ===========================================================
+     TOP CONTROLS: theme + music toggle
+     =========================================================== -->
+<div id="top-controls">
+  <button class="icon-btn" id="musicToggle" title="Toggle music" aria-label="Toggle background music">🔈</button>
+  <button class="icon-btn" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle dark and light mode">🌙</button>
+</div>
+
+<!-- Floating romantic quote chip -->
+<div id="quote-chip"></div>
+
+<!-- ===========================================================
+     MAIN STAGE
+     =========================================================== -->
+<div id="stage">
+
+  <!-- ---------- SCENE 1: LANDING ---------- -->
+  <section class="scene active" id="scene-landing">
+    <div class="eyebrow">a little something</div>
+    <h1 class="headline"><span class="beat">❤️</span> A Tiny Question Just for You <span class="beat">❤️</span></h1>
+    <p class="subtext">🥹 "I've been wanting to ask you something..."</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="openQuestionBtn">💌 Open My Question</button>
+    </div>
+  </section>
+
+  <!-- ---------- SCENE 2: THE QUESTION ---------- -->
+  <section class="scene" id="scene-question">
+    <h1 class="headline">🌹 Will You Go on a Date With Me? ❤️🥺</h1>
+    <p class="subtext">💖 "I promise it'll be full of laughter, good food, unforgettable memories, and lots of smiles."</p>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="yesBtn">💖 YES!! 😍</button>
+      <span class="no-anchor"></span>
+      <button class="btn btn-no" id="noBtn">😅 No...</button>
+    </div>
+  </section>
+
+  <!-- ---------- SCENE 3: YES CELEBRATION ---------- -->
+  <section class="scene" id="scene-yes">
+    <h1 class="headline">🥳 YAYYYYY!!! ❤️❤️❤️</h1>
+    <ul class="msg-list" id="yesMsgList">
+      <li style="animation-delay:0.1s">🥰 You just made my entire day.</li>
+      <li style="animation-delay:0.3s">💖 I honestly can't wait.</li>
+      <li style="animation-delay:0.5s">🌹 This is going to be amazing.</li>
+      <li style="animation-delay:0.7s">💕 Thank you for saying yes.</li>
+      <li style="animation-delay:0.9s">❤️ You have the cutest smile.</li>
+    </ul>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="toPlannerBtn">📍 Let's Plan Our Date</button>
+    </div>
+  </section>
+
+  <!-- ---------- SCENE 4: DATE PLANNER ---------- -->
+  <section class="scene" id="scene-planner">
+    <h1 class="headline">📍 Let's Plan the Perfect Date</h1>
+    <div class="glass-card">
+      <div class="field">
+        <label for="locationSelect">📍 Where should we go?</label>
+        <select id="locationSelect">
+          <option value="☕️ Coffee Date">☕️ Coffee Date</option>
+          <option value="🍕 Pizza">🍕 Pizza</option>
+          <option value="🍔 Burger">🍔 Burger</option>
+          <option value="🍣 Sushi">🍣 Sushi</option>
+          <option value="🍿 Cinema">🍿 Cinema</option>
+          <option value="🌳 Park">🌳 Park</option>
+          <option value="🍦 Ice Cream">🍦 Ice Cream</option>
+          <option value="🌅 Sunset Walk">🌅 Sunset Walk</option>
+          <option value="🎡 Fun Fair">🎡 Fun Fair</option>
+          <option value="💖 Anywhere you want">💖 Anywhere you want</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dateInput">📅 Pick a Date</label>
+        <input type="date" id="dateInput">
+      </div>
+      <div class="field">
+        <label for="timeInput">🕒 Pick a Time</label>
+        <input type="time" id="timeInput">
+      </div>
+      <div class="field">
+        <label for="noteInput">💬 Anything you'd like to do?</label>
+        <textarea id="noteInput" placeholder="Tell me your dream date idea..."></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="confirmDateBtn">❤️ Confirm Our Date ❤️</button>
+    </div>
+  </section>
+
+  <!-- ---------- SCENE 5: FINAL CELEBRATION ---------- -->
+  <section class="scene" id="scene-final">
+    <h1 class="headline">🎉 IT'S OFFICIAL!! ❤️</h1>
+    <ul class="msg-list">
+      <li style="animation-delay:0.1s">🥹 I seriously can't wait.</li>
+      <li style="animation-delay:0.25s">🌹 Thank you for making this day special.</li>
+      <li style="animation-delay:0.4s">❤️ You're amazing.</li>
+      <li style="animation-delay:0.55s">💕 See you soon.</li>
+      <li style="animation-delay:0.7s">✨ Until then...</li>
+      <li style="animation-delay:0.85s">😊 Keep smiling.</li>
+      <li style="animation-delay:1s">❤️ Take care.</li>
+      <li style="animation-delay:1.15s">🥰 I'll be counting the days.</li>
+    </ul>
+
+    <div class="glass-card" id="summaryCard">
+      <div class="summary-row"><span class="label">📍 Location</span><span id="sumLocation"></span></div>
+      <div class="summary-row"><span class="label">📅 Date</span><span id="sumDate"></span></div>
+      <div class="summary-row"><span class="label">🕒 Time</span><span id="sumTime"></span></div>
+      <div class="summary-row"><span class="label">💬 Note</span><span id="sumNote"></span></div>
+    </div>
+
+    <p class="site-footer">❤️ Made with love just for you ❤️</p>
+  </section>
+
+</div>
+
+<script>
+/* =====================================================================
+   STATE / DOM REFERENCES
+   ===================================================================== */
+const scenes = {
+  landing: document.getElementById('scene-landing'),
+  question: document.getElementById('scene-question'),
+  yes: document.getElementById('scene-yes'),
+  planner: document.getElementById('scene-planner'),
+  final: document.getElementById('scene-final'),
+};
+
+function goToScene(key){
+  const current = document.querySelector('.scene.active');
+  const next = scenes[key];
+  if(!current || current === next) return;
+  current.classList.add('leaving');
+  current.classList.remove('active');
+  setTimeout(()=>{ current.classList.remove('leaving'); }, 500);
+  requestAnimationFrame(()=>{
+    next.classList.add('active');
+    next.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+}
+
+/* =====================================================================
+   AUDIO — procedurally generated with Web Audio API (no external files)
+   ===================================================================== */
+let audioCtx = null;
+let musicEnabled = false;
+let ambientNodes = null;
+
+function getCtx(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+// Short cute UI sound: soft "pop" / "chime"
+function playChime(freqs = [660, 880], duration = 0.28){
+  try{
+    const ctx = getCtx();
+    if(ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    freqs.forEach((f, i)=>{
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0, now + i*0.06);
+      gain.gain.linearRampToValueAtTime(0.15, now + i*0.06 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.06 + duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now + i*0.06);
+      osc.stop(now + i*0.06 + duration + 0.05);
+    });
+  }catch(e){ /* audio not available, fail silently */ }
+}
+
+function playCelebration(){
+  playChime([523, 659, 784, 1046], 0.5);
+}
+
+// Soft ambient pad loop for "background music"
+function startAmbient(){
+  try{
+    const ctx = getCtx();
+    if(ctx.state === 'suspended') ctx.resume();
+    const master = ctx.createGain();
+    master.gain.value = 0.05;
+    master.connect(ctx.destination);
+
+    const freqs = [261.6, 329.6, 392.0]; // soft C major-ish pad
+    const oscs = freqs.map(f=>{
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+      const g = ctx.createGain();
+      g.gain.value = 0;
+      osc.connect(g).connect(master);
+      osc.start();
+      // slow fade-in breathing
+      const now = ctx.currentTime;
+      g.gain.linearRampToValueAtTime(0.6, now + 2);
+      return {osc, g};
+    });
+
+    // gentle LFO-like breathing via periodic gain changes
+    const breathe = setInterval(()=>{
+      const now = ctx.currentTime;
+      oscs.forEach((o, idx)=>{
+        const target = 0.4 + Math.random()*0.3;
+        o.g.gain.linearRampToValueAtTime(target, now + 2);
+      });
+    }, 2200);
+
+    ambientNodes = { master, oscs, breathe };
+  }catch(e){ /* ignore */ }
+}
+
+function stopAmbient(){
+  if(!ambientNodes) return;
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  ambientNodes.oscs.forEach(o=>{
+    o.g.gain.linearRampToValueAtTime(0, now + 0.8);
+    o.osc.stop(now + 1);
+  });
+  clearInterval(ambientNodes.breathe);
+  ambientNodes = null;
+}
+
+document.getElementById('musicToggle').addEventListener('click', ()=>{
+  musicEnabled = !musicEnabled;
+  document.getElementById('musicToggle').textContent = musicEnabled ? '🔊' : '🔈';
+  if(musicEnabled){ startAmbient(); } else { stopAmbient(); }
+});
+
+/* =====================================================================
+   THEME TOGGLE
+   ===================================================================== */
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', ()=>{
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeToggle.textContent = isDark ? '🌙' : '☀️';
+});
+
+/* =====================================================================
+   PRELOADER
+   ===================================================================== */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('hide');
+  }, 900);
+});
+
+/* =====================================================================
+   BACKGROUND DECORATIONS: stars, floating hearts, falling petals
+   ===================================================================== */
+const starsLayer = document.getElementById('bg-stars');
+const heartsLayer = document.getElementById('bg-hearts');
+const petalsLayer = document.getElementById('bg-petals');
+
+function spawnStars(count){
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className = 'twinkle-star';
+    const size = Math.random()*2.4 + 1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    s.style.animationDuration = (2 + Math.random()*3)+'s';
+    starsLayer.appendChild(s);
+  }
+}
+spawnStars(70);
+
+const heartEmojis = ['❤️','💖','💕','💗','💞','🩷'];
+function spawnFloatingHeart(){
+  const h = document.createElement('div');
+  h.className = 'floating-heart';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  const left = Math.random()*100;
+  const size = 1 + Math.random()*1.4;
+  const duration = 9 + Math.random()*7;
+  const drift = (Math.random()*160 - 80)+'px';
+  h.style.left = left+'vw';
+  h.style.fontSize = size+'rem';
+  h.style.setProperty('--drift', drift);
+  h.style.animationDuration = duration+'s';
+  heartsLayer.appendChild(h);
+  setTimeout(()=>h.remove(), duration*1000 + 200);
+}
+setInterval(spawnFloatingHeart, 900);
+for(let i=0;i<8;i++) setTimeout(spawnFloatingHeart, i*300);
+
+const petalEmojis = ['🌸','🌺','🌷','🌼'];
+function spawnPetal(){
+  const p = document.createElement('div');
+  p.className = 'falling-petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  const left = Math.random()*100;
+  const duration = 8 + Math.random()*6;
+  const drift = (Math.random()*200 - 100)+'px';
+  p.style.left = left+'vw';
+  p.style.setProperty('--drift', drift);
+  p.style.animationDuration = duration+'s';
+  petalsLayer.appendChild(p);
+  setTimeout(()=>p.remove(), duration*1000 + 200);
+}
+setInterval(spawnPetal, 2600);
+
+/* Cursor sparkles */
+const sparkleLayer = document.getElementById('cursor-sparkles');
+let lastSparkle = 0;
+function spawnSparkle(x, y){
+  const now = Date.now();
+  if(now - lastSparkle < 45) return; // throttle
+  lastSparkle = now;
+  const sp = document.createElement('div');
+  sp.className = 'sparkle-trail';
+  sp.style.left = x+'px';
+  sp.style.top = y+'px';
+  sparkleLayer.appendChild(sp);
+  setTimeout(()=>sp.remove(), 900);
+}
+window.addEventListener('mousemove', (e)=> spawnSparkle(e.clientX, e.clientY));
+window.addEventListener('touchmove', (e)=>{
+  if(e.touches && e.touches[0]) spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
+}, {passive:true});
+
+/* =====================================================================
+   ROMANTIC QUOTES — cycling chip
+   ===================================================================== */
+const romanticQuotes = [
+  "❤️ Every love story starts with one 'Yes.'",
+  "🥰 You make ordinary days feel special.",
+  "🌹 The best dates begin with a smile.",
+  "💕 Life is sweeter when shared.",
+  "✨ Some moments become memories forever."
+];
+const quoteChip = document.getElementById('quote-chip');
+let quoteIndex = 0;
+function cycleQuote(){
+  quoteChip.textContent = romanticQuotes[quoteIndex % romanticQuotes.length];
+  quoteChip.classList.add('show');
+  setTimeout(()=> quoteChip.classList.remove('show'), 4200);
+  quoteIndex++;
+}
+setTimeout(cycleQuote, 4000);
+setInterval(cycleQuote, 9000);
+
+/* =====================================================================
+   SCENE 1 -> 2: Open the question
+   ===================================================================== */
+document.getElementById('openQuestionBtn').addEventListener('click', ()=>{
+  playChime([587, 740]);
+  goToScene('question');
+  setTimeout(placeNoButtonRandomly, 600);
+});
+
+/* =====================================================================
+   THE ESCAPING "NO" BUTTON
+   ===================================================================== */
+const noBtn = document.getElementById('noBtn');
+const noTexts = [
+  '😅 Are you sure?',
+  '🙈 Try again!',
+  'Nope!',
+  'You almost got me!',
+  '😂 Nice try!',
+  '🤭 I don\u2019t think so.',
+  '❤️ Give "Yes" a chance.',
+  '😏 Still trying?',
+  '🥹 Please?'
+];
+const shyMessages = [
+  '😂 "The No button is shy."',
+  '🥹 "It doesn\u2019t want to break my heart."',
+  '❤️ "Maybe give Yes a chance?"',
+  '✨ "Love always finds a way."'
+];
+
+let noAttempts = 0;
+let noButtonActive = false; // only escape while question scene is visible
+
+function placeNoButtonRandomly(){
+  noButtonActive = true;
+  moveNoButtonTo(randomSafePosition());
+}
+
+function randomSafePosition(){
+  const margin = 20;
+  const btnW = noBtn.offsetWidth || 130;
+  const btnH = noBtn.offsetHeight || 54;
+  const maxX = Math.max(margin, window.innerWidth - btnW - margin);
+  const maxY = Math.max(margin, window.innerHeight - btnH - margin - 40);
+  const minY = 90;
+  const x = margin + Math.random()*(maxX - margin);
+  const y = minY + Math.random()*(maxY - minY);
+  return {x, y};
+}
+
+function moveNoButtonTo(pos){
+  noBtn.style.left = pos.x+'px';
+  noBtn.style.top = pos.y+'px';
+  const rot = (Math.random()*30 - 15).toFixed(1)+'deg';
+  noBtn.style.setProperty('--rot', rot);
+  noBtn.classList.remove('bounce');
+  void noBtn.offsetWidth; // reflow to restart animation
+  noBtn.classList.add('bounce');
+}
+
+function escapeNoButton(){
+  if(!noButtonActive) return;
+  noAttempts++;
+  noBtn.textContent = noTexts[Math.floor(Math.random()*noTexts.length)];
+  moveNoButtonTo(randomSafePosition());
+  playChime([420, 340], 0.18);
+  if(noAttempts > 0 && noAttempts % 5 === 0){
+    showFloatingTaunt();
+  }
+}
+
+function showFloatingTaunt(){
+  const msg = shyMessages[Math.floor(Math.random()*shyMessages.length)];
+  const el = document.createElement('div');
+  el.className = 'taunt-msg';
+  el.textContent = msg;
+  const x = 20 + Math.random()*(window.innerWidth - 260);
+  const y = 100 + Math.random()*(window.innerHeight - 260);
+  el.style.left = x+'px';
+  el.style.top = y+'px';
+  document.body.appendChild(el);
+  setTimeout(()=> el.remove(), 2700);
+}
+
+// Desktop: run away when the cursor gets close
+const NO_DANGER_RADIUS = 110;
+window.addEventListener('mousemove', (e)=>{
+  if(!noButtonActive) return;
+  const rect = noBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width/2;
+  const cy = rect.top + rect.height/2;
+  const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+  if(dist < NO_DANGER_RADIUS){
+    escapeNoButton();
+  }
+});
+
+// Mobile: escape on every tap attempt near/on the button
+noBtn.addEventListener('touchstart', (e)=>{
+  e.preventDefault();
+  escapeNoButton();
+}, {passive:false});
+
+// Also guard the click itself (covers precise fast clicks) — never navigates anywhere
+noBtn.addEventListener('click', (e)=>{
+  e.preventDefault();
+  escapeNoButton();
+});
+
+/* =====================================================================
+   SCENE 2 -> 3: YES!!
+   ===================================================================== */
+document.getElementById('yesBtn').addEventListener('click', ()=>{
+  noButtonActive = false;
+  playCelebration();
+  launchBurst();
+  goToScene('yes');
+});
+
+function launchBurst(){
+  const layer = document.getElementById('burst-layer');
+  const colors = ['#ff6f9c','#ffb703','#f4c95d','#e8547c','#ffe3ec','#7a1e4a'];
+
+  // Confetti
+  for(let i=0;i<70;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random()*100+'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (2.2 + Math.random()*2)+'s';
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    layer.appendChild(c);
+    setTimeout(()=>c.remove(), 4500);
+  }
+
+  // Bursting hearts & sparkles from center
+  const centerX = window.innerWidth/2;
+  const centerY = window.innerHeight/2;
+  const burstEmojis = ['❤️','💕','✨','🎉','💖','🌟'];
+  for(let i=0;i<40;i++){
+    const b = document.createElement('div');
+    b.className = 'burst-heart';
+    b.textContent = burstEmojis[Math.floor(Math.random()*burstEmojis.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist = 120 + Math.random()*260;
+    b.style.left = centerX+'px';
+    b.style.top = centerY+'px';
+    b.style.setProperty('--bx', Math.cos(angle)*dist+'px');
+    b.style.setProperty('--by', Math.sin(angle)*dist+'px');
+    b.style.animationDelay = (Math.random()*0.2)+'s';
+    layer.appendChild(b);
+    setTimeout(()=>b.remove(), 1600);
+  }
+}
+
+/* =====================================================================
+   SCENE 3 -> 4: to the planner
+   ===================================================================== */
+document.getElementById('toPlannerBtn').addEventListener('click', ()=>{
+  playChime([660, 880]);
+  goToScene('planner');
+});
+
+/* =====================================================================
+   SCENE 4 -> 5: confirm the date
+   ===================================================================== */
+document.getElementById('confirmDateBtn').addEventListener('click', ()=>{
+  const location = document.getElementById('locationSelect').value;
+  const dateVal = document.getElementById('dateInput').value;
+  const timeVal = document.getElementById('timeInput').value;
+  const note = document.getElementById('noteInput').value.trim();
+
+  document.getElementById('sumLocation').textContent = location;
+  document.getElementById('sumDate').textContent = dateVal ? formatDate(dateVal) : 'Whenever you\u2019re free 💕';
+  document.getElementById('sumTime').textContent = timeVal ? formatTime(timeVal) : 'Anytime works 🕒';
+  document.getElementById('sumNote').textContent = note ? note : 'Surprise me 😊';
+
+  playCelebration();
+  launchBurst();
+  goToScene('final');
+});
+
+function formatDate(value){
+  const d = new Date(value+'T00:00:00');
+  if(isNaN(d)) return value;
+  return d.toLocaleDateString(undefined, { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+function formatTime(value){
+  const [h, m] = value.split(':').map(Number);
+  const d = new Date();
+  d.setHours(h, m);
+  return d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+}
+
+/* Reposition No button responsively if window resizes while it's active */
+window.addEventListener('resize', ()=>{
+  if(noButtonActive) moveNoButtonTo(randomSafePosition());
+});
+</script>
+</body>
+</html>
