@@ -1,77 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Xin Store ET – Shop Food, Electronics, Shoes, Clothing & More</title>
+<meta name="claude:search" content="Xin Store ET, an online shop for food, electronics, shoes, clothing and beauty products in Ethiopia. Browse products by category, search, add items to a cart and place delivery or pickup orders. Dark gold night-sky storefront design, also called Xin Store 07."/>
 <meta name="description" content="Xin Store ET — Ethiopia's online shop for food, electronics, shoes, clothing, beauty and more."/>
 <meta name="keywords" content="Xin Store ET, Xin Store 07, xin store, xinstore07, xin store ethiopia, online shop ethiopia, xinstore 07"/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#c9a84c"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080800' stroke='%23c9a84c' stroke-width='4'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23080800'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
 <meta name="google-site-verification" content="M0LiD88RzeBsH-5vOOIuMS-8yOu6HhLhv8GAm_eQ5_s"/>
 <meta property="og:title" content="Xin Store ET"/>
 <meta property="og:site_name" content="Xin Store ET"/>
 <meta property="og:description" content="Shop food, electronics, shoes, clothing & more online."/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23080800'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Xin Store ET","alternateName":["Xin Store 07","xinstore07","XIN STORE 07"],"description":"Online shop for food, electronics, shoes, clothing, beauty and more.","address":{"@type":"PostalAddress","addressCountry":"ET"}}</script>
 <style>
-:root{--bg:#080800;--surface:#111100;--card:#1c1900;--border:#3a3000;--gold:#c9a84c;--gold2:#f5d078;--gold3:#ffe9a0;--danger:#ff4f4f;--text:#f5ecd7;--muted:#8a7a50;}
+:root{--bg:#080800;--surface:#111100;--card:#1c1900;--border:#3a3000;--gold:#c9a84c;--gold2:#f5d078;--gold3:#ffe9a0;--danger:#ff4f4f;--text:#f5ecd7;--muted:#8a7a50;color-scheme:dark;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;position:relative;}
-
-/* ===== Night-sky decorative scene ===== */
 .sky-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;}
-.sky-base{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse at 78% 18%, rgba(160,175,255,0.10) 0%, transparent 45%),
-    radial-gradient(ellipse at 30% 78%, rgba(201,168,76,0.16) 0%, transparent 55%),
-    radial-gradient(ellipse at 8% 95%, rgba(245,208,120,0.14) 0%, transparent 50%),
-    linear-gradient(180deg, #05040c 0%, #0a0812 22%, #120d10 45%, #1c130e 68%, #2a1a09 88%, #351f08 100%);
-}
+.sky-base{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 18%, rgba(160,175,255,0.10) 0%, transparent 45%),radial-gradient(ellipse at 30% 78%, rgba(201,168,76,0.16) 0%, transparent 55%),radial-gradient(ellipse at 8% 95%, rgba(245,208,120,0.14) 0%, transparent 50%),linear-gradient(180deg, #05040c 0%, #0a0812 22%, #120d10 45%, #1c130e 68%, #2a1a09 88%, #351f08 100%);}
 .stars-layer{position:absolute;inset:0;}
 .star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,0.8);animation:twinkle ease-in-out infinite;}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
-
 .celestial{position:absolute;border-radius:50%;}
-.moon{
-  top:9%;right:11%;width:86px;height:86px;
-  background:
-    radial-gradient(circle at 32% 30%, rgba(0,0,0,0.10) 0%, transparent 10%),
-    radial-gradient(circle at 62% 55%, rgba(0,0,0,0.08) 0%, transparent 9%),
-    radial-gradient(circle at 45% 70%, rgba(0,0,0,0.07) 0%, transparent 8%),
-    radial-gradient(circle at 35% 35%, #fffef4 0%, #f7edd0 40%, #ddc78f 72%, #b89f5e 100%);
-  box-shadow:0 0 50px 18px rgba(247,237,208,0.30), 0 0 110px 55px rgba(247,237,208,0.10);
-  animation:moonGlow 8s ease-in-out infinite alternate;
-}
+.moon{top:9%;right:11%;width:86px;height:86px;background:radial-gradient(circle at 32% 30%, rgba(0,0,0,0.10) 0%, transparent 10%),radial-gradient(circle at 62% 55%, rgba(0,0,0,0.08) 0%, transparent 9%),radial-gradient(circle at 45% 70%, rgba(0,0,0,0.07) 0%, transparent 8%),radial-gradient(circle at 35% 35%, #fffef4 0%, #f7edd0 40%, #ddc78f 72%, #b89f5e 100%);box-shadow:0 0 50px 18px rgba(247,237,208,0.30), 0 0 110px 55px rgba(247,237,208,0.10);animation:moonGlow 8s ease-in-out infinite alternate;}
 @keyframes moonGlow{0%{box-shadow:0 0 50px 18px rgba(247,237,208,0.28),0 0 110px 55px rgba(247,237,208,0.09);}100%{box-shadow:0 0 62px 24px rgba(247,237,208,0.40),0 0 130px 65px rgba(247,237,208,0.14);}}
-
-.sun{
-  bottom:8%;left:7%;width:120px;height:120px;
-  background:radial-gradient(circle at 40% 38%, #fffaf0 0%, var(--gold3) 28%, var(--gold2) 52%, var(--gold) 78%, rgba(201,168,76,0) 100%);
-  box-shadow:0 0 70px 26px rgba(245,208,120,0.32), 0 0 150px 70px rgba(201,168,76,0.14);
-  animation:sunPulse 6s ease-in-out infinite alternate;
-}
+.sun{bottom:8%;left:7%;width:120px;height:120px;background:radial-gradient(circle at 40% 38%, #fffaf0 0%, var(--gold3) 28%, var(--gold2) 52%, var(--gold) 78%, rgba(201,168,76,0) 100%);box-shadow:0 0 70px 26px rgba(245,208,120,0.32), 0 0 150px 70px rgba(201,168,76,0.14);animation:sunPulse 6s ease-in-out infinite alternate;}
 @keyframes sunPulse{0%{transform:scale(1);}100%{transform:scale(1.06);}}
-
-.shooting-star{
-  position:absolute;width:140px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0));
-  opacity:0;
-  animation:shoot 7s linear infinite;
-}
-@keyframes shoot{
-  0%{transform:translate(0,0) rotate(-32deg);opacity:0;}
-  4%{opacity:1;}
-  22%{transform:translate(-360px,300px) rotate(-32deg);opacity:0;}
-  100%{opacity:0;}
-}
-/* ===== End night-sky scene ===== */
-
+.shooting-star{position:absolute;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0));opacity:0;animation:shoot 7s linear infinite;}
+@keyframes shoot{0%{transform:translate(0,0) rotate(-32deg);opacity:0;}4%{opacity:1;}22%{transform:translate(-360px,300px) rotate(-32deg);opacity:0;}100%{opacity:0;}}
 nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:64px;}
 .nav-logo{display:flex;align-items:center;gap:.6rem;}
 .nav-logo img{height:42px;width:42px;object-fit:cover;border-radius:50%;border:1.5px solid var(--gold);}
@@ -122,7 +82,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .cart-item-subtotal{font-size:.82rem;color:var(--gold2);font-weight:700;}
 .empty-state{text-align:center;padding:4rem 2rem;color:var(--muted);}
 .empty-state .icon{font-size:3rem;margin-bottom:1rem;}
-/* OVERLAY & DRAWER */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;}
 .overlay.open{display:block;}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,100vw);background:var(--surface);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;}
@@ -143,7 +102,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .checkout-btn{width:100%;padding:.95rem;background:var(--gold);color:#000;border:none;border-radius:10px;font-weight:800;font-size:.95rem;cursor:pointer;}
 .checkout-btn:hover{background:var(--gold2);}
 .empty-cart{text-align:center;padding:3rem 1rem;color:var(--muted);}
-/* HISTORY */
 .history-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem;}
 .history-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:.6rem;}
 .history-head-left{display:flex;flex-direction:column;gap:.15rem;}
@@ -163,7 +121,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .history-clear-btn{width:100%;padding:.6rem;background:transparent;border:1px solid var(--border);color:var(--danger);border-radius:8px;cursor:pointer;font-size:.8rem;font-family:inherit;}
 .history-clear-btn:hover{border-color:var(--danger);}
 .history-note{font-size:.72rem;color:var(--muted);padding:0 1.1rem 1rem;font-style:italic;}
-/* MODALS */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;}
 .modal-overlay.open{display:flex;}
 .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;}
@@ -176,7 +133,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .modal-actions{display:flex;gap:.65rem;margin-top:1.1rem;}
 .modal-cancel{flex:1;padding:.7rem;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;cursor:pointer;font-family:inherit;}
 .modal-submit{flex:2;padding:.7rem;background:var(--gold);color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:800;font-size:.92rem;font-family:inherit;}
-/* ADMIN */
 .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:400;display:none;align-items:center;justify-content:center;padding:1rem;}
 #editModal{z-index:500;}
 .admin-overlay.open{display:flex;}
@@ -189,8 +145,6 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .admin-tabs{display:flex;gap:.45rem;margin-bottom:1.25rem;}
 .admin-tab{flex:1;padding:.55rem;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--muted);font-family:inherit;}
 .admin-tab.active{background:var(--gold);color:#000;border-color:var(--gold);}
-.tab-content{display:none;}
-.tab-content.active{display:block;}
 .add-btn{width:100%;padding:.7rem;background:var(--gold);color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:800;font-size:.9rem;margin-top:.4rem;font-family:inherit;}
 .add-btn:hover{background:var(--gold2);}
 .admin-list{display:flex;flex-direction:column;gap:.55rem;margin-top:.9rem;}
@@ -200,6 +154,24 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 .del-btn{background:none;border:none;color:var(--danger);cursor:pointer;font-size:.95rem;}
 .edit-btn{background:none;border:none;color:var(--gold);cursor:pointer;font-size:.95rem;margin-right:.3rem;}
 .cat-hint{font-size:.72rem;color:var(--muted);margin-top:.35rem;font-style:italic;}
+
+/* Xin Store ET refreshed storefront — inspired by the supplied catalog reference */
+:root{--bg:#050505;--surface:#101010;--card:#fff;--border:#3b2d08;--gold:#f2b928;--gold2:#ffdc65;--gold3:#fff0b5;--text:#f8f2df;--muted:#b8a978;color-scheme:dark}
+body{background:#050505;color:#f8f2df;font-family:Arial,Helvetica,sans-serif}
+.sky-bg{opacity:.16}.sky-base{background:radial-gradient(ellipse at 50% 0%,#5d410b 0,transparent 50%),#050505}.celestial,.shooting-star{display:none}
+.site-header{min-height:88px;padding:12px 3%;display:flex;align-items:center;gap:28px;background:#050505;border-bottom:2px solid #bd8c16;position:relative;z-index:110}
+.brand-lockup{display:flex;align-items:center;gap:12px;min-width:290px}.brand-mark{width:58px;height:58px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:43px;font-weight:bold;box-shadow:0 0 18px #d59a1e55}.brand-copy{display:flex;flex-direction:column}.brand-copy strong{font: bold 31px Georgia,serif;color:var(--gold2);white-space:nowrap}.brand-copy span{font: bold 11px Georgia,serif;color:#e7c55f;letter-spacing:1.5px;text-align:center}
+.header-search{height:44px;display:flex;flex:1;max-width:600px;background:#fff;border-radius:8px;overflow:hidden}.header-search input{min-width:0;flex:1;border:0;outline:0;padding:0 16px;color:#222;font-size:15px;background:#fff}.header-search button{width:52px;border:0;background:var(--gold);font-size:27px;color:#090909;cursor:pointer}.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}.header-link{background:transparent;border:0;color:#f8e7ad;font-weight:700;cursor:pointer;padding:9px 5px}.header-link span{font-size:19px;margin-right:5px}.cart-btn{background:linear-gradient(#ffda62,#e6a91d);color:#090909;border:1px solid #ffe28a;border-radius:7px;padding:11px 17px;font-weight:800;cursor:pointer;white-space:nowrap}.cart-count{background:#111;color:#ffda62;border:1px solid #b98617;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.main-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:18px;padding:9px 3%;background:#090909;border-bottom:1px solid #8b6715;min-height:54px}.nav-category{background:linear-gradient(#ffda62,#e9ad25);border:0;border-radius:7px;padding:12px 20px;color:#111;font-weight:800;white-space:nowrap;cursor:pointer}.nav-categories{display:flex;align-items:center;gap:24px;overflow-x:auto;scrollbar-width:none}.nav-categories::-webkit-scrollbar{display:none}.cat-pill{border:0;background:transparent;color:#f5e7bd;border-radius:0;padding:10px 4px;font-size:14px;font-weight:700}.cat-pill:hover,.cat-pill.active{color:var(--gold2);background:transparent;border-bottom:2px solid var(--gold)}
+.hero-banner{min-height:280px;margin:0;position:relative;overflow:hidden;display:flex;align-items:center;padding:35px 7%;border-bottom:2px solid #b98918;background:radial-gradient(ellipse at 75% 50%,#51370b 0,transparent 42%),linear-gradient(105deg,#080808 0%,#15100a 58%,#050505 100%)}.hero-banner:before,.hero-banner:after{content:'';position:absolute;width:75%;height:1px;background:linear-gradient(90deg,transparent,#f4c34b,transparent);transform:rotate(-13deg);left:22%;top:65%;box-shadow:0 0 16px #f4c34b}.hero-banner:after{top:28%;transform:rotate(13deg);opacity:.45}.hero-copy{position:relative;z-index:2}.hero-kicker{font-size:11px;letter-spacing:3px;color:#f2c64c;font-weight:bold;margin-bottom:10px}.hero-copy h1{font:bold clamp(42px,5vw,72px) Georgia,serif;color:#ffcf45;margin:0 0 8px;text-shadow:0 2px 18px #b47b1b66}.hero-copy p{font-size:clamp(18px,2.2vw,27px);line-height:1.25;color:#fff0c0;font-weight:600}.hero-copy button{margin-top:17px;background:linear-gradient(#ffdf6b,#e6a71b);border:0;border-radius:30px;padding:12px 25px;font-size:16px;font-weight:800;cursor:pointer;color:#111}.hero-copy button span{font-size:20px;margin-left:8px}.hero-art{position:absolute;right:18%;top:20px;width:35%;height:245px;display:grid;place-items:center}.hero-orbit{position:absolute;width:245px;height:245px;border:1px solid #eab42d88;border-radius:50%;box-shadow:0 0 40px #d99a1d22,inset 0 0 40px #d99a1d22}.hero-basket{font-size:110px;filter:drop-shadow(0 8px 8px #000);z-index:1}.hero-emoji{position:absolute;font-size:38px;z-index:2;filter:drop-shadow(0 3px 5px #000)}.hero-food{top:20px;left:15%}.hero-tech{top:35px;right:5%}.hero-shoe{bottom:8px;right:20%;font-size:62px}.hero-seal{position:absolute;right:4%;top:50%;transform:translateY(-50%) rotate(8deg);width:105px;height:105px;border:4px double #f6ca4c;border-radius:50%;display:grid;place-content:center;text-align:center;color:#ffda65;font-weight:900;font-size:17px;line-height:1.05;background:#181000;box-shadow:0 0 20px #f5bf3a44}.hero-seal small{font-size:9px}.service-strip{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 4%;background:#080808;border-bottom:1px solid #9c741a}.service-strip>div{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid #705315}.service-strip>div:last-child{border:0}.service-strip b{font-size:27px;color:var(--gold)}.service-strip span{display:flex;flex-direction:column;gap:2px}.service-strip strong{font-size:13px;color:#fff0c0}.service-strip small{font-size:11px;color:#c5b27c}
+.catalog-shell{max-width:1600px;margin:0 auto;padding:22px 3% 45px}.catalog-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8a6718;padding-bottom:10px;margin-bottom:16px}.catalog-heading>div{display:flex;align-items:center;gap:9px}.heading-star{color:var(--gold);font-size:24px}.catalog-heading h2{font-size:23px;color:#ffcf45;margin:0}.catalog-note{font-size:10px;letter-spacing:2px;color:#a88b45}.catalog-groups{display:flex;flex-direction:column;gap:23px}.product-category-row{min-width:0}.product-category-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:#ffcf45;font-size:19px;font-weight:800}.product-category-title:after{content:'';height:1px;background:#6c5114;flex:1}.product-category-title button{border:0;background:transparent;color:#ffcf45;font-size:12px;font-weight:700;cursor:pointer}.products-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(135px,1fr);grid-template-columns:none;gap:9px;overflow-x:auto;padding:1px 1px 8px;scrollbar-width:thin;scrollbar-color:#b88a1b #161616}.product-card{background:#fff;color:#111;border:1px solid #d4d4d4;border-radius:9px;min-width:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 9px #0009;transition:transform .2s,border-color .2s}.product-card:hover{transform:translateY(-3px);border-color:#f0bd37}.product-img{height:125px;aspect-ratio:auto;background:#fff;border:0;padding:9px 8px 2px}.product-img img{width:100%;height:100%;object-fit:contain}.product-info{padding:7px 9px 9px;gap:4px;min-height:100px}.product-cat-badge{display:none}.product-name{font-size:12px;line-height:1.2;font-weight:800;color:#111;min-height:29px}.product-desc{display:none}.product-footer{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:auto}.product-price{font-size:13px;color:#111;font-weight:900}.qty-stepper{justify-content:space-between;background:#f4f4f4;border-color:#ddd}.qty-btn{width:24px;height:23px;background:#f2bd37}.qty-value{color:#111}.product-category-row .products-grid .product-card{height:245px}.empty-state{color:#d7c58f}
+.site-footer{background:#080808;border-top:2px solid #9d7418;text-align:center;padding:25px 15px;color:#d7c58f}.footer-brand{font: bold 25px Georgia,serif;color:#ffcf45}.site-footer p{font-size:13px;margin:8px}.footer-perks{font-size:12px;color:#f3d77e}.footer-perks span{margin:0 12px;color:#7d5d16}
+/* Keep checkout, cart and admin surfaces readable with the refreshed palette. */
+.drawer,.modal,.admin-panel{background:#101010;color:#f8f2df}.cart-item{background:#19150a}.form-group input,.form-group textarea,.form-group select{background:#17130a;color:#fff}.history-item,.admin-item{background:#19150a}
+@media(max-width:900px){.site-header{flex-wrap:wrap;gap:10px}.brand-lockup{min-width:0;flex:1}.brand-copy strong{font-size:24px}.header-search{order:3;max-width:none;flex-basis:100%}.header-actions{gap:6px}.hero-art{right:12%;opacity:.75}.hero-seal{display:none}.nav-categories{gap:12px}.service-strip{grid-template-columns:repeat(2,1fr);row-gap:12px}.service-strip>div:nth-child(2){border-right:0}}
+@media(max-width:560px){.brand-mark{width:44px;height:44px;font-size:32px}.brand-copy strong{font-size:20px}.brand-copy span{font-size:8px}.header-link{font-size:11px}.header-link span{display:block;text-align:center;margin:0}.cart-btn{padding:9px 10px;font-size:12px}.main-nav{padding:7px 3%;gap:8px}.nav-category{padding:10px;font-size:11px}.nav-categories{gap:10px}.cat-pill{font-size:11px;padding:8px 2px}.hero-banner{min-height:235px;padding:25px 6%}.hero-copy h1{font-size:39px}.hero-copy p{font-size:17px}.hero-art{right:-4%;width:52%;opacity:.38}.hero-seal{display:none}.service-strip{padding:12px 2%;gap:9px}.service-strip>div{justify-content:flex-start;padding-left:7px}.service-strip b{font-size:20px}.service-strip strong{font-size:11px}.service-strip small{font-size:9px}.catalog-shell{padding:17px 3% 32px}.catalog-heading h2{font-size:19px}.catalog-note{display:none}.products-grid{grid-auto-columns:145px}.product-img{height:115px}.product-category-row .products-grid .product-card{height:232px}}
+
+.auth-overlay{position:fixed;inset:0;z-index:600;background:radial-gradient(ellipse at 50% 0%,#5d410b 0,transparent 55%),#050505;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}.auth-overlay.hide{display:none}.auth-card{width:100%;max-width:400px;background:#101010;border:1px solid var(--gold);border-radius:16px;padding:1.6rem}.auth-brand{text-align:center;margin-bottom:1rem}.auth-brand b{display:block;font-size:1.5rem;color:var(--gold2);letter-spacing:1px}.auth-brand span{font-size:.75rem;color:var(--muted);letter-spacing:2px}.auth-card h2{font-size:1.05rem;color:var(--gold2);margin-bottom:.9rem}.auth-sec{display:none}.auth-sec.active{display:block}.auth-err{color:var(--danger);font-size:.8rem;min-height:1.1rem;margin:.2rem 0 .5rem}.auth-link{background:none;border:none;color:var(--gold);cursor:pointer;font-size:.8rem;font-family:inherit;text-decoration:underline;padding:.2rem 0}.auth-links{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}.auth-note{font-size:.72rem;color:var(--muted);margin-top:.8rem;font-style:italic}
 </style>
 </head>
 <body>
@@ -216,37 +188,44 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
   <div class="shooting-star" style="top:18%;left:20%;animation-delay:9s;"></div>
 </div>
 
-<nav>
-  <div class="nav-logo">
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23080800' stroke='%23c9a84c' stroke-width='4'/%3E%3Ctext x='50' y='68' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='800' fill='%23f5d078' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E" alt="Xin Store ET Logo"/>
-    <span>XIN STORE <em>ET</em></span>
+<header class="site-header">
+  <div class="brand-lockup">
+    <div class="brand-mark">X</div>
+    <div class="brand-copy"><strong>Xin Store ET</strong><span>SHOP SMART • LIVE BETTER</span></div>
   </div>
-  <div class="nav-right">
-    <button class="admin-btn" onclick="openAdminLogin()">⚙️ Admin Panel</button>
-    <button class="admin-btn" onclick="toggleHistory(true)">📜 My Orders <span class="cart-count" id="historyCount">0</span></button>
+  <div class="header-search"><input type="text" id="searchInput" placeholder="Search products..." oninput="handleSearch()"/><button aria-label="Search" onclick="handleSearch()">⌕</button></div>
+  <div class="header-actions">
+    <button class="header-link" onclick="toggleHistory(true)"><span>◷</span> Orders</button>
+    <button class="header-link" onclick="openAdminLogin()"><span>♙</span> Admin</button>
+    <button class="header-link" onclick="signOut()"><span>⎋</span> <span id="hdrUser">Sign out</span></button>
     <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
+</header>
+<nav class="main-nav">
+  <button class="nav-category" onclick="selectCategory('all')">▦ &nbsp; All Categories⌄</button>
+  <div class="nav-categories" id="categoriesBar"></div>
 </nav>
-
-<div class="hero">
-  <div class="hero-tag">Premium Online Market</div>
-  <h1>Discover <em>Xin Store 07</em> Collection</h1>
-  <p>Providing food items, modern gadgets, premium footwear, elegant apparel, and verified beauty supplies across Ethiopia.</p>
-  <div class="search-wrap">
-    <span class="s-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Search for items, styles, or brands..." oninput="handleSearch()"/>
+<section class="hero-banner">
+  <div class="hero-copy">
+    <div class="hero-kicker">WELCOME TO YOUR ONLINE MARKET</div>
+    <h1>Xin Store ET</h1>
+    <p>Shop Food, Electronics, Shoes,<br/>Clothing &amp; More</p>
+    <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Shop Now <span>→</span></button>
   </div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-basket">🛒</div><div class="hero-emoji hero-food">🥑 🍌 🍅</div><div class="hero-emoji hero-tech">📱 🎧</div><div class="hero-emoji hero-shoe">👟</div></div>
+  <div class="hero-seal">BEST<br/>PRICES<br/><small>IN ETHIOPIA</small></div>
+</section>
+<div class="service-strip">
+  <div><b>🚚</b><span><strong>Fast Delivery</strong><small>Across Ethiopia</small></span></div>
+  <div><b>🛡️</b><span><strong>Secure Ordering</strong><small>Shop with confidence</small></span></div>
+  <div><b>🎧</b><span><strong>Customer Support</strong><small>We're here to help</small></span></div>
+  <div><b>↻</b><span><strong>Easy Shopping</strong><small>Simple and convenient</small></span></div>
 </div>
-
-<div class="cats-bar">
-  <div class="cats-scroll" id="categoriesBar">
-    </div>
-</div>
-
-<div class="section">
-  <div class="section-title" id="sectionTitle">All Products</div>
-  <div class="products-grid" id="productsGrid"></div>
-</div>
+<main id="catalog" class="catalog-shell">
+  <div class="catalog-heading"><div><span class="heading-star">★</span><h2 id="sectionTitle">Popular Products</h2></div><span class="catalog-note">SHOP YOUR FAVOURITES</span></div>
+  <div id="productsGrid" class="catalog-groups"></div>
+</main>
+<footer class="site-footer"><div class="footer-brand">✦ Xin Store ET</div><p>Your trusted online shop. Shop smart • Live better.</p><div class="footer-perks">🚚 Fast Delivery <span>•</span> 🛡️ Secure Ordering <span>•</span> 🎧 Customer Support</div></footer>
 
 <div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
 
@@ -271,6 +250,28 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
   <div class="history-note">Saved on this device/browser only — not visible to other visitors.</div>
   <div class="history-clear-wrap">
     <button class="history-clear-btn" onclick="clearOrderHistory()">🗑️ Clear My Order History</button>
+  </div>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="auth-brand"><b>Xin Store ET</b><span>SHOP SMART • LIVE BETTER</span></div>
+    <div class="auth-sec active" id="authStart">
+      <h2>Welcome! Sign in with your Gmail</h2>
+      <div class="form-group"><label>Your name</label><input type="text" id="suName" autocomplete="name" placeholder="Abebe Kebede"/></div>
+      <div class="form-group"><label>Gmail address</label><input type="email" id="suEmail" autocomplete="email" placeholder="yourname@gmail.com" onkeydown="if(event.key==='Enter'){sendCode();}"/></div>
+      <div class="auth-err" id="suErr"></div>
+      <button class="modal-submit" style="width:100%" id="sendBtn" onclick="sendCode()">Send me a code</button>
+      <div class="auth-note">We email you a 6-digit code. No password needed.</div>
+    </div>
+    <div class="auth-sec" id="authCode">
+      <h2>Enter your code 📧</h2>
+      <p style="font-size:.85rem;line-height:1.5;margin-bottom:.8rem">We sent a 6-digit code to <strong id="sentTo"></strong>. It expires in 10 minutes. Check Spam if you don’t see it.</p>
+      <div class="form-group"><input type="text" id="codeInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="text-align:center;font-size:1.3rem;letter-spacing:6px" onkeydown="if(event.key==='Enter'){verifyCode();}"/></div>
+      <div class="auth-err" id="cdErr"></div>
+      <button class="modal-submit" style="width:100%" id="verifyBtn" onclick="verifyCode()">Verify &amp; enter</button>
+      <div class="auth-links"><button class="auth-link" onclick="sendCode(true)">Send a new code</button><button class="auth-link" onclick="showAuth('start')">Use a different Gmail</button></div>
+    </div>
   </div>
 </div>
 
@@ -349,6 +350,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
             <option value="shoes">Shoes</option>
             <option value="clothing">Clothing</option>
             <option value="beauty">Beauty & Personal Care</option>
+            <option value="fruits">Fruits</option>
           </select>
         </div>
         <div class="form-group">
@@ -405,7 +407,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
       <div class="cat-hint" id="deliveryFeeHint">We require your live location to calculate the delivery fee and find you — typing an address alone is not accepted. Tap the button above and allow location access.</div>
     </div>
     <div class="form-group" id="pickupFields" style="display:none;">
-      <div class="cat-hint" style="font-style:normal;color:var(--gold2);">You'll pick up your order at our shop near <strong>Piassa Gergis roundabout</strong>, Addis Ababa. No delivery fee applies.</div>
+      <div class="cat-hint" style="font-style:normal;color:var(--gold2);">You’ll pick up your order at our shop near <strong>Piassa Gergis roundabout</strong>, Addis Ababa. No delivery fee applies.</div>
     </div>
     <div class="form-group" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;">
       <label style="color:var(--gold2);font-weight:700;margin-bottom:.5rem;">Before you order, please agree to the following:</label>
@@ -432,176 +434,182 @@ nav{position:sticky;top:0;z-index:100;background:rgba(8,8,0,0.95);backdrop-filte
 </div>
 
 <script>
-// 30 items per category targeted to Ethiopian consumers. 15% markup automatically counted on base cost. Everything strictly below 30,000 ETB.
 const products = {
-  // --- FOOD CATEGORY (30 items) ---
-  "f1": { name: "Premium Teff (Sergegna) - 25kg", cat: "food", price: Math.round(2400 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "High quality combined white and brown Teff grain for traditional Injera." },
-  "f2": { name: "Pure White Teff - 25kg", cat: "food", price: Math.round(3100 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&auto=format&fit=crop&q=60", desc: "Super clean luxury Magna white teff grain harvested from Gojjam." },
-  "f3": { name: "Zuria Sunflower Cooking Oil - 5L", cat: "food", price: Math.round(950 * 1.15), emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Fortified premium multi-purpose sunflower vegetable oil." },
-  "f4": { name: "Chef's Choice Cooking Oil - 3L", cat: "food", price: Math.round(620 * 1.15), emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Popular brand palm olein liquid frying oil for daily cooking." },
-  "f5": { name: "Kibe (Traditional Spiced Butter) - 1kg", cat: "food", price: Math.round(1100 * 1.15), emoji: "🧈", img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&auto=format&fit=crop&q=60", desc: "Rich fragrant traditional spiced butter perfect for Doro Wat & Kitfo." },
-  "f6": { name: "Tomoca Ground Coffee Pack - 500g", cat: "food", price: Math.round(340 * 1.15), emoji: "☕", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&auto=format&fit=crop&q=60", desc: "Legendary local roasted dark Ethiopian Arabica blend coffee premium package." },
-  "f7": { name: "Abyssinia Premium Honey - 1kg", cat: "food", price: Math.round(480 * 1.15), emoji: "🍯", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&auto=format&fit=crop&q=60", desc: "Organic pure golden organic honey sourced straight from Gojjam forests." },
-  "f8": { name: "Traditional White Honey (Gonder) - 1kg", cat: "food", price: Math.round(750 * 1.15), emoji: "🍯", img: "https://images.unsplash.com/photo-1471943311424-646960669fba?w=400&auto=format&fit=crop&q=60", desc: "Rare high-altitude smooth white honey known for its health values." },
-  "f9": { name: "Buna Board Espresso Coffee Beans - 1kg", cat: "food", price: Math.round(590 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&auto=format&fit=crop&q=60", desc: "Export grade medium-roasted whole bean specialty coffee from Yirgacheffe." },
-  "f10": { name: "Shuro Powder (Spiced Chickpea) - 1kg", cat: "food", price: Math.round(280 * 1.15), emoji: "🥘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Meticulously mixed authentic homemade spiced chickpea powder for Shiro Wat." },
-  "f11": { name: "Berbere Spiced Red Pepper - 1kg", cat: "food", price: Math.round(390 * 1.15), emoji: "🌶️", img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&auto=format&fit=crop&q=60", desc: "Aromatic extra hot premium red pepper chili spice mixture blend." },
-  "f12": { name: "Mitin Shiro Premium Blend - 1kg", cat: "food", price: Math.round(350 * 1.15), emoji: "🥘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "High-grade seasoned chickpea and split pea flour blend for quick gourmet cooking." },
-  "f13": { name: "Mekelesha Finely Ground Wot Spice - 250g", cat: "food", price: Math.round(180 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400&auto=format&fit=crop&q=60", desc: "Essential finishing aromatic spice blend added right before serving stews." },
-  "f14": { name: "Pasta Zara Imported Pack - 5kg Bulk", cat: "food", price: Math.round(680 * 1.15), emoji: "🍝", img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&auto=format&fit=crop&q=60", desc: "High-quality hard durum semolina pasta imported from Italy." },
-  "f15": { name: "Premium Basmati Rice - 5kg Pack", cat: "food", price: Math.round(850 * 1.15), emoji: "🍚", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&auto=format&fit=crop&q=60", desc: "Long grain aromatic white basmati rice perfect for festive dinners." },
-  "f16": { name: "Local Whole Wheat Flour - 10kg", cat: "food", price: Math.round(1100 * 1.15), emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "Stone ground high fiber local whole wheat flour safe for daily bread." },
-  "f17": { name: "Anchor Fortified Powder Milk - 800g Tint", cat: "food", price: Math.round(920 * 1.15), emoji: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&auto=format&fit=crop&q=60", desc: "Full cream instant powder milk fortified with essential vitamins." },
-  "f18": { name: "Coast Instant Milk Powder Bag - 400g", cat: "food", price: Math.round(490 * 1.15), emoji: "🥛", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&auto=format&fit=crop&q=60", desc: "Rich and creamy instant milk solubility choice for tea and macchiato." },
-  "f19": { name: "Desta Sugar Local Crystals - 5kg Bag", cat: "food", price: Math.round(550 * 1.15), emoji: "🍬", img: "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400&auto=format&fit=crop&q=60", desc: "Refined pure sugar crystals standard essential for household kitchens." },
-  "f20": { name: "Mama Tomato Paste Big Can - 800g", cat: "food", price: Math.round(210 * 1.15), emoji: "🥫", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&auto=format&fit=crop&q=60", desc: "Rich thick double concentrated real tomato paste paste option." },
-  "f21": { name: "Aroma Imported Extra Virgin Olive Oil - 1L", cat: "food", price: Math.round(890 * 1.15), emoji: "🫒", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "First cold pressed natural healthy extra virgin olive oil." },
-  "f22": { name: "Local Roasted Barley Kollo - 1kg Bag", cat: "food", price: Math.round(190 * 1.15), emoji: "🍿", img: "https://images.unsplash.com/photo-1600189020840-e9ea185b179d?w=400&auto=format&fit=crop&q=60", desc: "Crunchy traditional roasted snack barley mixed with safflower seeds." },
-  "f23": { name: "Nutella Chocolate Spread Big Jar - 750g", cat: "food", price: Math.round(640 * 1.15), emoji: "🍫", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&auto=format&fit=crop&q=60", desc: "Creamy hazelnut cocoa spread popular among kids and breakfast treats." },
-  "f24": { name: "Lipton Yellow Label Tea Bags - 100 Count", cat: "food", price: Math.round(310 * 1.15), emoji: "🫖", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop&q=60", desc: "Classic rich black tea blend bags for morning gatherings and traditional tea." },
-  "f25": { name: "Local Spiced Salt Mix - 500g Pack", cat: "food", price: Math.round(90 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1518110168406-8d4849ec4ad9?w=400&auto=format&fit=crop&q=60", desc: "Iodized table salt combined with traditional garlic, ginger, and basil hints." },
-  "f26": { name: "Almarai Processed Cheese Triangles", cat: "food", price: Math.round(160 * 1.15), emoji: "🧀", img: "https://images.unsplash.com/photo-1528279027-68f0d7fce963?w=400&auto=format&fit=crop&q=60", desc: "Smooth creamy spreadable cheese portions beloved for quick breakfast rolls." },
-  "f27": { name: "Premium Red Lentils (Misir) - 2kg Bag", cat: "food", price: Math.round(360 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Split red lentils sorted completely clean for making savory Misir Wot." },
-  "f28": { name: "Premium Green Lentils (Defen Misir) - 2kg", cat: "food", price: Math.round(290 * 1.15), emoji: "🫘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "Nutritious whole brown/green lentils rich in fiber and proteins." },
-  "f29": { name: "Oat Clif Breakfast Oats - 1kg Box", cat: "food", price: Math.round(380 * 1.15), emoji: "🥣", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=60", desc: "Instant quick-cooking rolled oats choice for healthy morning meals." },
-  "f30": { name: "Assorted Soft Biscuits Box - 24 Pack", cat: "food", price: Math.round(450 * 1.15), emoji: "🍪", img: "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=400&auto=format&fit=crop&q=60", desc: "Sweet crunchy treats pack excellent for school children lunches or snack time." },
+  "f1": { name: "Premium Teff Sergegna 25kg", cat: "food", price: 5400, emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "High quality combined white and brown Teff grain for traditional Injera." },
+  "f2": { name: "Pure White Teff 25kg", cat: "food", price: 6000, emoji: "🌾", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&auto=format&fit=crop&q=60", desc: "Super clean luxury Magna white teff grain harvested from Gojjam." },
+  "f3": { name: "Zuria Sunflower Oil 5L", cat: "food", price: 2784, emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Fortified premium multi-purpose sunflower vegetable oil." },
+  "f4": { name: "Chef's Choice Cooking Oil 3L", cat: "food", price: 1740, emoji: "🍾", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "Popular brand palm olein liquid frying oil for daily cooking." },
+  "f5": { name: "Kibe 1kg", cat: "food", price: 2160, emoji: "🧈", img: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400&auto=format&fit=crop&q=60", desc: "Rich fragrant traditional spiced butter perfect for Doro Wat & Kitfo." },
+  "f6": { name: "Tomoca Ground Coffee 500g", cat: "food", price: 840, emoji: "☕", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&auto=format&fit=crop&q=60", desc: "Legendary local roasted dark Ethiopian Arabica blend coffee premium package." },
+  "f7": { name: "Abyssinia Premium Honey 1kg", cat: "food", price: 1560, emoji: "🍯", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&auto=format&fit=crop&q=60", desc: "Organic pure golden organic honey sourced straight from Gojjam forests." },
+  "f8": { name: "Traditional White Honey Gonder 1kg", cat: "food", price: 2040, emoji: "🍯", img: "https://images.unsplash.com/photo-1471943311424-646960669fba?w=400&auto=format&fit=crop&q=60", desc: "Rare high-altitude smooth white honey known for its health values." },
+  "f9": { name: "Buna Board Espresso Coffee Beans 1kg", cat: "food", price: 1920, emoji: "🫘", img: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&auto=format&fit=crop&q=60", desc: "Export grade medium-roasted whole bean specialty coffee from Yirgacheffe." },
+  "f10": { name: "Shuro Powder 1kg", cat: "food", price: 600, emoji: "🥘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Meticulously mixed authentic homemade spiced chickpea powder for Shiro Wat." },
+  "f11": { name: "Berbere 1kg", cat: "food", price: 1680, emoji: "🌶️", img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&auto=format&fit=crop&q=60", desc: "Aromatic extra hot premium red pepper chili spice mixture blend." },
+  "f12": { name: "Mitin Shiro 1kg", cat: "food", price: 720, emoji: "🥘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "High-grade seasoned chickpea and split pea flour blend for quick gourmet cooking." },
+  "f13": { name: "Mekelesha 250g", cat: "food", price: 300, emoji: "🧂", img: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=400&auto=format&fit=crop&q=60", desc: "Essential finishing aromatic spice blend added right before serving stews." },
+  "f14": { name: "Pasta Zara 5kg", cat: "food", price: 2160, emoji: "🍝", img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&auto=format&fit=crop&q=60", desc: "High-quality hard durum semolina pasta imported from Italy." },
+  "f15": { name: "Basmati Rice 5kg", cat: "food", price: 2184, emoji: "🍚", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&auto=format&fit=crop&q=60", desc: "Long grain aromatic white basmati rice perfect for festive dinners." },
+  "f16": { name: "Whole Wheat Flour 10kg", cat: "food", price: 1200, emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "Stone ground high fiber local whole wheat flour safe for daily bread." },
+  "f17": { name: "Anchor Powder Milk 800g", cat: "food", price: 1800, emoji: "🥛", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&auto=format&fit=crop&q=60", desc: "Full cream instant powder milk fortified with essential vitamins." },
+  "f18": { name: "Coast Milk Powder 400g", cat: "food", price: 900, emoji: "🥛", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&auto=format&fit=crop&q=60", desc: "Rich and creamy instant milk solubility choice for tea and macchiato." },
+  "f19": { name: "Desta Sugar 5kg", cat: "food", price: 1386, emoji: "🍬", img: "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400&auto=format&fit=crop&q=60", desc: "Refined pure sugar crystals standard essential for household kitchens." },
+  "f20": { name: "Mama Tomato Paste 800g", cat: "food", price: 540, emoji: "🥫", img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&auto=format&fit=crop&q=60", desc: "Rich thick double concentrated real tomato paste paste option." },
+  "f21": { name: "Aroma Olive Oil 1L", cat: "food", price: 2400, emoji: "🫒", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop&q=60", desc: "First cold pressed natural healthy extra virgin olive oil." },
+  "f22": { name: "Kollo 1kg", cat: "food", price: 420, emoji: "🍿", img: "https://images.unsplash.com/photo-1600189020840-e9ea185b179d?w=400&auto=format&fit=crop&q=60", desc: "Crunchy traditional roasted snack barley mixed with safflower seeds." },
+  "f23": { name: "Nutella 750g", cat: "food", price: 2160, emoji: "🍫", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&auto=format&fit=crop&q=60", desc: "Creamy hazelnut cocoa spread popular among kids and breakfast treats." },
+  "f24": { name: "Lipton Tea 100 Bags", cat: "food", price: 1020, emoji: "🫖", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop&q=60", desc: "Classic rich black tea blend bags for morning gatherings and traditional tea." },
+  "f25": { name: "Local Spiced Salt 500g", cat: "food", price: 216, emoji: "🧂", img: "https://images.unsplash.com/photo-1518110168406-8d4849ec4ad9?w=400&auto=format&fit=crop&q=60", desc: "Iodized table salt combined with traditional garlic, ginger, and basil hints." },
+  "f26": { name: "Almarai Cheese Triangles", cat: "food", price: 540, emoji: "🧀", img: "https://images.unsplash.com/photo-1528279027-68f0d7fce963?w=400&auto=format&fit=crop&q=60", desc: "Smooth creamy spreadable cheese portions beloved for quick breakfast rolls." },
+  "f27": { name: "Red Lentils 2kg", cat: "food", price: 600, emoji: "🫘", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=60", desc: "Split red lentils sorted completely clean for making savory Misir Wot." },
+  "f28": { name: "Green Lentils 2kg", cat: "food", price: 540, emoji: "🫘", img: "https://images.unsplash.com/photo-1515516969-d4008cc6241a?w=400&auto=format&fit=crop&q=60", desc: "Nutritious whole brown/green lentils rich in fiber and proteins." },
+  "f29": { name: "Oat Clif Oats 1kg", cat: "food", price: 900, emoji: "🥣", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=400&auto=format&fit=crop&q=60", desc: "Instant quick-cooking rolled oats choice for healthy morning meals." },
+  "f30": { name: "Assorted Biscuits 24 Pack", cat: "food", price: 780, emoji: "🍪", img: "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=400&auto=format&fit=crop&q=60", desc: "Sweet crunchy treats pack excellent for school children lunches or snack time." },
 
-  // --- ELECTRONICS CATEGORY (30 items) ---
-  "e1": { name: "Beecaro 160W Bluetooth Bass Speaker", cat: "electronics", price: Math.round(16500 * 1.15), emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Super loud portable active Bluetooth wireless outdoor party sound system." },
-  "e2": { name: "Oraimo FreePods 4 Wireless Earbuds", cat: "electronics", price: Math.round(4200 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Original true wireless active noise canceling earbuds with massive playback battery life." },
-  "e3": { name: "Anker PowerCore 20,000mAh Power Bank", cat: "electronics", price: Math.round(3800 * 1.15), emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "High speed durable power bank essential for mobile users during outages." },
-  "e4": { name: "Laptop Power Bank Max 50K Mah", cat: "electronics", price: Math.round(22000 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&auto=format&fit=crop&q=60", desc: "Heavy capacity universal charging station backup source for modern laptops." },
-  "e5": { name: "Xiaomi Redmi Note 13 Pro 4G Charger", cat: "electronics", price: Math.round(1900 * 1.15), emoji: "⚡", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "67W fast charging original adapter with solid Type-C interface wire." },
-  "e6": { name: "Samsung Galaxy Fit 3 Smart Band", cat: "electronics", price: Math.round(5900 * 1.15), emoji: "⌚", img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&auto=format&fit=crop&q=60", desc: "Elegant fitness tracker displaying heart rate updates and chat alerts." },
-  "e7": { name: "Ucom USB Dual Computer PC Joystick", cat: "electronics", price: Math.round(2200 * 1.15), emoji: "🎮", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=60", desc: "Plug and play dual vibration wired gamepad controllers for arcade lovers." },
-  "e8": { name: "Anti-Theft Laptop Backpack with USB Port", cat: "electronics", price: Math.round(3199 * 1.15), emoji: "🎒", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=60", desc: "Waterproof secure tech compartment bag with an integrated charging dock route." },
-  "e9": { name: "Fantech RGB Mechanical Keyboard", cat: "electronics", price: Math.round(3400 * 1.15), emoji: "⌨️", img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=60", desc: "Tactile clicky switches with beautiful customizable breathing neon background lights." },
-  "e10": { name: "Logitech M170 Wireless Mouse", cat: "electronics", price: Math.round(1200 * 1.15), emoji: "🖱️", img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&auto=format&fit=crop&q=60", desc: "Simple reliable 2.4Ghz standard office ergonomic scroll controller." },
-  "e11": { name: "JBL Tune 510BT Wireless Headphones", cat: "electronics", price: Math.round(5600 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=60", desc: "Famous Pure Bass on-ear audio headset with long comfy listening pads." },
-  "e12": { name: "Hikvision 1080P USB Web Camera", cat: "electronics", price: Math.round(2900 * 1.15), emoji: "📷", img: "https://images.unsplash.com/photo-1600541519463-f60ab4a0d8c4?w=400&auto=format&fit=crop&q=60", desc: "High-definition streaming cam perfect for online zoom meetings or remote jobs." },
-  "e13": { name: "Sandisk Ultra 128GB Flash Drive", cat: "electronics", price: Math.round(1400 * 1.15), emoji: "💽", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "USB 3.0 ultra fast data transfers for documents, movies, and backups." },
-  "e14": { name: "WD Elements 1TB External Hard Drive", cat: "electronics", price: Math.round(6200 * 1.15), emoji: "💾", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&auto=format&fit=crop&q=60", desc: "Shockproof slim layout storage drive for safe mass file archives." },
-  "e15": { name: "Boyo BY-M1 Omnidirectional Lapel Mic", cat: "electronics", price: Math.round(1800 * 1.15), emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Clip-on condenser microphone for crystal clear tik-tok videos or content making." },
-  "e16": { name: "Tenda Wireless Wifi Router 3-Antenna", cat: "electronics", price: Math.round(2800 * 1.15), emoji: "🌐", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&auto=format&fit=crop&q=60", desc: "High-speed broadband network coverage router for home or small cafes." },
-  "e17": { name: "HDMI to VGA Premium Cable Converter", cat: "electronics", price: Math.round(600 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Connect modern laptops easily to older university project digital screens." },
-  "e18": { name: "Universal Multi-Plug Extension Cord 5M", cat: "electronics", price: Math.round(1100 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty surge protection board multi socket connector safe for house devices." },
-  "e19": { name: "Ring Light 14-Inch with Studio Stand", cat: "electronics", price: Math.round(3900 * 1.15), emoji: "💡", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "3 lighting color options perfect for modern beauty shops or online vloggers." },
-  "e20": { name: "Sony SRS-XB100 Compact Speaker", cat: "electronics", price: Math.round(7500 * 1.15), emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Mini crisp waterproof clear traveling speaker sound capsule with punchy lows." },
-  "e21": { name: "Oraimo Toast 10 Premium Slim Powerbank", cat: "electronics", price: Math.round(2100 * 1.15), emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "Ultra thin 10000mAh dual output cell easily sliding in a light pocket." },
-  "e22": { name: "Apple 20W Fast USB-C Power Adapter", cat: "electronics", price: Math.round(2500 * 1.15), emoji: "🔌", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "Original quick delivery wall brick charger for all premium iPhone models." },
-  "e23": { name: "Digital Precise Kitchen Scale", cat: "electronics", price: Math.round(950 * 1.15), emoji: "⚖️", img: "https://images.unsplash.com/photo-1603796846097-bee99e4a60c9?w=400&auto=format&fit=crop&q=60", desc: "Measures precisely from 1g to 10kg. Great tool for cafe or home bakeries." },
-  "e24": { name: "Baseus Magnetic Car Phone Holder", cat: "electronics", price: Math.round(1350 * 1.15), emoji: "🧲", img: "https://images.unsplash.com/photo-1584438784894-089d6a128f3e?w=400&auto=format&fit=crop&q=60", desc: "Strong heavy dashboard clip mount secure safe for Ride/Feres taxi drivers." },
-  "e25": { name: "Bluetooth Selfie Stick & Mini Tripod", cat: "electronics", price: Math.round(1600 * 1.15), emoji: "🤳", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "Extendable hand stand with remote trigger control clicker for group photos." },
-  "e26": { name: "Type-C OTG Fast Flash Card Reader", cat: "electronics", price: Math.round(650 * 1.15), emoji: "💾", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "Move camera files or phone documents direct without turning computers on." },
-  "e27": { name: "Feres Taxi LED Dashboard Light Indicator", cat: "electronics", price: Math.round(1200 * 1.15), emoji: "🚕", img: "https://images.unsplash.com/photo-1549887534-1541e9326642?w=400&auto=format&fit=crop&q=60", desc: "Bright glowing green interior dashboard window signal block for drivers." },
-  "e28": { name: "Rechargeable LED Desk Study Lamp", cat: "electronics", price: Math.round(1850 * 1.15), emoji: "💡", img: "https://images.unsplash.com/photo-1532372320978-9b4d7a92b24d?w=400&auto=format&fit=crop&q=60", desc: "Eye-protection reading light featuring full operational battery during line failures." },
-  "e29": { name: "Wireless Bluetooth Earbuds Clear Case", cat: "electronics", price: Math.round(2300 * 1.15), emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Futuristic see-through battery shell glowing audio design budget buds." },
-  "e30": { name: "Boya Shotgun Mic for Smartphone Camera", cat: "electronics", price: Math.round(4100 * 1.15), emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Professional directional microphone capturing rich upfront clean media dialogue." },
+  "e1": { name: "Beecaro 160W Bluetooth Speaker", cat: "electronics", price: 14400, emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Super loud portable active Bluetooth wireless outdoor party sound system." },
+  "e2": { name: "Oraimo FreePods 4", cat: "electronics", price: 6600, emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Original true wireless active noise canceling earbuds with massive playback battery life." },
+  "e3": { name: "Anker PowerCore 20,000mAh", cat: "electronics", price: 17880, emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "High speed durable power bank essential for mobile users during outages." },
+  "e4": { name: "Laptop Power Bank 50,000mAh", cat: "electronics", price: 21600, emoji: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&auto=format&fit=crop&q=60", desc: "Heavy capacity universal charging station backup source for modern laptops." },
+  "e5": { name: "Xiaomi Redmi Note 13 Pro Charger", cat: "electronics", price: 3000, emoji: "⚡", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "67W fast charging original adapter with solid Type-C interface wire." },
+  "e6": { name: "Samsung Galaxy Fit 3", cat: "electronics", price: 9600, emoji: "⌚", img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&auto=format&fit=crop&q=60", desc: "Elegant fitness tracker displaying heart rate updates and chat alerts." },
+  "e7": { name: "Ucom USB Dual PC Joystick", cat: "electronics", price: 2400, emoji: "🎮", img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=60", desc: "Plug and play dual vibration wired gamepad controllers for arcade lovers." },
+  "e8": { name: "Anti-Theft Laptop Backpack", cat: "electronics", price: 3000, emoji: "🎒", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=60", desc: "Waterproof secure tech compartment bag with an integrated charging dock route." },
+  "e9": { name: "Fantech RGB Mechanical Keyboard", cat: "electronics", price: 4800, emoji: "⌨️", img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&auto=format&fit=crop&q=60", desc: "Tactile clicky switches with beautiful customizable breathing neon background lights." },
+  "e10": { name: "Logitech M170 Wireless Mouse", cat: "electronics", price: 1200, emoji: "🖱️", img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400&auto=format&fit=crop&q=60", desc: "Simple reliable 2.4Ghz standard office ergonomic scroll controller." },
+  "e11": { name: "JBL Tune 510BT", cat: "electronics", price: 7800, emoji: "🎧", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=60", desc: "Famous Pure Bass on-ear audio headset with long comfy listening pads." },
+  "e12": { name: "Hikvision 1080P Webcam", cat: "electronics", price: 4200, emoji: "📷", img: "https://images.unsplash.com/photo-1600541519463-f60ab4a0d8c4?w=400&auto=format&fit=crop&q=60", desc: "High-definition streaming cam perfect for online zoom meetings or remote jobs." },
+  "e13": { name: "SanDisk Ultra 128GB", cat: "electronics", price: 2160, emoji: "💽", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "USB 3.0 ultra fast data transfers for documents, movies, and backups." },
+  "e14": { name: "WD Elements 1TB HDD", cat: "electronics", price: 10200, emoji: "💾", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&auto=format&fit=crop&q=60", desc: "Shockproof slim layout storage drive for safe mass file archives." },
+  "e15": { name: "Boya BY-M1 Lapel Mic", cat: "electronics", price: 3000, emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Clip-on condenser microphone for crystal clear tik-tok videos or content making." },
+  "e16": { name: "Tenda Wi-Fi Router", cat: "electronics", price: 4200, emoji: "🌐", img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&auto=format&fit=crop&q=60", desc: "High-speed broadband network coverage router for home or small cafes." },
+  "e17": { name: "HDMI to VGA Converter", cat: "electronics", price: 960, emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Connect modern laptops easily to older university project digital screens." },
+  "e18": { name: "Universal 5m Extension Cord", cat: "electronics", price: 1800, emoji: "🔌", img: "https://images.unsplash.com/photo-1557853197-aefb550b6fdc?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty surge protection board multi socket connector safe for house devices." },
+  "e19": { name: "14-inch Ring Light + Stand", cat: "electronics", price: 4200, emoji: "💡", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "3 lighting color options perfect for modern beauty shops or online vloggers." },
+  "e20": { name: "Sony SRS-XB100 Speaker", cat: "electronics", price: 15000, emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&auto=format&fit=crop&q=60", desc: "Mini crisp waterproof clear traveling speaker sound capsule with punchy lows." },
+  "e21": { name: "Oraimo Toast 10 Powerbank", cat: "electronics", price: 3360, emoji: "🔋", img: "https://images.unsplash.com/photo-1609592424109-dd9892f1b177?w=400&auto=format&fit=crop&q=60", desc: "Ultra thin 10000mAh dual output cell easily sliding in a light pocket." },
+  "e22": { name: "Apple 20W USB-C Adapter", cat: "electronics", price: 4200, emoji: "🔌", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=400&auto=format&fit=crop&q=60", desc: "Original quick delivery wall brick charger for all premium iPhone models." },
+  "e23": { name: "Digital Kitchen Scale", cat: "electronics", price: 1440, emoji: "⚖️", img: "https://images.unsplash.com/photo-1603796846097-bee99e4a60c9?w=400&auto=format&fit=crop&q=60", desc: "Measures precisely from 1g to 10kg. Great tool for cafe or home bakeries." },
+  "e24": { name: "Baseus Magnetic Car Holder", cat: "electronics", price: 2160, emoji: "🧲", img: "https://images.unsplash.com/photo-1584438784894-089d6a128f3e?w=400&auto=format&fit=crop&q=60", desc: "Strong heavy dashboard clip mount secure safe for Ride/Feres taxi drivers." },
+  "e25": { name: "Bluetooth Selfie Stick/Tripod", cat: "electronics", price: 2400, emoji: "🤳", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=400&auto=format&fit=crop&q=60", desc: "Extendable hand stand with remote trigger control clicker for group photos." },
+  "e26": { name: "Type-C OTG Card Reader", cat: "electronics", price: 1020, emoji: "💾", img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60", desc: "Move camera files or phone documents direct without turning computers on." },
+  "e27": { name: "Feres Taxi LED Dashboard Light", cat: "electronics", price: 1800, emoji: "🚕", img: "https://images.unsplash.com/photo-1549887534-1541e9326642?w=400&auto=format&fit=crop&q=60", desc: "Bright glowing green interior dashboard window signal block for drivers." },
+  "e28": { name: "Rechargeable LED Desk Lamp", cat: "electronics", price: 3000, emoji: "💡", img: "https://images.unsplash.com/photo-1532372320978-9b4d7a92b24d?w=400&auto=format&fit=crop&q=60", desc: "Eye-protection reading light featuring full operational battery during line failures." },
+  "e29": { name: "Wireless Bluetooth Earbuds Clear Case", cat: "electronics", price: 2400, emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=60", desc: "Futuristic see-through battery shell glowing audio design budget buds." },
+  "e30": { name: "Boya Shotgun Microphone", cat: "electronics", price: 6000, emoji: "🎤", img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=400&auto=format&fit=crop&q=60", desc: "Professional directional microphone capturing rich upfront clean media dialogue." },
 
-  // --- SHOES CATEGORY (30 items) ---
-  "s1": { name: "Nike Air Max DN Premium Sneaker", cat: "shoes", price: Math.round(7500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Master quality newest high cushion daily walking performance footwear." },
-  "s2": { name: "Converse All Star High Smooth Leather", cat: "shoes", price: Math.round(7500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Premium grade smooth leather variant of the classic evergreen sneakers." },
-  "s3": { name: "Columbia Waterproof Hiking Boots", cat: "shoes", price: Math.round(8999 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty master quality outdoor weather tracking and climbing shoes." },
-  "s4": { name: "Adidas ADI2000 Retro Street Shoes", cat: "shoes", price: Math.round(5500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Thick padded casual skate street fashion sneakers popular in Merkato." },
-  "s5": { name: "Nike Air Force 1 Mid Triple Black", cat: "shoes", price: Math.round(8999 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "All black solid high quality legendary leather sneaker model." },
-  "s6": { name: "Zara Original Unisex Summer Slides", cat: "shoes", price: Math.round(2999 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable stylish minimal design slip on slides for casual street wear." },
-  "s7": { name: "Gucci Classic Flat Women Shoes", cat: "shoes", price: Math.round(2999 * 1.15), emoji: "🥿", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Elegant designer pattern ballerina style office flats for women." },
-  "s8": { name: "Aldo Black Premium Men Leather Flats", cat: "shoes", price: Math.round(12000 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Luxury master quality genuine leather formal executive suit dressing shoes." },
-  "s9": { name: "New Balance 530 Active Retro Runner", cat: "shoes", price: Math.round(6500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Extremely lightweight mesh running sneakers vintage athletic choice." },
-  "s10": { name: "Timberland Black Waterproof High Boots", cat: "shoes", price: Math.round(10000 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Premium master quality rugged winter leather boots for men style." },
-  "s11": { name: "Nike Air Jordan 1 Retro High Top", cat: "shoes", price: Math.round(6999 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "High top culture iconic basketball sneakers color blocking models." },
-  "s12": { name: "Lacoste Casual White Trim Loafers", cat: "shoes", price: Math.round(8000 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Premium smart casual soft luxury walking shoes displaying classic crocodile logo." },
-  "s13": { name: "Oxdans Skechers Women Air Sneakers", cat: "shoes", price: Math.round(2200 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Soft foam memory base lightweight shoes for women standing for long hours." },
-  "s14": { name: "Classic Soft Genuine Leather Sandals", cat: "shoes", price: Math.round(2500 * 1.15), emoji: "👡", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable breathable open leather casual footwear suitable for warm days." },
-  "s15": { name: "Naked Wolfe High Platform Women Luxury", cat: "shoes", price: Math.round(5000 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Chunky trendy high platform statement design fashion sneakers." },
-  "s16": { name: "Merrall Peak Master Quality Hiking Shoes", cat: "shoes", price: Math.round(10000 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Extra grip professional outdoor adventure trail tracking gear." },
-  "s17": { name: "Caterpillar Rugged Suede Work Boots", cat: "shoes", price: Math.round(9500 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Durable steel toe heavy security build suede work shoes." },
-  "s18": { name: "Puma Suede Classic Lifestyle Sneakers", cat: "shoes", price: Math.round(4800 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Simple clean profile classic daily wear casual campus shoes." },
-  "s19": { name: "Vans Old Skool Canvas Black/White", cat: "shoes", price: Math.round(3900 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Low top lace up skateboarding canvas sneakers loved by youths." },
-  "s20": { name: "Clarks Smart Suede Men Desert Boots", cat: "shoes", price: Math.round(7800 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Premium ankle length smart casual real authentic suede men dressing pairs." },
-  "s21": { name: "Crocs Classic Comfortable Clogs", cat: "shoes", price: Math.round(1900 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Waterproof ultimate relax breathability slide clogs for indoor/outdoor use." },
-  "s22": { name: "Asics Gel-Kayano Stability Running Shoes", cat: "shoes", price: Math.round(8500 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "High tier orthopedic sports cushioning gym and marathon shoe pairs." },
-  "s23": { name: "Elegant Chunky Block Heels for Women", cat: "shoes", price: Math.round(3500 * 1.15), emoji: "👠", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Gorgeous sturdy heel formal event party shoe pairs for wedding events." },
-  "s24": { name: "Birkenstock Style Buckle Cork Sandals", cat: "shoes", price: Math.round(2400 * 1.15), emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Ergonomic leather cork sole slip on slippers contouring to foot shape." },
-  "s25": { name: "Dr. Martens Leather 8-Eye High Boots", cat: "shoes", price: Math.round(11500 * 1.15), emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Thick sole punk alternative fashion heavy luxury real leather boots." },
-  "s26": { name: "Reebok Classic Leather Retro Sneakers", cat: "shoes", price: Math.round(5200 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Clean all-white comfortable traditional workout athleisure sneakers." },
-  "s27": { name: "Tommy Hilfiger Soft Slip-On Loafers", cat: "shoes", price: Math.round(6800 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Lightweight flexible canvas driver moccasins for casual driving convenience." },
-  "s28": { name: "Under Armour Knit Training Gym Shoes", cat: "shoes", price: Math.round(5900 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Breathable stretch weave training sneakers with responsive ground control." },
-  "s29": { name: "Kids Light-Up Colorful Sport Sneakers", cat: "shoes", price: Math.round(1800 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Fun flashing LED lights comfort sports active shoes for children." },
-  "s30": { name: "Traditional Knit Accent Modern Loafers", cat: "shoes", price: Math.round(3200 * 1.15), emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Unique local fusion leather loafers integrated with Habesha cultural woven arts." },
+  "s1": { name: "Nike Air Max DN", cat: "shoes", price: 14400, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Master quality newest high cushion daily walking performance footwear." },
+  "s2": { name: "Converse All Star High Leather", cat: "shoes", price: 9600, emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Premium grade smooth leather variant of the classic evergreen sneakers." },
+  "s3": { name: "Columbia Waterproof Hiking Boots", cat: "shoes", price: 16800, emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Heavy duty master quality outdoor weather tracking and climbing shoes." },
+  "s4": { name: "Adidas ADI2000", cat: "shoes", price: 10800, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Thick padded casual skate street fashion sneakers popular in Merkato." },
+  "s5": { name: "Nike Air Force 1 Mid", cat: "shoes", price: 14400, emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "All black solid high quality legendary leather sneaker model." },
+  "s6": { name: "Zara Summer Slides", cat: "shoes", price: 4200, emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable stylish minimal design slip on slides for casual street wear." },
+  "s7": { name: "Gucci Classic Flat Shoes", cat: "shoes", price: 6000, emoji: "🥿", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Elegant designer pattern ballerina style office flats for women." },
+  "s8": { name: "Aldo Men Leather Flats", cat: "shoes", price: 12000, emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Luxury master quality genuine leather formal executive suit dressing shoes." },
+  "s9": { name: "New Balance 530", cat: "shoes", price: 12000, emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Extremely lightweight mesh running sneakers vintage athletic choice." },
+  "s10": { name: "Timberland Waterproof Boots", cat: "shoes", price: 18000, emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Premium master quality rugged winter leather boots for men style." },
+  "s11": { name: "Nike Air Jordan 1 High", cat: "shoes", price: 14400, emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "High top culture iconic basketball sneakers color blocking models." },
+  "s12": { name: "Lacoste Loafers", cat: "shoes", price: 12000, emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Premium smart casual soft luxury walking shoes displaying classic crocodile logo." },
+  "s13": { name: "Skechers Women Air Sneakers", cat: "shoes", price: 6000, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Soft foam memory base lightweight shoes for women standing for long hours." },
+  "s14": { name: "Genuine Leather Sandals", cat: "shoes", price: 4200, emoji: "👡", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Comfortable breathable open leather casual footwear suitable for warm days." },
+  "s15": { name: "Naked Wolfe Platform Sneakers", cat: "shoes", price: 9600, emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Chunky trendy high platform statement design fashion sneakers." },
+  "s16": { name: "Merrall Hiking Shoes", cat: "shoes", price: 9600, emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Extra grip professional outdoor adventure trail tracking gear." },
+  "s17": { name: "Caterpillar Work Boots", cat: "shoes", price: 14400, emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Durable steel toe heavy security build suede work shoes." },
+  "s18": { name: "Puma Suede Classic", cat: "shoes", price: 8400, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Simple clean profile classic daily wear casual campus shoes." },
+  "s19": { name: "Vans Old Skool", cat: "shoes", price: 8400, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Low top lace up skateboarding canvas sneakers loved by youths." },
+  "s20": { name: "Clarks Desert Boots", cat: "shoes", price: 12000, emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Premium ankle length smart casual real authentic suede men dressing pairs." },
+  "s21": { name: "Crocs Classic Clogs", cat: "shoes", price: 5400, emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Waterproof ultimate relax breathability slide clogs for indoor/outdoor use." },
+  "s22": { name: "Asics Gel-Kayano", cat: "shoes", price: 14400, emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "High tier orthopedic sports cushioning gym and marathon shoe pairs." },
+  "s23": { name: "Chunky Block Heels", cat: "shoes", price: 4800, emoji: "👠", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Gorgeous sturdy heel formal event party shoe pairs for wedding events." },
+  "s24": { name: "Birkenstock Style Cork Sandals", cat: "shoes", price: 4200, emoji: "🩴", img: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=400&auto=format&fit=crop&q=60", desc: "Ergonomic leather cork sole slip on slippers contouring to foot shape." },
+  "s25": { name: "Dr. Martens 8-Eye Boots", cat: "shoes", price: 18000, emoji: "🥾", img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&auto=format&fit=crop&q=60", desc: "Thick sole punk alternative fashion heavy luxury real leather boots." },
+  "s26": { name: "Reebok Classic Leather", cat: "shoes", price: 8400, emoji: "👟", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=60", desc: "Clean all-white comfortable traditional workout athleisure sneakers." },
+  "s27": { name: "Tommy Hilfiger Slip-on Loafers", cat: "shoes", price: 9600, emoji: "👞", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=60", desc: "Lightweight flexible canvas driver moccasins for casual driving convenience." },
+  "s28": { name: "Under Armour Gym Shoes", cat: "shoes", price: 9600, emoji: "👟", img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&auto=format&fit=crop&q=60", desc: "Breathable stretch weave training sneakers with responsive ground control." },
+  "s29": { name: "Kids Light-Up Sneakers", cat: "shoes", price: 3000, emoji: "👟", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=60", desc: "Fun flashing LED lights comfort sports active shoes for children." },
+  "s30": { name: "Traditional Knit Accent Loafers", cat: "shoes", price: 4800, emoji: "👞", img: "https://images.unsplash.com/photo-1486308512493-ae6a1c9036ae?w=400&auto=format&fit=crop&q=60", desc: "Unique local fusion leather loafers integrated with Habesha cultural woven arts." },
 
-  // --- CLOTHING CATEGORY (30 items) ---
-  "c1": { name: "Original Ethiopia National Team Jersey", cat: "clothing", price: Math.round(3500 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Premium dry-fit green/yellow official local soccer team wear design." },
-  "c2": { name: "Elegant Bodycon Women's Velvet Dress", cat: "clothing", price: Math.round(4500 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Stunning curve fitting luxury dress choice for high-end dinner events." },
-  "c3": { name: "Premium Thick Knit Winter Sweater", cat: "clothing", price: Math.round(3400 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Heavy fabric high neck warm winter sweater perfect for Addis cold seasons." },
-  "c4": { name: "Turkish Abaya Luxury Muslim Dress", cat: "clothing", price: Math.round(7999 * 1.15), emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "Beautifully styled high-end imported fabric loose fitting modest gown code." },
-  "c5": { name: "Modern Habesha Kemis Cultural Fusion", cat: "clothing", price: Math.round(18000 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Handwoven pure Ethiopian cotton featuring gorgeous modern golden Tilet borders." },
-  "c6": { name: "Premium Quality Unisex Black Hoodie", cat: "clothing", price: Math.round(3900 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Ultra thick heavy cotton fleece cozy hoodie with front kangaroo pocket." },
-  "c7": { name: "Argentina Original Three-Star Jersey", cat: "clothing", price: Math.round(2999 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Official world cup celebration edition dry fit athletic fan shirt." },
-  "c8": { name: "Men's Classic Slim Fit Denim Jacket", cat: "clothing", price: Math.round(4800 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Durable authentic vintage indigo wash denim jeans outer jacket layer." },
-  "c9": { name: "Women's Wide Leg Summer Jumpsuit", cat: "clothing", price: Math.round(5200 * 1.15), emoji: "🩱", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&auto=format&fit=crop&q=60", desc: "Breathable lightweight complete one piece fashionable lounge attire." },
-  "c10": { name: "Real Leather Black Jacket (Local Build)", cat: "clothing", price: Math.round(14500 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=60", desc: "100% genuine premium Ethiopian sheep leather biker custom tailored jacket." },
-  "c11": { name: "Men's Casual Stretch Chino Pants", cat: "clothing", price: Math.round(2800 * 1.15), emoji: "👖", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&auto=format&fit=crop&q=60", desc: "Smart office casual multi utility premium cotton straight khaki slacks." },
-  "c12": { name: "Unisex Oversized Minimalist T-Shirt", cat: "clothing", price: Math.round(1499 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Heavyweight drop shoulder plain drop streetwear essential shirt." },
-  "c13": { name: "Premium Silk Female Pajama Lounge Set", cat: "clothing", price: Math.round(3200 * 1.15), emoji: "👚", img: "https://images.unsplash.com/photo-1562572159-4ebcd318f4dd?w=400&auto=format&fit=crop&q=60", desc: "Ultra smooth satin nightgown and pajama set comfortable for sleeping." },
-  "c14": { name: "Men's Luxury Cotton Formal White Shirt", cat: "clothing", price: Math.round(3100 * 1.15), emoji: "👔", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Easy iron corporate dress shirt crisp sharp collar profile." },
-  "c15": { name: "Women's Elegant Floral Pleated Maxi Skirt", cat: "clothing", price: Math.round(3700 * 1.15), emoji: "👗", img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&auto=format&fit=crop&q=60", desc: "Flowy elastic high waist long skirt carrying attractive colorful print accents." },
-  "c16": { name: "Complete Fleece Tracksuit Set (2 Piece)", cat: "clothing", price: Math.round(5700 * 1.15), emoji: "👟", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Matching active pullover and joggers kit supreme for gym running loops." },
-  "c17": { name: "Traditional Ethiopian Cotton Scarf (Netela)", cat: "clothing", price: Math.round(1200 * 1.15), emoji: "🧣", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Fine white cotton shawl with brilliant colorful handmade border detailing." },
-  "c18": { name: "Men's Comfort Fit Cargo Combat Shorts", cat: "clothing", price: Math.round(2300 * 1.15), emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Multi pocket rugged outdoor tactical casual shorts for tracking trips." },
-  "c19": { name: "Kids Heavy Winter Padded Puffer Coat", cat: "clothing", price: Math.round(3999 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Warm synthetic down insulation windbreaker jacket shielding kids safe." },
-  "c20": { name: "Women's Square Neck Casual Knit Top", cat: "clothing", price: Math.round(2500 * 1.15), emoji: "👚", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Ribbed flexible slim fit blouse layer pairing nicely with denim lines." },
-  "c21": { name: "Men's Smart Fit Blazer Outer Jacket", cat: "clothing", price: Math.round(8500 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Tailored modern look single breasted suit jacket suited for functions." },
-  "c22": { name: "High Waist Stretch Blue Jeans for Her", cat: "clothing", price: Math.round(3400 * 1.15), emoji: "👖", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=60", desc: "Premium elastic recovery classic denim jeans accentuating styles." },
-  "c23": { name: "Unisex Cotton Summer Beach Short Sleeve", cat: "clothing", price: Math.round(2200 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Lightweight Cuban collar breezy shirt boasting attractive tropical patterns." },
-  "c24": { name: "Knitted Long Sleeve Cardigan Sweater", cat: "clothing", price: Math.round(3800 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Open front soft loose layout sweater drape excellent for layering wardrobe." },
-  "c25": { name: "Maternity Comfortable Belly Support Belt", cat: "clothing", price: Math.round(4500 * 1.15), emoji: "🤰", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Postpartum recovery body wrap brace assisting new mothers safety." },
-  "c26": { name: "Cute Baby Organic Cotton Romper Kit", cat: "clothing", price: Math.round(3300 * 1.15), emoji: "👶", img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&auto=format&fit=crop&q=60", desc: "Soft snap button closure newborn bodysuit non irritating dye mix." },
-  "c27": { name: "Men's Athletic Gym Performance Shorts", cat: "clothing", price: Math.round(1600 * 1.15), emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Sweat wicking built-in liner athletic running short trunks with split hem." },
-  "c28": { name: "Muslim Plain Hijab Chiffon Scarf Bundle", cat: "clothing", price: Math.round(1500 * 1.15), emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "3 pack versatile breathable lightweight Georgette fabric multi color hijabs." },
-  "c29": { name: "Classic Trench Overcoat Premium Wool", cat: "clothing", price: Math.round(12000 * 1.15), emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Long elegant double breasted winter coat structure providing warmth styling." },
-  "c30": { name: "Traditional Lion Motif Black Graphic Tee", cat: "clothing", price: Math.round(1300 * 1.15), emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Stunning historical Judah lion artwork golden printed on rich local black cotton." },
+  "c1": { name: "Ethiopia National Team Jersey", cat: "clothing", price: 4200, emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Premium dry-fit green/yellow official local soccer team wear design." },
+  "c2": { name: "Women's Velvet Bodycon Dress", cat: "clothing", price: 4200, emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Stunning curve fitting luxury dress choice for high-end dinner events." },
+  "c3": { name: "Thick Knit Winter Sweater", cat: "clothing", price: 3600, emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Heavy fabric high neck warm winter sweater perfect for Addis cold seasons." },
+  "c4": { name: "Turkish Abaya", cat: "clothing", price: 7200, emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "Beautifully styled high-end imported fabric loose fitting modest gown code." },
+  "c5": { name: "Modern Habesha Kemis", cat: "clothing", price: 14400, emoji: "👗", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=60", desc: "Handwoven pure Ethiopian cotton featuring gorgeous modern golden Tilet borders." },
+  "c6": { name: "Unisex Black Hoodie", cat: "clothing", price: 4200, emoji: "🧥", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Ultra thick heavy cotton fleece cozy hoodie with front kangaroo pocket." },
+  "c7": { name: "Argentina Three-Star Jersey", cat: "clothing", price: 4200, emoji: "👕", img: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&auto=format&fit=crop&q=60", desc: "Official world cup celebration edition dry fit athletic fan shirt." },
+  "c8": { name: "Men's Denim Jacket", cat: "clothing", price: 4800, emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Durable authentic vintage indigo wash denim jeans outer jacket layer." },
+  "c9": { name: "Women's Summer Jumpsuit", cat: "clothing", price: 4200, emoji: "🩱", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&auto=format&fit=crop&q=60", desc: "Breathable lightweight complete one piece fashionable lounge attire." },
+  "c10": { name: "Real Leather Black Jacket", cat: "clothing", price: 12000, emoji: "🧥", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=60", desc: "100% genuine premium Ethiopian sheep leather biker custom tailored jacket." },
+  "c11": { name: "Men's Chino Pants", cat: "clothing", price: 3000, emoji: "👖", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&auto=format&fit=crop&q=60", desc: "Smart office casual multi utility premium cotton straight khaki slacks." },
+  "c12": { name: "Oversized T-shirt", cat: "clothing", price: 1200, emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Heavyweight drop shoulder plain drop streetwear essential shirt." },
+  "c13": { name: "Women's Silk Pajama Set", cat: "clothing", price: 3000, emoji: "👚", img: "https://images.unsplash.com/photo-1562572159-4ebcd318f4dd?w=400&auto=format&fit=crop&q=60", desc: "Ultra smooth satin nightgown and pajama set comfortable for sleeping." },
+  "c14": { name: "Men's Formal White Shirt", cat: "clothing", price: 3000, emoji: "👔", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Easy iron corporate dress shirt crisp sharp collar profile." },
+  "c15": { name: "Women's Pleated Maxi Skirt", cat: "clothing", price: 3000, emoji: "👗", img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&auto=format&fit=crop&q=60", desc: "Flowy elastic high waist long skirt carrying attractive colorful print accents." },
+  "c16": { name: "Fleece Tracksuit", cat: "clothing", price: 5400, emoji: "👟", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&auto=format&fit=crop&q=60", desc: "Matching active pullover and joggers kit supreme for gym running loops." },
+  "c17": { name: "Ethiopian Cotton Netela", cat: "clothing", price: 1800, emoji: "🧣", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Fine white cotton shawl with brilliant colorful handmade border detailing." },
+  "c18": { name: "Men's Cargo Shorts", cat: "clothing", price: 2160, emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Multi pocket rugged outdoor tactical casual shorts for tracking trips." },
+  "c19": { name: "Kids Puffer Coat", cat: "clothing", price: 4200, emoji: "🧥", img: "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=400&auto=format&fit=crop&q=60", desc: "Warm synthetic down insulation windbreaker jacket shielding kids safe." },
+  "c20": { name: "Women's Knit Top", cat: "clothing", price: 2160, emoji: "👚", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Ribbed flexible slim fit blouse layer pairing nicely with denim lines." },
+  "c21": { name: "Men's Smart Fit Blazer", cat: "clothing", price: 7200, emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Tailored modern look single breasted suit jacket suited for functions." },
+  "c22": { name: "Women's Stretch Jeans", cat: "clothing", price: 3000, emoji: "👖", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=60", desc: "Premium elastic recovery classic denim jeans accentuating styles." },
+  "c23": { name: "Unisex Summer Beach Shirt", cat: "clothing", price: 2160, emoji: "👕", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=60", desc: "Lightweight Cuban collar breezy shirt boasting attractive tropical patterns." },
+  "c24": { name: "Knitted Cardigan", cat: "clothing", price: 3600, emoji: "🧥", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&auto=format&fit=crop&q=60", desc: "Open front soft loose layout sweater drape excellent for layering wardrobe." },
+  "c25": { name: "Maternity Support Belt", cat: "clothing", price: 3000, emoji: "🤰", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=60", desc: "Postpartum recovery body wrap brace assisting new mothers safety." },
+  "c26": { name: "Baby Cotton Romper", cat: "clothing", price: 2400, emoji: "👶", img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&auto=format&fit=crop&q=60", desc: "Soft snap button closure newborn bodysuit non irritating dye mix." },
+  "c27": { name: "Men's Gym Shorts", cat: "clothing", price: 1440, emoji: "🩳", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&auto=format&fit=crop&q=60", desc: "Sweat wicking built-in liner athletic running short trunks with split hem." },
+  "c28": { name: "Chiffon Hijab Bundle", cat: "clothing", price: 1800, emoji: "🧕", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&auto=format&fit=crop&q=60", desc: "3 pack versatile breathable lightweight Georgette fabric multi color hijabs." },
+  "c29": { name: "Premium Wool Trench Coat", cat: "clothing", price: 10800, emoji: "🧥", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=400&auto=format&fit=crop&q=60", desc: "Long elegant double breasted winter coat structure providing warmth styling." },
+  "c30": { name: "Lion Motif T-shirt", cat: "clothing", price: 1440, emoji: "👕", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=60", desc: "Stunning historical Judah lion artwork golden printed on rich local black cotton." },
 
-  // --- BEAUTY CATEGORY (30 items) ---
-  "b1": { name: "CeraVe Hydrating Facial Cleanser Big", cat: "beauty", price: Math.round(3200 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Dermatologist recommended non foaming wash removing makeup dirt layers safely." },
-  "b2": { name: "The Ordinary Niacinamide 10% Serum", cat: "beauty", price: Math.round(2100 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Highly demanded active formula reducing blemish appearances balancing oil skin." },
-  "b3": { name: "COSRX Advanced Snail 96 Mucin Power", cat: "beauty", price: Math.round(3600 * 1.15), emoji: "🐌", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Korean skincare holy grail essence repairing damaged skin deeply moisturizing." },
-  "b4": { name: "Dior Sauvage Elixir Intense Perfume", cat: "beauty", price: Math.round(18500 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Premium grade master oil long lasting aromatic cologne luxury fragrance box." },
-  "b5": { name: "La Roche-Posay Anthelios SPF 50+", cat: "beauty", price: Math.round(3900 * 1.15), emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Ultra light fluid fluid high guard face shield protection against harsh sun lines." },
-  "b6": { name: "Maybelline SuperStay Matte Ink Lipstick", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "💄", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=60", desc: "Up to 16 hour transfer proof intense liquid bold lip stain option." },
-  "b7": { name: "Dr. Rashel Vitamin C Skin Brightening Kit", cat: "beauty", price: Math.round(2800 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Complete 5-in-1 combo consisting cleanser, toner, serum, face cream products." },
-  "b8": { name: "Black Castor Oil Organic Hair Growth", cat: "beauty", price: Math.round(1200 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "100% natural pure local cold pressed oil strengthening modern curly hair strands." },
-  "b9": { name: "Neutrogena Hydro Boost Water Gel 50ml", cat: "beauty", price: Math.round(2900 * 1.15), emoji: "💧", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hyaluronic acid charged refreshing fast absorption lock cream base." },
-  "b10": { name: "Garnier SkinActive Micellar Cleansing Water", cat: "beauty", price: Math.round(1450 * 1.15), emoji: "💧", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "All-in-1 makeup remover lifting residue without hard rubbing actions." },
-  "b11": { name: "Anua Heartleaf 77% Soothing Facial Toner", cat: "beauty", price: Math.round(3800 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Calming toner popular for reducing redness irritation acne prone areas." },
-  "b12": { name: "Beauty of Joseon Relief Sun Rice Sunscreen", cat: "beauty", price: Math.round(3100 * 1.15), emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Creamy organic rice extract base non sticky zero white cast sunscreen choice." },
-  "b13": { name: "Paula's Choice Liquid Exfoliant 2% BHA", cat: "beauty", price: Math.round(4900 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Salicylic acid solution clear blackheads pores smoothing skin tones completely." },
-  "b14": { name: "Shea Butter Raw Unrefined Bulk - 1kg", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "🧈", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Pure organic yellow body butter excellent for healing dry stretch marks stretch lines." },
-  "b15": { name: "Professional 32-Piece Makeup Brush Set", cat: "beauty", price: Math.round(2700 * 1.15), emoji: "🖌️", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "Soft synthetic fibers handles including beauty leather traveling bag case accessory." },
-  "b16": { name: "Huda Beauty Matte Obsessions Palette", cat: "beauty", price: Math.round(3400 * 1.15), emoji: "🎨", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "9 highly pigmented warm neutral daily makeup looks shadow compact collection." },
-  "b17": { name: "Mielle Rosemary Mint Hair Strength Oil", cat: "beauty", price: Math.round(2400 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Biotin infused active organic hair oil boosting scalp health edge growth." },
-  "b18": { name: "Cetaphil Gentle Skin Cleanser 500ml", cat: "beauty", price: Math.round(3600 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hypoallergenic soap free wash suitable for highly sensitive skin profiles." },
-  "b19": { name: "Victoria's Secret Bare Vanilla Body Mist", cat: "beauty", price: Math.round(2200 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Sweet cozy vanilla fragrance cloud body splash loved for daily refreshes." },
-  "b20": { name: "Axe Dark Temptation Deodorant Pack of 3", cat: "beauty", price: Math.round(1950 * 1.15), emoji: "💨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "48 hour high protection chocolate essence men aerosol body spray value." },
-  "b21": { name: "The Body Shop Tea Tree Facial Wash", cat: "beauty", price: Math.round(2500 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Purifying targeted gel wash ideal for controlling active breakout marks blemishes." },
-  "b22": { name: "L'Oreal Paris Infallible 24H Foundation", cat: "beauty", price: Math.round(2800 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "High coverage breathable liquid base control setting comfortable matte finishes." },
-  "b23": { name: "Olga Plex No.3 Hair Perfector Repair", cat: "beauty", price: Math.round(4200 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Deep structural hair bond building pre-shampoo premium care fluid cream." },
-  "b24": { name: "Original Jade Roller & Gua Sha Tool Set", cat: "beauty", price: Math.round(950 * 1.15), emoji: "💚", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Natural cooling gemstone massage rollers lifting face puffy appearances." },
-  "b25": { name: "Advanced 24k Gold Collagen Eye Patches", cat: "beauty", price: Math.round(1100 * 1.15), emoji: "✨", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "60 gel masks reducing under eye dark circles fine line stresses." },
-  "b26": { name: "Sadoer Organic Aloe Vera Soothing Gel", cat: "beauty", price: Math.round(650 * 1.15), emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "99% pure hydration aloe soothing extract calming sun irritated skin layers." },
-  "b27": { name: "Eucerin Roughness Relief Body Lotion", cat: "beauty", price: Math.round(3450 * 1.15), emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Urea enriched specialized dry scaling skin intensive therapy cream." },
-  "b28": { name: "Dr Teal's Pure Epsom Salt Soak Lavender", cat: "beauty", price: Math.round(1800 * 1.15), emoji: "🧂", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&auto=format&fit=crop&q=60", desc: "Aromatic therapeutic bath crystal salt relaxing sore muscles stress lines." },
-  "b29": { name: "PanOxyl Acne Foaming Wash 10% Benzoyl", cat: "beauty", price: Math.round(3300 * 1.15), emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Maximum strength wash killing acne causing bacteria instantly on contact paths." },
-  "b30": { name: "Aztec Secret Indian Healing Clay Mask", cat: "beauty", price: Math.round(2300 * 1.15), emoji: "🏺", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "100% natural calcium bentonite deep pore clay clearing facial oils." }
+  "b1": { name: "CeraVe Hydrating Cleanser", cat: "beauty", price: 5400, emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Dermatologist recommended non foaming wash removing makeup dirt layers safely." },
+  "b2": { name: "The Ordinary Niacinamide", cat: "beauty", price: 3600, emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Highly demanded active formula reducing blemish appearances balancing oil skin." },
+  "b3": { name: "COSRX Snail 96 Mucin", cat: "beauty", price: 6000, emoji: "🐌", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Korean skincare holy grail essence repairing damaged skin deeply moisturizing." },
+  "b4": { name: "Dior Sauvage Elixir", cat: "beauty", price: 33600, emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Premium grade master oil long lasting aromatic cologne luxury fragrance box." },
+  "b5": { name: "La Roche-Posay Anthelios SPF50", cat: "beauty", price: 6600, emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Ultra light fluid fluid high guard face shield protection against harsh sun lines." },
+  "b6": { name: "Maybelline SuperStay Matte Ink", cat: "beauty", price: 2160, emoji: "💄", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=60", desc: "Up to 16 hour transfer proof intense liquid bold lip stain option." },
+  "b7": { name: "Dr Rashel Vitamin C Kit", cat: "beauty", price: 3000, emoji: "🧴", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Complete 5-in-1 combo consisting cleanser, toner, serum, face cream products." },
+  "b8": { name: "Black Castor Oil", cat: "beauty", price: 1800, emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "100% natural pure local cold pressed oil strengthening modern curly hair strands." },
+  "b9": { name: "Neutrogena Hydro Boost 50ml", cat: "beauty", price: 4800, emoji: "💧", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hyaluronic acid charged refreshing fast absorption lock cream base." },
+  "b10": { name: "Garnier Micellar Water", cat: "beauty", price: 2400, emoji: "💧", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "All-in-1 makeup remover lifting residue without hard rubbing actions." },
+  "b11": { name: "Anua Heartleaf Toner", cat: "beauty", price: 6000, emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Calming toner popular for reducing redness irritation acne prone areas." },
+  "b12": { name: "Beauty of Joseon Relief Sun", cat: "beauty", price: 5400, emoji: "☀️", img: "https://images.unsplash.com/photo-1556229973-207df36fa7c5?w=400&auto=format&fit=crop&q=60", desc: "Creamy organic rice extract base non sticky zero white cast sunscreen choice." },
+  "b13": { name: "Paula's Choice 2% BHA", cat: "beauty", price: 8400, emoji: "🧪", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "Salicylic acid solution clear blackheads pores smoothing skin tones completely." },
+  "b14": { name: "Raw Shea Butter 1kg", cat: "beauty", price: 2160, emoji: "🧈", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Pure organic yellow body butter excellent for healing dry stretch marks stretch lines." },
+  "b15": { name: "32-Piece Makeup Brush Set", cat: "beauty", price: 3000, emoji: "🖌️", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "Soft synthetic fibers handles including beauty leather traveling bag case accessory." },
+  "b16": { name: "Huda Beauty Matte Obsessions Palette", cat: "beauty", price: 6000, emoji: "🎨", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "9 highly pigmented warm neutral daily makeup looks shadow compact collection." },
+  "b17": { name: "Mielle Rosemary Mint Hair Oil", cat: "beauty", price: 4200, emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "Biotin infused active organic hair oil boosting scalp health edge growth." },
+  "b18": { name: "Cetaphil Cleanser 500ml", cat: "beauty", price: 6000, emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Hypoallergenic soap free wash suitable for highly sensitive skin profiles." },
+  "b19": { name: "Victoria's Secret Bare Vanilla Mist", cat: "beauty", price: 4200, emoji: "✨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "Sweet cozy vanilla fragrance cloud body splash loved for daily refreshes." },
+  "b20": { name: "Axe Dark Temptation 3-Pack", cat: "beauty", price: 3000, emoji: "💨", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=60", desc: "48 hour high protection chocolate essence men aerosol body spray value." },
+  "b21": { name: "Body Shop Tea Tree Facial Wash", cat: "beauty", price: 4200, emoji: "🌱", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Purifying targeted gel wash ideal for controlling active breakout marks blemishes." },
+  "b22": { name: "L'Oreal Infallible Foundation", cat: "beauty", price: 4800, emoji: "🧴", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=60", desc: "High coverage breathable liquid base control setting comfortable matte finishes." },
+  "b23": { name: "Olaplex No.3 Hair Perfector", cat: "beauty", price: 7200, emoji: "🧪", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&auto=format&fit=crop&q=60", desc: "Deep structural hair bond building pre-shampoo premium care fluid cream." },
+  "b24": { name: "Jade Roller/Gua Sha Set", cat: "beauty", price: 1800, emoji: "💚", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Natural cooling gemstone massage rollers lifting face puffy appearances." },
+  "b25": { name: "24K Gold Collagen Eye Patches", cat: "beauty", price: 1800, emoji: "✨", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=60", desc: "60 gel masks reducing under eye dark circles fine line stresses." },
+  "b26": { name: "Sadoer Aloe Vera Gel", cat: "beauty", price: 1200, emoji: "🌱", img: "https://images.unsplash.com/photo-1608248597481-496100c80836?w=400&auto=format&fit=crop&q=60", desc: "99% pure hydration aloe soothing extract calming sun irritated skin layers." },
+  "b27": { name: "Eucerin Roughness Relief Lotion", cat: "beauty", price: 6000, emoji: "🧴", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=60", desc: "Urea enriched specialized dry scaling skin intensive therapy cream." },
+  "b28": { name: "Dr Teal's Epsom Salt", cat: "beauty", price: 3000, emoji: "🧂", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&auto=format&fit=crop&q=60", desc: "Aromatic therapeutic bath crystal salt relaxing sore muscles stress lines." },
+  "b29": { name: "PanOxyl 10% Acne Wash", cat: "beauty", price: 5400, emoji: "🧪", img: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&auto=format&fit=crop&q=60", desc: "Maximum strength wash killing acne causing bacteria instantly on contact paths." },
+  "b30": { name: "Aztec Secret Healing Clay Mask", cat: "beauty", price: 3600, emoji: "🏺", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=60", desc: "100% natural calcium bentonite deep pore clay clearing facial oils." },
+
+  "fr1": { name: "Mango 1kg", cat: "fruits", price: 240, emoji: "🥭", img: "", desc: "Fresh ripe mangoes." },
+  "fr2": { name: "Banana 1kg", cat: "fruits", price: 180, emoji: "🍌", img: "", desc: "Fresh bananas." },
+  "fr3": { name: "Papaya 1kg", cat: "fruits", price: 204, emoji: "🍈", img: "", desc: "Fresh papaya." },
+  "fr4": { name: "Avocado 1kg", cat: "fruits", price: 324, emoji: "🥑", img: "", desc: "Fresh avocados." },
+  "fr5": { name: "Orange 1kg", cat: "fruits", price: 420, emoji: "🍊", img: "", desc: "Fresh oranges." },
+  "fr6": { name: "Strawberry 1kg", cat: "fruits", price: 420, emoji: "🍓", img: "", desc: "Fresh strawberries." },
+  "fr7": { name: "Pineapple 1 Piece", cat: "fruits", price: 300, emoji: "🍍", img: "", desc: "Fresh pineapple." },
+  "fr8": { name: "Watermelon 1kg", cat: "fruits", price: 132, emoji: "🍉", img: "", desc: "Fresh watermelon." },
+  "fr9": { name: "Guava 1kg", cat: "fruits", price: 172, emoji: "🍈", img: "", desc: "Fresh guava." },
+  "fr10": { name: "Lemon 1kg", cat: "fruits", price: 221, emoji: "🍋", img: "", desc: "Fresh lemons." },
+  "fr11": { name: "Apple 1kg", cat: "fruits", price: 1030, emoji: "🍎", img: "", desc: "Fresh red apples." },
+  "fr12": { name: "Grapes 1kg", cat: "fruits", price: 2208, emoji: "🍇", img: "", desc: "Fresh grapes." },
+  "fr13": { name: "Coconut 1kg", cat: "fruits", price: 2760, emoji: "🥥", img: "", desc: "Fresh coconut." },
+  "fr14": { name: "Lime 1kg", cat: "fruits", price: 192, emoji: "🍋", img: "", desc: "Fresh limes." },
+  "fr15": { name: "Tangerine 1kg", cat: "fruits", price: 576, emoji: "🍊", img: "", desc: "Fresh tangerines." }
 };
 
 let cart = {};
 let activeCategory = 'all';
 
-// --- Telegram order notifications ---
-// The token/chat ID below are base64-encoded so they don't show up as plain
-// text if someone skims the page source. This is light obscurity only, NOT
-// real security — see the note further down about why.
 const _TB = "ODgzNDYxNDk4NjpBQUVoRGZXVXJkMkFlNGJMeXJvYS1ZQmQxSC0tRmNRc1FoVQ==";
 const _TC = "NjM1ODc0Mzk1OQ==";
 const TELEGRAM_BOT_TOKEN = atob(_TB);
@@ -653,13 +661,11 @@ function buildOrderMessage(name, phone, address, subtotal, fee, grandTotal) {
   return lines.join("\n");
 }
 
-// --- Delivery fee configuration ---
-// Piassa Gergis (St. George) roundabout, Addis Ababa
 const PIASSA_LAT = 9.0357;
 const PIASSA_LNG = 38.7468;
-const DELIVERY_RATE_PER_KM = 20; // ETB per km
+const DELIVERY_RATE_PER_KM = 20;
 
-let orderMode = 'delivery'; // 'delivery' or 'pickup'
+let orderMode = 'delivery';
 let deliveryDistanceKm = null;
 let deliveryFee = 0;
 let locationCaptured = false;
@@ -667,7 +673,7 @@ let userLat = null;
 let userLng = null;
 
 function haversineDistanceKm(lat1, lon1, lat2, lon2) {
-  const R = 6371; // Earth radius in km
+  const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
   const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
@@ -764,12 +770,13 @@ function renderStarField() {
 function renderCategoryPills() {
   const bar = document.getElementById('categoriesBar');
   const cats = [
-    { id: 'all', name: '✨ All Products' },
-    { id: 'food', name: '🌾 Food Market' },
-    { id: 'electronics', name: '🔊 Electronics' },
-    { id: 'shoes', name: '👟 Footwear' },
-    { id: 'clothing', name: '👕 Clothing' },
-    { id: 'beauty', name: '🧴 Beauty & Care' }
+    { id: 'all', name: '⌂ Home' },
+    { id: 'food', name: '♨ Food' },
+    { id: 'electronics', name: '▣ Electronics' },
+    { id: 'shoes', name: '👟 Shoes' },
+    { id: 'clothing', name: '♧ Clothing' },
+    { id: 'beauty', name: '✦ Beauty' },
+    { id: 'fruits', name: '🍎 Fruits' }
   ];
   bar.innerHTML = cats.map(c => `
     <button class="cat-pill ${activeCategory === c.id ? 'active' : ''}" onclick="selectCategory('${c.id}')">${c.name}</button>
@@ -786,76 +793,63 @@ function selectCategory(id) {
 function renderProducts() {
   const grid = document.getElementById('productsGrid');
   const query = document.getElementById('searchInput').value.toLowerCase().trim();
-  
-  let html = '';
-  let count = 0;
-
-  for (const [id, p] of Object.entries(products)) {
-    if (activeCategory !== 'all' && p.cat !== activeCategory) continue;
-    if (query && !p.name.toLowerCase().includes(query) && !p.desc.toLowerCase().includes(query)) continue;
-
-    count++;
-    html += `
+  const categoryMeta = {
+    food: { title: '🛒 Food & Grocery' },
+    electronics: { title: '▣ Electronics' },
+    shoes: { title: '👟 Shoes' },
+    clothing: { title: '♧ Clothing' },
+    beauty: { title: '✦ Beauty & Personal Care' },
+    fruits: { title: '🍎 Fruits & Fresh Produce' }
+  };
+  const categoryOrder = ['food','electronics','shoes','clothing','beauty','fruits'];
+  let visibleCount = 0;
+  const shelves = [];
+  for (const cat of categoryOrder) {
+    if (activeCategory !== 'all' && activeCategory !== cat) continue;
+    const items = Object.entries(products).filter(([id,p]) => p.cat === cat &&
+      (!query || p.name.toLowerCase().includes(query) || (p.desc || '').toLowerCase().includes(query)));
+    if (!items.length) continue;
+    visibleCount += items.length;
+    const cards = items.map(([id,p]) => `
       <div class="product-card">
-        <div class="product-img">
-          <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=150&auto=format&fit=crop&q=40'"/>
-        </div>
+        <div class="product-img">${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${p.emoji}'"/>` : `<span style="font-size:3.5rem">${p.emoji}</span>`}</div>
         <div class="product-info">
-          <div class="product-cat-badge">${p.emoji} ${p.cat}</div>
           <div class="product-name">${p.name}</div>
-          <div class="product-desc">${p.desc || ''}</div>
           <div class="product-footer">
             <div class="product-price">${p.price.toLocaleString()} ETB</div>
             <div class="qty-stepper">
-              <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+              <button class="qty-btn" aria-label="Remove one" onclick="changeQty('${id}', -1)">−</button>
               <span class="qty-value" id="qty-${id}">${cart[id] || 0}</span>
-              <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+              <button class="qty-btn" aria-label="Add one" onclick="changeQty('${id}', 1)">+</button>
             </div>
           </div>
         </div>
-      </div>
-    `;
+      </div>`).join('');
+    shelves.push(`<section class="product-category-row"><h3 class="product-category-title">${categoryMeta[cat].title}<button onclick="selectCategory('${cat}')">View All →</button></h3><div class="products-grid">${cards}</div></section>`);
   }
-
-  if (count === 0) {
+  if (!visibleCount) {
     grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>No matching items found. Try another search phrase.</p></div>`;
   } else {
-    grid.innerHTML = html;
+    grid.innerHTML = shelves.join('');
   }
+  document.getElementById('sectionTitle').innerText = activeCategory === 'all' ? 'Popular Products' : (categoryMeta[activeCategory]?.title || 'Products');
 }
 
-function handleSearch() {
-  renderProducts();
-}
-
-function addToCart(id) {
-  changeQty(id, 1);
-}
+function handleSearch() { renderProducts(); }
+function addToCart(id) { changeQty(id, 1); }
 
 function changeQty(id, delta) {
   const newQty = (cart[id] || 0) + delta;
-  if (newQty <= 0) {
-    delete cart[id];
-  } else {
-    cart[id] = newQty;
-  }
+  if (newQty <= 0) { delete cart[id]; } else { cart[id] = newQty; }
   updateCartCounters();
-
-  // Update the qty shown on the product card without re-rendering the whole grid
   const qtyEl = document.getElementById('qty-' + id);
   if (qtyEl) qtyEl.innerText = cart[id] || 0;
-
-  // If the cart drawer is open, refresh it so totals & rows stay in sync
-  if (document.getElementById('cartDrawer').classList.contains('open')) {
-    renderCartItems();
-  }
+  if (document.getElementById('cartDrawer').classList.contains('open')) { renderCartItems(); }
 }
 
 function updateCartCounters() {
   let totalItems = 0;
-  for (const qty of Object.values(cart)) {
-    totalItems += qty;
-  }
+  for (const qty of Object.values(cart)) { totalItems += qty; }
   document.getElementById('cartCount').innerText = totalItems;
 }
 
@@ -869,7 +863,6 @@ function renderCartItems() {
   const body = document.getElementById('cartBody');
   let html = '';
   let total = 0;
-
   for (const [id, qty] of Object.entries(cart)) {
     const p = products[id];
     if (!p) continue;
@@ -877,7 +870,7 @@ function renderCartItems() {
     total += subtotal;
     html += `
       <div class="cart-item">
-        <div class="cart-item-emoji">${p.emoji}</div>
+        <div class="cart-item-emoji">${p.img ? `<img src="${p.img}" alt="" style="width:48px;height:48px;object-fit:contain;background:#fff;border-radius:6px"/>` : p.emoji}</div>
         <div class="cart-item-info">
           <div class="cart-item-name">${p.name}</div>
           <div class="cart-item-price">${p.price.toLocaleString()} ETB each</div>
@@ -894,7 +887,6 @@ function renderCartItems() {
       </div>
     `;
   }
-
   if (total === 0) {
     body.innerHTML = `<div class="empty-cart"><p>Your shopping cart is completely empty.</p></div>`;
   } else {
@@ -914,7 +906,6 @@ function openCheckoutModal() {
     alert("Please add items to your cart first.");
     return;
   }
-  // Reset delivery state each time checkout opens
   deliveryDistanceKm = null;
   deliveryFee = 0;
   locationCaptured = false;
@@ -940,12 +931,10 @@ function submitFinalOrder() {
     alert("Please provide at least your name and phone number to verify.");
     return;
   }
-
   if (orderMode === 'delivery' && !locationCaptured) {
     alert("Please share your live location before placing a delivery order — tap 'Share My Location' first. Typing an address alone isn't accepted. If you'd rather not share location, choose Pickup instead.");
     return;
   }
-
   if (!document.getElementById('agreePrivacy').checked) {
     alert("Please read and check the box agreeing to our privacy rules before placing your order.");
     return;
@@ -974,8 +963,6 @@ function submitFinalOrder() {
   toggleCart(false);
 }
 
-// Only a SHA-256 hash of the password is stored here — the real password
-// itself never appears in the code, so it can't just be read from source.
 const ADMIN_PASSWORD_HASH = "852c822a4a605114c9c10bacb9ab22071051878c3ae5b10b54976753c1f28667";
 let adminAuthenticated = false;
 
@@ -986,10 +973,7 @@ async function sha256Hex(text) {
 }
 
 function openAdminLogin() {
-  if (adminAuthenticated) {
-    toggleAdmin(true);
-    return;
-  }
+  if (adminAuthenticated) { toggleAdmin(true); return; }
   const pwInput = document.getElementById('adminPasswordInput');
   pwInput.value = '';
   pwInput.type = 'password';
@@ -1001,13 +985,8 @@ function openAdminLogin() {
 function toggleAdminPasswordVisibility() {
   const input = document.getElementById('adminPasswordInput');
   const btn = document.getElementById('pwToggleBtn');
-  if (input.type === 'password') {
-    input.type = 'text';
-    btn.innerText = '🙈';
-  } else {
-    input.type = 'password';
-    btn.innerText = '👁️';
-  }
+  if (input.type === 'password') { input.type = 'text'; btn.innerText = '🙈'; }
+  else { input.type = 'password'; btn.innerText = '👁️'; }
 }
 
 function closeAdminLogin() {
@@ -1104,7 +1083,6 @@ function saveEditProduct() {
     alert("Please provide a valid name and price.");
     return;
   }
-
   products[editingProductId].name = name;
   products[editingProductId].price = Math.round(price);
   if (img) products[editingProductId].img = img;
@@ -1137,12 +1115,11 @@ function addNewProductItem() {
     alert("Please fill in valid name and base pricing parameters.");
     return;
   }
-
   const newId = "custom_" + Date.now();
   products[newId] = {
     name: name,
     cat: cat,
-    price: Math.round(price * 1.15), // Auto calculate profit on custom added ones too
+    price: Math.round(price * 1.15),
     img: img || "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&auto=format&fit=crop&q=60",
     emoji: emoji,
     desc: "Custom inventory management panel edition item."
@@ -1160,7 +1137,6 @@ function addNewProductItem() {
   renderProducts();
 }
 
-// --- Order History (saved locally in the customer's own browser) ---
 const HISTORY_KEY = 'xinstore07_order_history';
 
 function loadOrderHistory() {
@@ -1195,8 +1171,6 @@ function addOrderToHistory(name, phone, address, subtotal, fee, grandTotal) {
     items,
     subtotal, fee, grandTotal
   });
-
-  // Keep the most recent 50 orders so storage doesn't grow unbounded
   if (history.length > 50) history.length = 50;
   saveOrderHistory(history);
   updateHistoryCounter();
@@ -1277,22 +1251,19 @@ function reorderFromHistory(idx) {
   const history = loadOrderHistory();
   const order = history[idx];
   if (!order) return;
-
   let addedCount = 0, skippedCount = 0;
   order.items.forEach(it => {
     if (products[it.id]) {
       cart[it.id] = (cart[it.id] || 0) + it.qty;
       addedCount++;
     } else {
-      skippedCount++; // product may have been removed/edited since then
+      skippedCount++;
     }
   });
-
   updateCartCounters();
   renderProducts();
   toggleHistory(false);
   toggleCart(true);
-
   if (skippedCount > 0) {
     alert(`Added ${addedCount} item(s) back to your cart. ${skippedCount} item(s) from that order are no longer available.`);
   }
@@ -1311,8 +1282,102 @@ function closeAllDrawers() {
   toggleHistory(false);
 }
 
-// Kick off logic on document load
-window.onload = initWebsite;
+// ===== Email code sign-in (uses /api/send-code and /api/verify-code) =====
+const PROFILE_KEY = 'xinstore07_profile';
+let pendingAuth = null; // { name, email, token }
+
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function isGmail(e) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(e); }
+function $v(id) { return document.getElementById(id).value; }
+function setErr(id, msg) { document.getElementById(id).innerText = msg || ''; }
+
+function showAuth(mode) {
+  ['Start', 'Code'].forEach(m => {
+    document.getElementById('auth' + m).classList.toggle('active', m.toLowerCase() === mode);
+  });
+  setErr('suErr'); setErr('cdErr');
+}
+
+function enterStore(name, email) {
+  document.getElementById('authOverlay').classList.add('hide');
+  const first = (name || '').split(' ')[0];
+  document.getElementById('hdrUser').innerText = first ? 'Sign out (' + first + ')' : 'Sign out';
+  const nameInput = document.getElementById('orderName');
+  if (nameInput && !nameInput.value) nameInput.value = name || '';
+}
+
+async function sendCode(again) {
+  let name, email;
+  if (again && pendingAuth) {
+    name = pendingAuth.name; email = pendingAuth.email;
+  } else {
+    name = $v('suName').trim();
+    email = $v('suEmail').trim().toLowerCase();
+    if (name.length < 2) return setErr('suErr', 'Please enter your name.');
+    if (!isGmail(email)) return setErr('suErr', 'Please enter a valid Gmail address (ending in @gmail.com).');
+  }
+  const errId = again ? 'cdErr' : 'suErr';
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  setErr(errId, 'Sending…');
+  try {
+    const r = await fetch('/api/send-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Could not send the code.');
+    pendingAuth = { name, email, token: data.token };
+    document.getElementById('sentTo').innerText = email;
+    document.getElementById('codeInput').value = '';
+    showAuth('code');
+    if (again) setErr('cdErr', 'A new code was sent.');
+  } catch (err) {
+    setErr(errId, err.message || 'Could not send the code. Please try again.');
+  }
+  btn.disabled = false;
+}
+
+async function verifyCode() {
+  if (!pendingAuth) return showAuth('start');
+  const code = $v('codeInput').trim();
+  if (!/^\d{6}$/.test(code)) return setErr('cdErr', 'Enter the 6-digit code from your email.');
+  const btn = document.getElementById('verifyBtn');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/verify-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: pendingAuth.email, code, token: pendingAuth.token })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.ok) throw new Error(data.error || 'Wrong code. Please try again.');
+    lsSet(PROFILE_KEY, { name: pendingAuth.name, email: pendingAuth.email, verified: true });
+    enterStore(pendingAuth.name, pendingAuth.email);
+    pendingAuth = null;
+  } catch (err) {
+    setErr('cdErr', err.message);
+  }
+  btn.disabled = false;
+}
+
+function signOut() {
+  lsDel(PROFILE_KEY);
+  pendingAuth = null;
+  document.getElementById('authOverlay').classList.remove('hide');
+  showAuth('start');
+}
+
+function initAuth() {
+  const prof = lsGet(PROFILE_KEY);
+  if (prof && prof.verified && prof.email) { enterStore(prof.name, prof.email); return; }
+  showAuth('start');
+}
+
+window.onload = function () { initWebsite(); initAuth(); };
 </script>
 
 </body>
