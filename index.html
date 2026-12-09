@@ -171,10 +171,57 @@ body{background:#050505;color:#f8f2df;font-family:Arial,Helvetica,sans-serif}
 @media(max-width:900px){.site-header{flex-wrap:wrap;gap:10px}.brand-lockup{min-width:0;flex:1}.brand-copy strong{font-size:24px}.header-search{order:3;max-width:none;flex-basis:100%}.header-actions{gap:6px}.hero-art{right:12%;opacity:.75}.hero-seal{display:none}.nav-categories{gap:12px}.service-strip{grid-template-columns:repeat(2,1fr);row-gap:12px}.service-strip>div:nth-child(2){border-right:0}}
 @media(max-width:560px){.brand-mark{width:44px;height:44px;font-size:32px}.brand-copy strong{font-size:20px}.brand-copy span{font-size:8px}.header-link{font-size:11px}.header-link span{display:block;text-align:center;margin:0}.cart-btn{padding:9px 10px;font-size:12px}.main-nav{padding:7px 3%;gap:8px}.nav-category{padding:10px;font-size:11px}.nav-categories{gap:10px}.cat-pill{font-size:11px;padding:8px 2px}.hero-banner{min-height:235px;padding:25px 6%}.hero-copy h1{font-size:39px}.hero-copy p{font-size:17px}.hero-art{right:-4%;width:52%;opacity:.38}.hero-seal{display:none}.service-strip{padding:12px 2%;gap:9px}.service-strip>div{justify-content:flex-start;padding-left:7px}.service-strip b{font-size:20px}.service-strip strong{font-size:11px}.service-strip small{font-size:9px}.catalog-shell{padding:17px 3% 32px}.catalog-heading h2{font-size:19px}.catalog-note{display:none}.products-grid{grid-auto-columns:145px}.product-img{height:115px}.product-category-row .products-grid .product-card{height:232px}}
 
-.auth-overlay{position:fixed;inset:0;z-index:600;background:radial-gradient(ellipse at 50% 0%,#5d410b 0,transparent 55%),#050505;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}.auth-overlay.hide{display:none}.auth-card{width:100%;max-width:400px;background:#101010;border:1px solid var(--gold);border-radius:16px;padding:1.6rem}.auth-brand{text-align:center;margin-bottom:1rem}.auth-brand b{display:block;font-size:1.5rem;color:var(--gold2);letter-spacing:1px}.auth-brand span{font-size:.75rem;color:var(--muted);letter-spacing:2px}.auth-card h2{font-size:1.05rem;color:var(--gold2);margin-bottom:.9rem}.auth-sec{display:none}.auth-sec.active{display:block}.auth-err{color:var(--danger);font-size:.8rem;min-height:1.1rem;margin:.2rem 0 .5rem}.auth-link{background:none;border:none;color:var(--gold);cursor:pointer;font-size:.8rem;font-family:inherit;text-decoration:underline;padding:.2rem 0}.auth-links{display:flex;justify-content:space-between;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}.auth-note{font-size:.72rem;color:var(--muted);margin-top:.8rem;font-style:italic}
+/* WELCOME / GUEST GATE */
+.welcome-overlay{position:fixed;inset:0;z-index:600;background:rgba(5,5,5,.97);display:flex;align-items:center;justify-content:center;padding:1rem;}
+.welcome-overlay.hidden{display:none;}
+.welcome-box{background:#101010;border:1px solid var(--gold);border-radius:18px;padding:2rem 1.75rem;width:100%;max-width:400px;text-align:center;}
+.welcome-box .w-mark{width:64px;height:64px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:44px;font-weight:bold;margin:0 auto .8rem;}
+.welcome-box h2{color:var(--gold2);font-size:1.3rem;margin-bottom:.3rem;}
+.welcome-box p{color:var(--muted);font-size:.85rem;margin-bottom:1.2rem;}
+.guest-btn{width:100%;padding:.9rem;background:var(--gold);color:#000;border:none;border-radius:10px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;}
+.guest-btn:hover{background:var(--gold2);}
+.w-divider{display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.75rem;margin:1.1rem 0;}
+.w-divider::before,.w-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.w-signin input{width:100%;background:#17130a;border:1px solid var(--border);border-radius:8px;padding:.7rem .85rem;color:#fff;font-size:.9rem;outline:none;font-family:inherit;margin-bottom:.6rem;}
+.w-signin input:focus{border-color:var(--gold);}
+.w-signin button{width:100%;padding:.75rem;background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;}
+.w-signin button:hover{background:rgba(201,168,76,.12);}
+.w-error{color:var(--danger);font-size:.78rem;margin-bottom:.5rem;display:none;}
+.w-hint{color:var(--muted);font-size:.8rem;margin:0 0 .7rem !important;}
+.w-links{display:flex;justify-content:space-between;margin-top:.6rem;}
+.w-signin button.w-link{width:auto;padding:.2rem .1rem;border:none;background:none;color:var(--muted);font-size:.78rem;font-weight:600;text-decoration:underline;}
+.w-signin button.w-link:hover{background:none;color:var(--gold2);}
+.w-signin button:disabled{opacity:.55;cursor:not-allowed;}
 </style>
 </head>
 <body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <div class="w-mark">X</div>
+    <h2>Welcome to Xin Store ET</h2>
+    <p>Browse our collection and place orders without creating an account.</p>
+    <button class="guest-btn" onclick="continueAsGuest()">👤 Continue as Guest</button>
+    <div class="w-divider">or sign in</div>
+    <div class="w-signin">
+      <div id="otpStepEmail">
+        <input type="email" id="welcomeEmail" placeholder="Your email address" autocomplete="email" onkeydown="if(event.key==='Enter'){sendSignInCode();}"/>
+        <div class="w-error" id="welcomeError">Please enter a valid email address.</div>
+        <button type="button" id="sendCodeBtn" onclick="sendSignInCode()">Send me a code</button>
+      </div>
+      <div id="otpStepCode" style="display:none;">
+        <p class="w-hint" id="otpSentMsg">We sent a 6-digit code to your email.</p>
+        <input type="text" id="otpInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="text-align:center;letter-spacing:.35em;font-size:1.1rem;" onkeydown="if(event.key==='Enter'){verifySignInCode();}"/>
+        <div class="w-error" id="otpError">That code is not correct.</div>
+        <button type="button" onclick="verifySignInCode()">Verify &amp; Sign In</button>
+        <div class="w-links">
+          <button type="button" class="w-link" id="resendBtn" onclick="sendSignInCode(true)">Resend code</button>
+          <button type="button" class="w-link" onclick="backToEmailStep()">Change email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="sky-bg" aria-hidden="true">
   <div class="sky-base"></div>
@@ -196,8 +243,8 @@ body{background:#050505;color:#f8f2df;font-family:Arial,Helvetica,sans-serif}
   <div class="header-search"><input type="text" id="searchInput" placeholder="Search products..." oninput="handleSearch()"/><button aria-label="Search" onclick="handleSearch()">⌕</button></div>
   <div class="header-actions">
     <button class="header-link" onclick="toggleHistory(true)"><span>◷</span> Orders</button>
-    <button class="header-link" onclick="openAdminLogin()"><span>♙</span> Admin</button>
-    <button class="header-link" onclick="signOut()"><span>⎋</span> <span id="hdrUser">Sign out</span></button>
+    <button class="header-link" id="userBtn" onclick="showWelcome()"><span>♙</span> Guest</button>
+    <button class="header-link" id="adminBtn" style="display:none;" onclick="openAdminLogin()"><span>⚙</span> Admin</button>
     <button class="cart-btn" onclick="toggleCart(true)">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
@@ -250,28 +297,6 @@ body{background:#050505;color:#f8f2df;font-family:Arial,Helvetica,sans-serif}
   <div class="history-note">Saved on this device/browser only — not visible to other visitors.</div>
   <div class="history-clear-wrap">
     <button class="history-clear-btn" onclick="clearOrderHistory()">🗑️ Clear My Order History</button>
-  </div>
-</div>
-
-<div class="auth-overlay" id="authOverlay">
-  <div class="auth-card">
-    <div class="auth-brand"><b>Xin Store ET</b><span>SHOP SMART • LIVE BETTER</span></div>
-    <div class="auth-sec active" id="authStart">
-      <h2>Welcome! Sign in with your Gmail</h2>
-      <div class="form-group"><label>Your name</label><input type="text" id="suName" autocomplete="name" placeholder="Abebe Kebede"/></div>
-      <div class="form-group"><label>Gmail address</label><input type="email" id="suEmail" autocomplete="email" placeholder="yourname@gmail.com" onkeydown="if(event.key==='Enter'){sendCode();}"/></div>
-      <div class="auth-err" id="suErr"></div>
-      <button class="modal-submit" style="width:100%" id="sendBtn" onclick="sendCode()">Send me a code</button>
-      <div class="auth-note">We email you a 6-digit code. No password needed.</div>
-    </div>
-    <div class="auth-sec" id="authCode">
-      <h2>Enter your code 📧</h2>
-      <p style="font-size:.85rem;line-height:1.5;margin-bottom:.8rem">We sent a 6-digit code to <strong id="sentTo"></strong>. It expires in 10 minutes. Check Spam if you don’t see it.</p>
-      <div class="form-group"><input type="text" id="codeInput" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="text-align:center;font-size:1.3rem;letter-spacing:6px" onkeydown="if(event.key==='Enter'){verifyCode();}"/></div>
-      <div class="auth-err" id="cdErr"></div>
-      <button class="modal-submit" style="width:100%" id="verifyBtn" onclick="verifyCode()">Verify &amp; enter</button>
-      <div class="auth-links"><button class="auth-link" onclick="sendCode(true)">Send a new code</button><button class="auth-link" onclick="showAuth('start')">Use a different Gmail</button></div>
-    </div>
   </div>
 </div>
 
@@ -433,6 +458,7 @@ body{background:#050505;color:#f8f2df;font-family:Arial,Helvetica,sans-serif}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script>
 const products = {
   "f1": { name: "Premium Teff Sergegna 25kg", cat: "food", price: 5400, emoji: "🌾", img: "https://images.unsplash.com/photo-1574325131866-ae8035030e4b?w=400&auto=format&fit=crop&q=60", desc: "High quality combined white and brown Teff grain for traditional Injera." },
@@ -610,28 +636,24 @@ const products = {
 let cart = {};
 let activeCategory = 'all';
 
-const _TB = "ODgzNDYxNDk4NjpBQUVoRGZXVXJkMkFlNGJMeXJvYS1ZQmQxSC0tRmNRc1FoVQ==";
-const _TC = "NjM1ODc0Mzk1OQ==";
-const TELEGRAM_BOT_TOKEN = atob(_TB);
-const TELEGRAM_CHAT_ID = atob(_TC);
+// Orders are sent to your own server function (it holds the Telegram bot token privately).
+// After deploying the Supabase function, paste its URL here, e.g.
+// https://YOUR-PROJECT.supabase.co/functions/v1/send-order
+const ORDER_ENDPOINT = "PASTE_YOUR_FUNCTION_URL_HERE";
+// Supabase "anon" key (safe to be public). Leave empty if you use a different host.
+const ORDER_ENDPOINT_KEY = "";
 
 async function sendOrderToTelegram(orderText) {
-  if (!TELEGRAM_CHAT_ID) {
-    console.warn("Telegram chat ID not set — skipping order notification.");
+  if (!ORDER_ENDPOINT || ORDER_ENDPOINT.startsWith("PASTE_")) {
+    console.warn("Order endpoint not set — skipping order notification.");
     return;
   }
   try {
-    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: orderText,
-        parse_mode: "HTML"
-      })
-    });
+    const headers = { "Content-Type": "application/json" };
+    if (ORDER_ENDPOINT_KEY) { headers["Authorization"] = "Bearer " + ORDER_ENDPOINT_KEY; headers["apikey"] = ORDER_ENDPOINT_KEY; }
+    await fetch(ORDER_ENDPOINT, { method: "POST", headers, body: JSON.stringify({ text: orderText }) });
   } catch (err) {
-    console.error("Failed to send order to Telegram:", err);
+    console.error("Failed to send order:", err);
   }
 }
 
@@ -973,6 +995,7 @@ async function sha256Hex(text) {
 }
 
 function openAdminLogin() {
+  if (!isAdminUser()) return;
   if (adminAuthenticated) { toggleAdmin(true); return; }
   const pwInput = document.getElementById('adminPasswordInput');
   pwInput.value = '';
@@ -1282,102 +1305,142 @@ function closeAllDrawers() {
   toggleHistory(false);
 }
 
-// ===== Email code sign-in (uses /api/send-code and /api/verify-code) =====
-const PROFILE_KEY = 'xinstore07_profile';
-let pendingAuth = null; // { name, email, token }
+// --- Guest / sign-in gate + admin visibility ---
+const ADMIN_EMAIL = 'gblu.global@gmail.com';
+const SESSION_KEY = 'xinstore07_session_user';
+let currentUserEmail = null; // null = guest
 
-function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
-function isGmail(e) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(e); }
-function $v(id) { return document.getElementById(id).value; }
-function setErr(id, msg) { document.getElementById(id).innerText = msg || ''; }
-
-function showAuth(mode) {
-  ['Start', 'Code'].forEach(m => {
-    document.getElementById('auth' + m).classList.toggle('active', m.toLowerCase() === mode);
-  });
-  setErr('suErr'); setErr('cdErr');
+function isAdminUser() {
+  return currentUserEmail !== null && currentUserEmail.toLowerCase() === ADMIN_EMAIL;
 }
+function saveSession(value) { try { sessionStorage.setItem(SESSION_KEY, value); } catch (e) {} }
+function loadSession() { try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; } }
 
-function enterStore(name, email) {
-  document.getElementById('authOverlay').classList.add('hide');
-  const first = (name || '').split(' ')[0];
-  document.getElementById('hdrUser').innerText = first ? 'Sign out (' + first + ')' : 'Sign out';
-  const nameInput = document.getElementById('orderName');
-  if (nameInput && !nameInput.value) nameInput.value = name || '';
-}
-
-async function sendCode(again) {
-  let name, email;
-  if (again && pendingAuth) {
-    name = pendingAuth.name; email = pendingAuth.email;
-  } else {
-    name = $v('suName').trim();
-    email = $v('suEmail').trim().toLowerCase();
-    if (name.length < 2) return setErr('suErr', 'Please enter your name.');
-    if (!isGmail(email)) return setErr('suErr', 'Please enter a valid Gmail address (ending in @gmail.com).');
+function applyUserState() {
+  const admin = isAdminUser();
+  document.getElementById('adminBtn').style.display = admin ? '' : 'none';
+  document.getElementById('userBtn').innerHTML = '<span>♙</span> ' + (currentUserEmail ? 'Account' : 'Guest');
+  document.getElementById('userBtn').title = currentUserEmail || 'Guest';
+  if (!admin) {
+    adminAuthenticated = false;
+    document.getElementById('adminPanel').classList.remove('open');
+    document.getElementById('adminLoginModal').classList.remove('open');
   }
-  const errId = again ? 'cdErr' : 'suErr';
-  const btn = document.getElementById('sendBtn');
+}
+function continueAsGuest() {
+  currentUserEmail = null;
+  saveSession('guest');
+  document.getElementById('welcomeOverlay').classList.add('hidden');
+  applyUserState();
+}
+// --- Email one-time code sign-in (EmailJS) ---
+const EMAILJS_SERVICE_ID  = "service_7udatxj";
+const EMAILJS_TEMPLATE_ID = "template_hmb1rcp";
+const EMAILJS_PUBLIC_KEY  = "PASTE_YOUR_NEW_PUBLIC_KEY_HERE"; // EmailJS > Account > General (Public Key only, never the Private Key)
+const OTP_VALID_MINUTES = 10, OTP_MAX_TRIES = 5, OTP_RESEND_SECONDS = 30;
+let otpState = null; // { email, hash, expires, tries }
+let resendTimer = null;
+
+try { if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch (e) {}
+
+function randomCode() {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return String(buf[0] % 1000000).padStart(6, '0');
+}
+function showErr(id, msg) { const el = document.getElementById(id); if (msg) el.textContent = msg; el.style.display = 'block'; }
+function hideErr(id) { document.getElementById(id).style.display = 'none'; }
+
+function startResendCooldown() {
+  const btn = document.getElementById('resendBtn');
+  let left = OTP_RESEND_SECONDS;
   btn.disabled = true;
-  setErr(errId, 'Sending…');
-  try {
-    const r = await fetch('/api/send-code', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email })
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || 'Could not send the code.');
-    pendingAuth = { name, email, token: data.token };
-    document.getElementById('sentTo').innerText = email;
-    document.getElementById('codeInput').value = '';
-    showAuth('code');
-    if (again) setErr('cdErr', 'A new code was sent.');
-  } catch (err) {
-    setErr(errId, err.message || 'Could not send the code. Please try again.');
+  clearInterval(resendTimer);
+  const tick = () => {
+    if (left <= 0) { clearInterval(resendTimer); btn.disabled = false; btn.textContent = 'Resend code'; return; }
+    btn.textContent = 'Resend in ' + left + 's'; left--;
+  };
+  tick();
+  resendTimer = setInterval(tick, 1000);
+}
+
+async function sendSignInCode(isResend) {
+  const emailInput = document.getElementById('welcomeEmail');
+  const email = (isResend && otpState ? otpState.email : emailInput.value.trim().toLowerCase());
+  hideErr('welcomeError');
+  if (!/^\S+@\S+\.\S+$/.test(email)) { showErr('welcomeError', 'Please enter a valid email address.'); return; }
+  if (!window.emailjs || EMAILJS_PUBLIC_KEY.startsWith('PASTE_')) {
+    showErr('welcomeError', 'Sign-in is not set up yet. Please continue as guest.');
+    return;
   }
-  btn.disabled = false;
-}
-
-async function verifyCode() {
-  if (!pendingAuth) return showAuth('start');
-  const code = $v('codeInput').trim();
-  if (!/^\d{6}$/.test(code)) return setErr('cdErr', 'Enter the 6-digit code from your email.');
-  const btn = document.getElementById('verifyBtn');
-  btn.disabled = true;
+  const btn = document.getElementById('sendCodeBtn');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const code = randomCode();
+  const expires = Date.now() + OTP_VALID_MINUTES * 60000;
+  const timeText = new Date(expires).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   try {
-    const r = await fetch('/api/verify-code', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: pendingAuth.email, code, token: pendingAuth.token })
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok || !data.ok) throw new Error(data.error || 'Wrong code. Please try again.');
-    lsSet(PROFILE_KEY, { name: pendingAuth.name, email: pendingAuth.email, verified: true });
-    enterStore(pendingAuth.name, pendingAuth.email);
-    pendingAuth = null;
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { email: email, passcode: code, time: timeText });
+    otpState = { email: email, hash: await sha256Hex(code), expires: expires, tries: 0 };
+    document.getElementById('otpSentMsg').textContent = 'We sent a 6-digit code to ' + email + '. It is valid for ' + OTP_VALID_MINUTES + ' minutes.';
+    document.getElementById('otpStepEmail').style.display = 'none';
+    document.getElementById('otpStepCode').style.display = 'block';
+    document.getElementById('otpInput').value = '';
+    hideErr('otpError');
+    document.getElementById('otpInput').focus();
+    startResendCooldown();
   } catch (err) {
-    setErr('cdErr', err.message);
+    console.error('EmailJS error:', err);
+    showErr('welcomeError', 'Could not send the code. Please check the email address and try again.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send me a code';
   }
-  btn.disabled = false;
 }
 
-function signOut() {
-  lsDel(PROFILE_KEY);
-  pendingAuth = null;
-  document.getElementById('authOverlay').classList.remove('hide');
-  showAuth('start');
+async function verifySignInCode() {
+  hideErr('otpError');
+  if (!otpState) { backToEmailStep(); return; }
+  const entered = document.getElementById('otpInput').value.trim();
+  if (Date.now() > otpState.expires) { otpState = null; showErr('otpError', 'This code has expired. Please request a new one.'); return; }
+  if (otpState.tries >= OTP_MAX_TRIES) { otpState = null; showErr('otpError', 'Too many attempts. Please request a new code.'); return; }
+  otpState.tries++;
+  if (!/^\d{6}$/.test(entered) || (await sha256Hex(entered)) !== otpState.hash) {
+    showErr('otpError', 'That code is not correct.'); return;
+  }
+  currentUserEmail = otpState.email;
+  otpState = null;
+  clearInterval(resendTimer);
+  // Admin accounts are never restored from storage; they must verify a code on every visit.
+  if (!isAdminUser()) saveSession('user:' + currentUserEmail);
+  document.getElementById('welcomeOverlay').classList.add('hidden');
+  applyUserState();
 }
 
-function initAuth() {
-  const prof = lsGet(PROFILE_KEY);
-  if (prof && prof.verified && prof.email) { enterStore(prof.name, prof.email); return; }
-  showAuth('start');
+function backToEmailStep() {
+  otpState = null;
+  clearInterval(resendTimer);
+  document.getElementById('otpStepCode').style.display = 'none';
+  document.getElementById('otpStepEmail').style.display = 'block';
+  hideErr('otpError');
 }
 
-window.onload = function () { initWebsite(); initAuth(); };
+function showWelcome() {
+  document.getElementById('welcomeEmail').value = '';
+  backToEmailStep();
+  hideErr('welcomeError');
+  document.getElementById('welcomeOverlay').classList.remove('hidden');
+}
+function initWelcome() {
+  const saved = loadSession();
+  if (saved && saved.startsWith('user:') && saved.slice(5).toLowerCase() !== ADMIN_EMAIL) {
+    currentUserEmail = saved.slice(5);
+    document.getElementById('welcomeOverlay').classList.add('hidden');
+  } else if (saved === 'guest') {
+    document.getElementById('welcomeOverlay').classList.add('hidden');
+  }
+  applyUserState();
+}
+
+window.onload = function() { initWebsite(); initWelcome(); };
 </script>
 
 </body>
